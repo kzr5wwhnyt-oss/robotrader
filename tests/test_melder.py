@@ -1,0 +1,41 @@
+"""Mitteilungen ohne Netz: verschlüsselt wirklich, entschlüsselt wie das Handy. Braucht pywebpush. Sendet nichts."""
+import base64, copy, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from datetime import datetime, timedelta, timezone
+import http_ece, requests
+from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+import melder as N, trader as T
+fehl = 0
+def ok(b, t):
+    global fehl; fehl += not b; print("OK  " if b else "FEHL", t)
+b64 = lambda b: base64.urlsafe_b64encode(b).decode().rstrip("=")
+h = ec.generate_private_key(ec.SECP256R1()); auth = os.urandom(16)
+pub = h.public_key().public_bytes(Encoding.X962, PublicFormat.UncompressedPoint)
+key = b64(ec.generate_private_key(ec.SECP256R1()).private_numbers().private_value.to_bytes(32, "big"))
+code = lambda u: "RT1." + b64(json.dumps({"s": {"endpoint": u, "keys": {"p256dh": b64(pub), "auth": b64(auth)}}, "k": key}).encode())
+post, status = [], [201]
+class A:
+    text = ""; headers = {}; reason = ""; content = b""
+    def __init__(s): s.status_code = status[0]
+def falsch(self, url, data=None, headers=None, **k): post.append((url, json.loads(http_ece.decrypt(data, private_key=h, auth_secret=auth)), headers)); return A()
+requests.Session.post = falsch; requests.post = lambda url, **k: falsch(None, url, **k)
+G = code("https://web.push.apple.com/abc")
+ok(len(N.geraete(G[:80] + "\n " + G[80:] + "\n" + code("https://fcm.googleapis.com/x"))) == 2, "zwei Codes, auch mit Umbruch")
+ok(N.geraete(code("https://boese.example/x") + code("http://web.push.apple.com/x") + code("https://xpush.apple.com/") + "RT1.quatsch") == [] and N.geraete("") == [], "fremde Adressen und Unsinn abgelehnt")
+t = datetime(2026, 12, 28, 15, 0, tzinfo=timezone.utc); os.environ["PUSH_ABO"] = G
+st = T.neu(t); st["wert"] = 3000
+o = {"art": "auf", "id": "T1", "s": "SA", "name": "Seabridge Gold", "seite": "long", "betrag": 4500.0, "stopp_pct": 3.0, "ziel_pct": 5.0, "raus": None, "grund": "Fund bestätigt."}
+st["orders"] = [o]; ok(not N.melden(st, t) and not post, "nichts vor der Veröffentlichung")
+o["raus"] = T.iso(t); status[0] = 500; ok(not N.melden(st, t) and not st["gemeldet"], "Fehler beim Zustellen gilt nicht als gemeldet")
+post.clear(); status[0] = 201; ok(N.melden(st, t) and post[0][1]["title"] == "Ich kaufe gleich: Seabridge Gold" and "4.500 €" in post[0][1]["body"] and post[0][2]["Urgency"] == "high", "Ankündigung mit Betrag kommt entschlüsselbar an"); print("    ", post[0][1])
+ok(not N.melden(st, t) and len(post) == 1, "jede Mitteilung nur einmal")
+p = {"id": "T1", "name": "Seabridge Gold", "seite": "long", "n": 194.2, "ek": 23.17, "kurs": 24.74, "auf": T.iso(t + timedelta(minutes=1)), "angekuendigt": T.iso(t)}
+st["orders"] = []; st["pos"] = {"SA": p}; N.melden(st, t); st["pos"] = {}
+st["geschlossen"] = [{**p, "s": "SA", "einsatz": 4500.0, "zu": T.iso(t + timedelta(hours=1)), "kurs_zu": 25.98, "pnl": 213.71, "anlass": "ziel"}]
+st["entscheidungen"] = [{"aktion": "verfallen", "trade": "T2", "z": T.iso(t), "name": "IonQ", "grund": "Kein Kurs."}]
+N.melden(st, t + timedelta(hours=1)); T_ = [x[1]["title"] for x in post]
+ok(T_[1:] == ["Gekauft: Seabridge Gold für 4.500 €", "Doch nicht gekauft: IonQ", "Verkauft: Seabridge Gold +213,71 €"], "Kauf, Verfall und Verkauf je einmal"); [print("    ", x[1]) for x in post[1:]]
+a = copy.deepcopy(st); a["gemeldet"] = {}; n = len(post); N.melden(a, t + timedelta(hours=9)); ok(len(post) == n, "Altes wird nicht nachträglich gemeldet")
+os.environ["PUSH_ABO"] = ""; ok(not N.melden(a, t), "ohne Code läuft der Handel weiter")
+print("Fehler:", fehl); sys.exit(bool(fehl))

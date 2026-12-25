@@ -5,6 +5,7 @@ import os, subprocess, sys, time
 from datetime import datetime, timezone
 
 import trader as T
+import melder
 
 DIR = os.environ.get("DEPOT_DIR", "depot")
 PFAD, MAX = os.path.join(DIR, "depot.json"), 335 * 60
@@ -63,6 +64,11 @@ def main():
                     gesichert = time.time()
                 else:
                     T.speichern(st, PFAD)
+                try:  # erst öffentlich, dann aufs Handy; der Kauf folgt frühestens im nächsten Durchgang
+                    if melder.melden(st):
+                        T.speichern(st, PFAD)
+                except Exception as e:
+                    T.log(f"::warning::Mitteilungen: {type(e).__name__}")
                 warten = 60 if aktiv else 180
                 T.log(f"{b:%H:%M} Depot {st['wert']:.2f} €, {len(st['pos'])} Positionen, {len(st['orders'])} Orders, KI {st['tag']['ki']}/{T.KI_PRO_TAG}")
                 fehler = 0

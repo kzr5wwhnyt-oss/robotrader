@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Robotrader</title>
 <meta name="description" content="Claude handelt mit Spielgeld: aus 3.000 € in einer Börsenwoche 5.000 € machen.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; img-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; worker-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; img-src 'self' data:">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Robotrader">
 <meta name="theme-color" content="#10231c">
@@ -76,12 +76,14 @@ details { border-top: 1px solid var(--linie); margin-top: 34px; } summary { padd
 <main>
   <div class="buehne"><header><h1>Robotrader</h1><button id="stand" type="button">Lädt …</button></header><div id="kopf"></div></div>
   <div id="app"></div>
+  <section id="melden"></section>
   <details>
     <summary>So läuft die Challenge</summary>
     <ul>
       <li>Claude startet mit 3.000 € Spielgeld und will daraus in 5 Handelstagen 5.000 € machen. Es fließt kein echtes Geld.</li>
       <li>Entschieden wird allein nach den Nachrichten von Kursfalke. Jede Entscheidung steht mit Begründung im Tagebuch, auch die ausgelassenen.</li>
       <li><b>Nichts im Nachhinein:</b> Jeder Kauf wird zuerst mit Betrag, Stopp und Ziel auf GitHub veröffentlicht. Ausgeführt wird er erst danach, zum ersten echten Minutenkurs nach der Ankündigung. Der Beleg hängt an jedem Trade.</li>
+      <li>Vor jedem Kauf bekommst du eine Mitteilung: was, für wie viel und warum. Danach meldet sich Claude auch bei Kauf und Verkauf.</li>
       <li>Nur Daytrades: Xetra-Werte werden spätestens um 17:15 Uhr verkauft, US-Aktien um 21:45 Uhr. Nichts bleibt über Nacht.</li>
       <li>Hebel ist erlaubt: höchstens 4 Positionen, zusammen höchstens das Fünffache des Depots. Am Stopp gehen je Trade höchstens rund 8 % des Depots verloren, bei Kurssprüngen kann es mehr sein.</li>
       <li>Kurse sind echte Minutenkurse von Yahoo Finance. Jede Order kostet 1 € und 0,2 % Spanne, wie bei einem Broker.</li>
@@ -151,7 +153,8 @@ function mini(t, s) {  // echte Minutenkurse vom Einstieg bis zum Ausstieg bzw. 
   return b;
 }
 const anfang = (t, s, kauf) => [schritt(uhr(t.news), "Meldung bei Kursfalke: ", news(t)),
-  schritt(uhr(t.angekuendigt || t.raus || t.z), beleg(t.commit, "Öffentlich angekündigt"), `: ${t.seite === "short" ? "Short" : "Kauf"}, Stopp ${nf(t.stopp_pct, 1)}\u00a0%, Ziel ${nf(t.ziel_pct, 1)}\u00a0%`), kauf].filter(Boolean);
+  schritt(uhr(t.angekuendigt || t.raus || t.z), beleg(t.commit, "Öffentlich angekündigt"), `: ${t.seite === "short" ? "Short" : "Kauf"}, Stopp ${nf(t.stopp_pct, 1)}\u00a0%, Ziel ${nf(t.ziel_pct, 1)}\u00a0%`),
+  (D.gemeldet || {})[t.id + ":an"] ? schritt(uhr(D.gemeldet[t.id + ":an"]), "Mitteilung an dein Handy geschickt") : null, kauf].filter(Boolean);
 const einstieg = (t, s) => schritt(uhr(t.auf), `${t.seite === "short" ? "Leerverkauft" : "Gekauft"}: ${nf(t.n, Math.abs(t.n) < 100 ? 2 : 0)} Stück zu ${preis(s, t.kurs)}, ${faktor(t.hebel)}er Depoteinsatz`);
 
 function position([s, p]) {
@@ -337,6 +340,32 @@ async function laden() {
     zeichnen(); s.textContent = D && D.stand ? `Stand ${zeit(D.stand)}` : "Wartet auf den Start";
   } catch { if (!D) zeichnen(); s.textContent = "Keine Verbindung, antippen"; }
 }
+// Mitteilungen: Das Handy erzeugt seinen Schlüssel selbst. Der Code dafür kommt einmal als Secret zu GitHub.
+const merk = { lies: () => { try { return JSON.parse(localStorage.getItem("robotrader.abo")); } catch { return null; } }, setz: (v) => { try { localStorage.setItem("robotrader.abo", JSON.stringify(v)); } catch {} } };
+const b64 = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+let hinweis = "";
+async function einschalten() {
+  try {
+    if (await Notification.requestPermission() !== "granted") { hinweis = "Nicht erlaubt. Ändern kannst du das in den iPhone-Einstellungen unter Mitteilungen → Robotrader."; return melden(); }
+    const reg = await navigator.serviceWorker.ready, alt = await reg.pushManager.getSubscription(); if (alt) await alt.unsubscribe();
+    const paar = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+    const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: new Uint8Array(await crypto.subtle.exportKey("raw", paar.publicKey)) }), s = sub.toJSON();
+    merk.setz({ e: s.endpoint, code: "RT1." + b64(new TextEncoder().encode(JSON.stringify({ s: { endpoint: s.endpoint, keys: s.keys }, k: (await crypto.subtle.exportKey("jwk", paar.privateKey)).d }))) }); hinweis = "";
+  } catch (e) { hinweis = "Das hat nicht geklappt (" + (e.name || "Fehler") + "). Bitte noch einmal versuchen."; }
+  melden();
+}
+async function melden() {
+  const z = $("#melden"), geht = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window, titel = h("h2", {}, "Mitteilungen"), satz = (t) => h("p", {}, t);
+  if (!geht) return z.replaceChildren(titel, satz("Damit ich dir jeden Kauf melden kann, öffne Robotrader vom Home-Bildschirm: in Safari auf Teilen tippen, dann „Zum Home-Bildschirm“."));
+  let a = merk.lies(); try { const s = await (await navigator.serviceWorker.ready).pushManager.getSubscription(); if (!s || !a || s.endpoint !== a.e) a = null; } catch { a = null; }
+  const fehler = hinweis ? h("p", { role: "status" }, hinweis) : null;
+  if (!a) return z.replaceChildren(...[titel, satz("Ich melde mich vor jedem Kauf: was ich kaufe, für wie viel und warum."), h("button", { class: "mehr", type: "button", on: einschalten }, "Mitteilungen einschalten"), fehler].filter(Boolean));
+  const kopie = h("button", { class: "mehr", type: "button", on: async () => { try { await navigator.clipboard.writeText(a.code); kopie.textContent = "Kopiert"; } catch { feld.hidden = false; feld.select(); } } }, "Code kopieren"), feld = h("textarea", { readonly: "", rows: "4", style: "width:100%;margin-top:10px", "aria-label": "Code" }, a.code); feld.hidden = true;
+  z.replaceChildren(...[titel, satz("Auf diesem Handy erlaubt. Der Code muss einmal bei GitHub als Secret PUSH_ABO stehen. Er ist geheim, also niemandem schicken."), kopie, feld,
+    h("p", { class: "leise", style: "margin-top:10px" }, h("a", { href: `${REPO}/settings/secrets/actions/new`, target: "_blank", rel: "noopener noreferrer", style: "color:inherit" }, "Bei GitHub eintragen"))].filter(Boolean));
+}
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+melden();
 $("#stand").addEventListener("click", laden);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") laden(); });
 setInterval(() => { if (document.visibilityState === "visible") laden(); }, 120e3);

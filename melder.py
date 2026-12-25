@@ -1,0 +1,88 @@
+"""Mitteilungen aufs Handy (Web Push). Die Ankündigung geht raus, bevor gekauft wird, danach Kauf und Verkauf.
+Secret PUSH_ABO: ein oder mehrere Codes aus der App. Jeder enthält die Geräteanmeldung und den Schlüssel, den genau dieses Gerät erzeugt hat."""
+import base64, json, os, re
+from datetime import datetime, timezone
+from urllib.parse import urlparse
+
+import trader as T
+
+DIENSTE = ("push.apple.com", "fcm.googleapis.com", "push.services.mozilla.com", "notify.windows.com")
+MAX_ALTER, VERSUCHE = 3 * 3600, {}
+ANLASS = {"stopp": "Stopp erreicht", "ziel": "Ziel erreicht", "entscheidung": "Meine Entscheidung", "tagesende": "Tagesende", "zwang": "Zwangsverkauf"}
+
+
+def geraete(text=None):
+    out = []
+    for c in re.sub(r"\s", "", os.environ.get("PUSH_ABO", "") if text is None else text).split("RT1.")[1:]:
+        try:
+            d = json.loads(base64.urlsafe_b64decode(c + "=" * (-len(c) % 4)))
+            u = urlparse(d["s"]["endpoint"])
+            if u.scheme == "https" and any(u.hostname == x or u.hostname.endswith("." + x) for x in DIENSTE) and d["s"]["keys"]["auth"] and d["s"]["keys"]["p256dh"]:
+                out.append(({"endpoint": d["s"]["endpoint"], "keys": d["s"]["keys"]}, d["k"]))
+        except Exception:
+            T.log("::warning::Ein Mitteilungs-Code ist unlesbar")
+    return out
+
+
+def senden(titel, text, tag, abos=None):
+    """True, wenn mindestens ein Gerät die Mitteilung angenommen hat. Adresse und Schlüssel kommen nie ins Protokoll."""
+    from pywebpush import webpush
+    gut = 0
+    for sub, key in geraete() if abos is None else abos:
+        try:
+            webpush(subscription_info=sub, data=json.dumps({"title": titel, "body": text[:300], "tag": tag}, ensure_ascii=False), vapid_private_key=key,
+                    vapid_claims={"sub": "https://kzr5wwhnyt-oss.github.io"}, ttl=6 * 3600, timeout=15, headers={"Urgency": "high"})
+            gut += 1
+        except Exception as e:
+            T.log(f"::warning::Mitteilung nicht zugestellt: {type(e).__name__} {getattr(getattr(e, 'response', None), 'status_code', '')}")
+    return gut > 0
+
+
+def z(v, d=2):
+    return f"{abs(v):,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def geld(v):
+    return ("+" if v >= 0 else "−") + z(v) + " €"
+
+
+def preis(s, k):
+    return z(k, 3 if abs(k) < 5 else 2) + (" €" if T.ist_de(s) else " $")
+
+
+def uhr(iso):
+    return datetime.fromisoformat(iso).astimezone(T.BERLIN).strftime("%H:%M")
+
+
+def ereignisse(st):
+    """(Schlüssel, Zeitpunkt, Titel, Text) für alles, was das Handy erfahren muss."""
+    for o in st["orders"]:
+        if o["art"] == "auf" and o["raus"]:
+            yield (f"{o['id']}:an", o["raus"], f"{'Ich setze gleich auf fallend' if o['seite'] == 'short' else 'Ich kaufe gleich'}: {o['name']}",
+                   f"Für bis zu {z(o['betrag'], 0)} € Spielgeld. Stopp {z(o['stopp_pct'], 1)} %, Ziel {z(o['ziel_pct'], 1)} %. {o['grund']}")
+    for s, p in [*st["pos"].items(), *((t["s"], t) for t in st["geschlossen"])]:
+        betrag = p["einsatz"] if "einsatz" in p else abs(p["n"]) * p["ek"]
+        yield (f"{p['id']}:auf", p["auf"], f"{'Leerverkauft' if p['seite'] == 'short' else 'Gekauft'}: {p['name']} für {z(betrag, 0)} €",
+               f"{z(p['n'], 2 if abs(p['n']) < 100 else 0)} Stück zu {preis(s, p['kurs'])} um {uhr(p['auf'])} Uhr. Angekündigt um {uhr(p['angekuendigt'])} Uhr. Spielgeld.")
+    for t in st["geschlossen"]:
+        yield (f"{t['id']}:zu", t["zu"], f"{'Zurückgekauft' if t['seite'] == 'short' else 'Verkauft'}: {t['name']} {geld(t['pnl'])}",
+               f"{ANLASS.get(t['anlass'], t['anlass'])} um {uhr(t['zu'])} Uhr zu {preis(t['s'], t['kurs_zu'])}." + (f" Depot jetzt {z(st['wert'], 0)} €." if st.get("wert") else ""))
+    for e in st["entscheidungen"]:
+        if e["aktion"] == "verfallen":
+            yield f"{e['trade']}:weg", e["z"], f"Doch nicht gekauft: {e['name']}", e["grund"]
+
+
+def melden(st, jetzt=None, abos=None):
+    """Schickt alles Neue genau einmal. Was scheitert, wird bis zu fünfmal erneut versucht. Rückgabe: ob etwas zugestellt wurde."""
+    abos, jetzt, was = geraete() if abos is None else abos, jetzt or datetime.now(timezone.utc), False
+    if not abos:
+        return False
+    fertig = st.setdefault("gemeldet", {})
+    for k, wann, titel, text in sorted(ereignisse(st), key=lambda e: e[1]):
+        if k in fertig or VERSUCHE.get(k, 0) >= 5 or (jetzt - datetime.fromisoformat(wann)).total_seconds() > MAX_ALTER:
+            continue
+        VERSUCHE[k] = VERSUCHE.get(k, 0) + 1
+        if senden(titel, text, k, abos):
+            fertig[k] = T.iso(jetzt)
+            was = True
+    return was

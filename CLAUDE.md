@@ -5,4 +5,5 @@ Claude handelt mit Spielgeld: 3.000 € → 5.000 € in 5 Handelstagen (Start 2
 - Das Depot liegt auf dem Zweig `depot` (`depot.json`), jede Entscheidung ist ein Commit. Nie von Hand ändern, nie zurücksetzen.
 - Nur Daytrades. Nie im Nachhinein: Order erst per Commit veröffentlichen, dann zur ersten Minutenkerze danach ausführen (ausdrücklicher Wunsch des Nutzers). Kein Force-Push auf `depot`.
 - Während der laufenden Woche keine Regeln lockern: das würde das Ergebnis verfälschen.
-- Test: `python3 tests/test_trader.py` (ohne Netz und KI). Secret: `CLAUDE_CODE_OAUTH_TOKEN`.
+- Test: `python3 tests/test_trader.py` (ohne Netz und KI). Secrets: `CLAUDE_CODE_OAUTH_TOKEN`, `PUSH_ABO`.
+- `melder.py`, `sw.js`: Mitteilungen aufs Handy. Ankündigung vor jedem Kauf, dann Kauf und Verkauf (ausdrücklicher Wunsch des Nutzers). Beleg in `gemeldet`.

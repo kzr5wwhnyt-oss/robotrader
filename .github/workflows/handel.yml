@@ -22,10 +22,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q yfinance && npm install -g @anthropic-ai/claude-code
+      - run: pip install -q yfinance pywebpush && npm install -g @anthropic-ai/claude-code
       - name: Handeln
         env:
           TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          PUSH_ABO: ${{ secrets.PUSH_ABO }}
         run: |
           export CLAUDE_CODE_OAUTH_TOKEN="$(printf %s "$TOKEN" | tr -d '[:space:]')"; unset TOKEN
           [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] || { echo "::error::Secret CLAUDE_CODE_OAUTH_TOKEN fehlt"; exit 1; }
