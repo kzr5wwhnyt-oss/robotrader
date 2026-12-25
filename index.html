@@ -76,12 +76,13 @@ details { border-top: 1px solid var(--linie); margin-top: 34px; } summary { padd
 <main>
   <div class="buehne"><header><h1>Robotrader</h1><button id="stand" type="button">Lädt …</button></header><div id="kopf"></div></div>
   <div id="app"></div>
+  <section id="plan"></section>
   <section id="melden"></section>
   <details>
     <summary>So läuft die Challenge</summary>
     <ul>
       <li>Claude startet mit 3.000 € Spielgeld und will daraus in 5 Handelstagen 5.000 € machen. Es fließt kein echtes Geld.</li>
-      <li>Entschieden wird allein nach den Nachrichten von Kursfalke. Jede Entscheidung steht mit Begründung im Tagebuch, auch die ausgelassenen.</li>
+      <li>Entschieden wird nach den Nachrichten von Kursfalke, am ersten Tag zusätzlich nach dem vorab veröffentlichten Plan. Anthropic-Aktien sind tabu, weil Anthropic Claude entwickelt hat. Jede Entscheidung steht mit Begründung im Tagebuch, auch die ausgelassenen.</li>
       <li><b>Nichts im Nachhinein:</b> Jeder Kauf wird zuerst mit Betrag, Stopp und Ziel auf GitHub veröffentlicht. Ausgeführt wird er erst danach, zum ersten echten Minutenkurs nach der Ankündigung. Der Beleg hängt an jedem Trade.</li>
       <li>Vor jedem Kauf bekommst du eine Mitteilung: was, für wie viel und warum. <b>Ohne zugestellte Mitteilung wird nicht gekauft.</b> Auch Kauf, Verkauf, geänderte Stopps und die Tagesbilanz werden gemeldet.</li>
       <li>Nur Daytrades: Xetra-Werte werden spätestens um 17:15 Uhr verkauft, US-Aktien um 21:45 Uhr. Nichts bleibt über Nacht.</li>
@@ -343,6 +344,16 @@ async function laden() {
     zeichnen(); s.textContent = D && D.stand ? `Stand ${zeit(D.stand)}` : "Wartet auf den Start";
   } catch { if (!D) zeichnen(); s.textContent = "Keine Verbindung, antippen"; }
 }
+// Plan: vorab veröffentlicht, danach zum Nachlesen eingeklappt
+async function planZeigen() {
+  let p; try { const r = await fetch("plan.json", { cache: "no-store" }); if (!r.ok) return; p = await r.json(); } catch { return; }
+  const vorbei = berlinTag(new Date()) > p.datum, z = (v) => nf(v, v % 1 ? 1 : 0), titel = `Plan für ${tag(p.datum, { weekday: "long", day: "numeric", month: "long" })}`;
+  const inhalt = [h("p", {}, p.kurz), ...p.ideen.map((i) => h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, i.name), h("span", { class: "z" }, eur(i.betrag))),
+      h("p", { class: "leise" }, `${i.seite === "short" ? "Short, setzt auf fallend" : "Long, setzt auf steigend"} · Stopp ${z(i.stopp_pct)}\u00a0% · Ziel ${z(i.ziel_pct)}\u00a0%`), h("p", {}, i.warum), h("p", {}, h("b", {}, "Nur wenn: "), i.wenn + "."), h("p", { class: "leise" }, "Risiko: " + i.risiko))),
+    h("ul", { style: "padding-left:18px;border-top:1px solid var(--linie);padding-top:12px" }, p.regeln.map((r) => h("li", { style: "margin-bottom:6px" }, r))), h("p", { class: "leise" }, `Geschrieben ${wann(p.erstellt, { weekday: "short", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" })}. Ein Plan, noch kein Kauf.`)];
+  $("#plan").replaceChildren(vorbei ? h("details", {}, h("summary", {}, titel), ...inhalt) : h("div", {}, h("h2", {}, titel), ...inhalt));
+}
+planZeigen();
 // Mitteilungen: Das Handy erzeugt seinen Schlüssel selbst. Der Code dafür kommt einmal als Secret zu GitHub.
 const merk = { lies: () => { try { return JSON.parse(localStorage.getItem("robotrader.abo")); } catch { return null; } }, setz: (v) => { try { localStorage.setItem("robotrader.abo", JSON.stringify(v)); } catch {} } };
 const b64 = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");

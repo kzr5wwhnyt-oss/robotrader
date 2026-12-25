@@ -1,0 +1,232 @@
+{
+ "datum": "2026-12-28",
+ "erstellt": "2026-12-25T20:45:09+00:00",
+ "kurz": "Morgens halte ich Bargeld, ab 15:45 Uhr starte ich mit höchstens zwei US-Trades und zusammen rund 3.800 €. Treffen beide Stopps, kostet das etwa 245 €.",
+ "ideen": [
+  {
+   "s": "AGLT",
+   "name": "Agility Robotics",
+   "seite": "long",
+   "betrag": 1800,
+   "stopp_pct": 7,
+   "ziel_pct": 14,
+   "wenn": "Kurs hält sich über 17,86 $ (Schluss vom 24.12.) und ist nicht schon über 19,60 $",
+   "warum": "Stärkste Aktie auf meiner Liste: +23 % am 24.12. bei hohem Umsatz, weil die Roboter in den Kundeneinsatz gehen.",
+   "risiko": "Nach +169 % in einem Monat drohen Gewinnmitnahmen. Außerdem sind viele Altaktien zum Verkauf angemeldet."
+  },
+  {
+   "s": "MP",
+   "name": "MP Materials",
+   "seite": "long",
+   "betrag": 2000,
+   "stopp_pct": 5,
+   "ziel_pct": 9,
+   "wenn": "Kurs hält sich über 41,56 $ (Schluss vom 24.12.) und ist nicht schon über 45 $",
+   "warum": "Trump will das Chip-Gesetz bis 1. Januar unterschreiben, China droht mit einem Exportstopp für Seltene Erden. Am 24.12. drehte die Aktie von 36,80 auf 41,56 $.",
+   "risiko": "USA und China haben ihre Handelspause bis Juli 2027 verlängert. Entspannung drückt den Kurs."
+  },
+  {
+   "s": "IONQ",
+   "name": "IonQ",
+   "seite": "short",
+   "betrag": 1500,
+   "stopp_pct": 4.5,
+   "ziel_pct": 8,
+   "wenn": "Nur als Ersatz, falls eine der ersten beiden Ideen ausfällt, und nur unter 30,53 $ (Tief vom 24.12.)",
+   "warum": "Schwächste Aktie auf meiner Liste: Quantenwerte fallen, und ein Aktionär darf 3,45 Mio. Aktien verkaufen.",
+   "risiko": "Der Gesamtmarkt ist freundlich. Eine Erholung kann schnell gegen mich laufen."
+  }
+ ],
+ "regeln": [
+  "Bis 15:30 Uhr kaufe ich nur, wenn eine neue Meldung zu einer deutschen Aktie wirklich stark ist.",
+  "Eine starke neue Meldung schlägt den Plan. Passt keine Bedingung, kaufe ich nichts davon.",
+  "Größer werde ich erst, wenn der erste Trade im Plus ist."
+ ],
+ "meldungen": [
+  {
+   "id": "2026-12-24-AGLT-f",
+   "z": "2026-12-24T14:36+00:00",
+   "typ": "frueh",
+   "s": "AGLT",
+   "n": "Agility Robotics",
+   "p": 10.45,
+   "k": 16.06,
+   "w": "USD",
+   "titel": "Frühsignal: Agility Robotics +10 %: Digit geht in den Kundeneinsatz",
+   "was": "Digit-Roboter gehen laut Schlagzeile in kommerzielle Einsätze, kurz vor dem SPAC-Listing. Konkrete Auftragszahlen fehlen.",
+   "markt": "SPAC-Listings bringen oft Verkaufsdruck. Robotik-Werte könnten mitziehen, das ist aber nicht belegt.",
+   "tipp": "Long mit halber Position, Rest nach Rücksetzer. Stopp rund 8 % unter Kurs (ca. 14,80 $), Ziel +15–20 %. Größtes Risiko: Gewinnmitnahmen nach +26 % in 5 Tagen und das SPAC-Thema.",
+   "richtung": "long",
+   "ki": true,
+   "quellen": [
+    {
+     "t": "Agility Robotics (AGLT) Moves Digit Into Commercial Deployments Ahead Of SPAC Listing",
+     "q": "Simply Wall St.",
+     "u": "https://finance.yahoo.com/markets/stocks/articles/agility-robotics-aglt-moves-digit-051120928.html",
+     "z": "2026-12-23T05:11+00:00"
+    }
+   ],
+   "impact": {
+    "erwartet": "Weiteres Plus möglich, Ziel +15–20 %, bei Gewinnmitnahmen Rücksetzer bis ca. 8 %.",
+    "staerke": "mittel",
+    "richtung": "steigt",
+    "betroffen": []
+   },
+   "basis": {
+    "k": 16.06,
+    "spx": 7407.560059,
+    "z": "2026-12-24T14:36+00:00"
+   },
+   "serie": {
+    "anstieg_tage_in_folge": 1,
+    "veraenderung_5_tage_prozent": 26.3
+   },
+   "jetzt": {
+    "k": 17.86,
+    "seit": 11.21,
+    "z": "2026-12-25T20:39+00:00",
+    "markt": 0.32
+   }
+  },
+  {
+   "id": "2026-12-23-MP-f",
+   "z": "2026-12-23T18:39+00:00",
+   "typ": "frueh",
+   "s": "MP",
+   "n": "MP Materials",
+   "p": 10.16,
+   "k": 44.98,
+   "w": "USD",
+   "titel": "Frühsignal: MP Materials, China droht mit Exportstopp",
+   "was": "China erwägt ein Exportverbot für Seltene Erden als Antwort auf US-Chipbeschränkungen. Die Aktie profitiert von der Sorge vor Lieferengpässen.",
+   "markt": "Energy Fuels und US Antimony ziehen mit. Kippt der Handelsstreit, fallen die Werte gemeinsam zurück.",
+   "tipp": "Nicht zum Hoch nachkaufen: vier Tage Anstieg, und der Auslöser ist nur eine Drohung. Wer will, wartet auf einen Rücksetzer von 8–10 % und steigt mit halber Position ein, Stopp unter dem Tagestief. Risiko: China rudert zurück.",
+   "richtung": "abwarten",
+   "ki": true,
+   "quellen": [
+    {
+     "t": "MP Materials (MP) Shares Jump On China Rare Earth Export Risk",
+     "q": "Simply Wall St.",
+     "u": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-mp-shares-jump-180934432.html",
+     "z": "2026-12-23T18:09+00:00"
+    },
+    {
+     "t": "Rare Earth Stocks Jump as China Threatens New Export Controls in AI Chip Battle",
+     "q": "GuruFocus.com",
+     "u": "https://finance.yahoo.com/markets/stocks/articles/rare-earth-stocks-jump-china-164803564.html",
+     "z": "2026-12-23T16:48+00:00"
+    },
+    {
+     "t": "Rare earth stocks rally as China weighs export ban in retaliation for chip curbs",
+     "q": "Proactive",
+     "u": "https://www.proactiveinvestors.com/companies/news/1104050/rare-earth-stocks-rally-as-china-weighs-export-ban-in-retaliation-for-chip-curbs-1104050.html",
+     "z": "2026-12-23T16:33+00:00"
+    }
+   ],
+   "impact": {
+    "erwartet": "Kurs schwankt stark; bei Rückzieher Chinas deutlicher Rücksetzer, Branche zieht mit.",
+    "staerke": "hoch",
+    "richtung": "steigt",
+    "betroffen": [
+     {
+      "s": "UUUU",
+      "r": "steigt",
+      "k0": 6.920000076293945
+     },
+     {
+      "s": "UAMY",
+      "r": "steigt",
+      "k0": 2.909899950027466
+     }
+    ]
+   },
+   "basis": {
+    "k": 44.98,
+    "spx": 7356.549805,
+    "z": "2026-12-23T18:39+00:00"
+   },
+   "serie": {
+    "anstieg_tage_in_folge": 4,
+    "veraenderung_5_tage_prozent": 35.6
+   },
+   "jetzt": {
+    "k": 37.0965,
+    "seit": -17.53,
+    "z": "2026-12-24T14:31+00:00",
+    "markt": 0.64,
+    "betroffen": [
+     {
+      "s": "UUUU",
+      "seit": -8.74
+     },
+     {
+      "s": "UAMY",
+      "seit": -13.06
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-12-24-IONQ-1",
+   "z": "2026-12-23T23:03+00:00",
+   "typ": "unser",
+   "s": "IONQ",
+   "n": "IonQ, Inc.",
+   "p": -13.86,
+   "k": 31.21,
+   "w": "",
+   "titel": "IonQ: Quanten-Ausverkauf trifft die Aktie hart",
+   "was": "Quantenwerte verkaufen sich breit ab, laut Schlagzeile ist IonQ seit Jahresbeginn schon deutlich im Minus. Zusätzlich wird das Verwässerungsrisiko durch neue Aktien diskutiert.",
+   "markt": "Der Sektor zieht gemeinsam runter. Quanten-Konkurrenten wie Rigetti und D-Wave dürften mitfallen.",
+   "tipp": "Short auf IonQ, Einstieg nach einem Erholungsversuch, der an einem Widerstand scheitert. Größtes Risiko ist eine schnelle Gegenbewegung bei einer Sektor-Erholung. Stopp knapp über dem Tageshoch.",
+   "richtung": "short",
+   "ki": true,
+   "quellen": [
+    {
+     "t": "D-Wave's $15 Million Quantum Breakthrough Still Leaves One Big Question",
+     "q": "MarketBeat",
+     "u": "https://www.marketbeat.com/articles/d-waves-15-million-quantum-breakthrough-still-leaves-one-big-question/?utm_source=yahoofinance&utm_medium=yahoofinance",
+     "z": "2026-12-23T16:05+00:00"
+    }
+   ],
+   "impact": {
+    "erwartet": "Weiter schwach, Quanten-Sektor insgesamt unter Druck; Erholung eher kurzfristig",
+    "staerke": "hoch",
+    "richtung": "faellt",
+    "betroffen": [
+     {
+      "s": "RGTI",
+      "r": "faellt",
+      "k0": 10.65999984741211
+     },
+     {
+      "s": "QBTS",
+      "r": "faellt",
+      "k0": 8.96500015258789
+     }
+    ]
+   },
+   "basis": {
+    "k": 31.21,
+    "spx": 7378.439941,
+    "z": "2026-12-23T23:03+00:00"
+   },
+   "jetzt": {
+    "k": 31.02,
+    "seit": -0.61,
+    "z": "2026-12-25T20:39+00:00",
+    "markt": 0.71,
+    "betroffen": [
+     {
+      "s": "RGTI",
+      "seit": 1.13
+     },
+     {
+      "s": "QBTS",
+      "seit": 2.4
+     }
+    ]
+   }
+  }
+ ]
+}

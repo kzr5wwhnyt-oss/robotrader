@@ -4,6 +4,7 @@ from datetime import datetime, timedelta
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import trader as T
 T.log = lambda *a: None
+echt_plan, T.plan = T.plan, lambda j: None
 
 fehl = 0
 def ok(b, t):
@@ -94,6 +95,15 @@ st2 = T.neu(MO)
 def kaputt(p): raise ValueError("x")
 T.durchgang(st2, {"meldungen": [M("AAA")]}, MO, lambda s: Q(), kaputt)
 ok(not st2["gesehen"] and st2["tag"]["ki"] == 1, "KI-Ausfall: Meldung kommt später wieder")
+# Plan und Zeitfenster
+T.plan = echt_plan; t = MO.replace(hour=15, minute=46); q = Q(t, AGLT=18., MP=42., IONQ=30.); x = T.neu(t); x["tag"] = {"datum": "2026-12-28", "ki": 0}
+ok({m["s"] for m in T.kandidaten(x, {}, t)} == {"AGLT", "MP", "IONQ"} and T.kandidaten(x, {}, t.replace(minute=44)) == [], "Plan-Ideen kommen ab 15:45 Uhr zur Prüfung")
+r = lauf(x, [], {"meldungen": [{"id": m["id"], "aktion": "lassen" if m["s"] == "IONQ" else "kaufen", "betrag_eur": 1800, "stopp_pct": 6, "ziel_pct": 12, "grund": "Plan"} for m in T.plan_meldungen(x, t)]}, t, q)
+ok("dein_plan_fuer_heute" in r[0] and "17,86" in r[0] and [o["s"] for o in x["orders"]] == ["MP", "AGLT"] or [o["s"] for o in x["orders"]] == ["AGLT", "MP"], "Plan steht im Auftrag, Orders entstehen")
+ok(T.kandidaten(x, {}, t + 5 * MIN) == [] and [m["s"] for m in T.kandidaten(x, {}, t.replace(hour=16, minute=31))] == ["IONQ"], "Offenes wird später noch einmal geprüft, Gekauftes nicht")
+ok(T.plan(MO + timedelta(days=1)) is None and T.kandidaten(T.neu(t), {}, t + timedelta(days=1)) == [], "Plan gilt nur am Montag"); T.plan = lambda j: None
+ok(T.seit(MO).strftime("%d.%m") == "24.12" and T.seit(datetime(2027, 1, 4, 16, tzinfo=T.BERLIN)).strftime("%d.%m") == "31.12", "Meldungen über Feiertage und Wochenende gehen nicht verloren")
+ok(T.kandidaten(T.neu(MO), {"meldungen": [M("ANT")]}, MO) == [], "keine Anthropic-Aktien")
 # ohne Mitteilung kein Kauf
 x = T.neu(MO); lauf(x, [M("AAA")], {"meldungen": [E("AAA")]}); raus(x, MO); x["orders"][0].pop("gemeldet"); lauf(x, [], {}, MO + 5 * MIN); ok(not x["pos"] and len(x["orders"]) == 1, "ohne zugestellte Mitteilung wird nicht gekauft")
 y = copy.deepcopy(x); y["orders"][0]["gemeldet"] = T.iso(MO + 5 * MIN); lauf(y, [], {}, MO + 8 * MIN); ok(y["pos"]["AAA"]["bar"] > (MO + 5 * MIN).timestamp(), "späte Mitteilung: gekauft wird erst danach")

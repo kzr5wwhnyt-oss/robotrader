@@ -335,19 +335,54 @@ def bilanz(st):
     return out
 
 
+NIE = {"ANT"}  # Anthropic hat Claude entwickelt: Interessenkonflikt
+PLAN_ZEITEN = (15 * 60 + 45, 16 * 60 + 30, 17 * 60 + 30)  # Berlin: dann werden die Ideen aus plan.json geprüft
+
+
+def plan(jetzt, pfad=os.path.join(os.path.dirname(os.path.abspath(__file__)), "plan.json")):
+    """Vorab veröffentlichter Plan, gilt nur an seinem Tag."""
+    try:
+        with open(pfad, encoding="utf-8") as f:
+            p = json.load(f)
+        return p if p["datum"] == jetzt.astimezone(BERLIN).strftime("%Y-%m-%d") else None
+    except (OSError, ValueError, KeyError):
+        return None
+
+
+def plan_meldungen(st, jetzt):
+    """Meldungen zum Plan, zu jeder Prüfzeit einmal, solange die Aktie heute noch nicht gehandelt wurde."""
+    p, b = plan(jetzt), jetzt.astimezone(BERLIN)
+    n = sum(b.hour * 60 + b.minute >= z for z in PLAN_ZEITEN)
+    if not p or not n or b.hour >= 19:
+        return []
+    weg = set(st["pos"]) | {o["s"] for o in st["orders"]} | {t["s"] for t in st["geschlossen"] if t["auf"][:10] == p["datum"]}
+    return [{**m, "id": f"{m['id']}-plan{n}"} for m in p["meldungen"] if m["s"] not in weg and f"{m['id']}-plan{n}" not in st["gesehen"]]
+
+
+def seit(jetzt):
+    """Meldungen zählen ab derselben Uhrzeit am letzten Handelstag, Wochenende und Feiertage zählen also mit."""
+    t = jetzt - timedelta(days=1)
+    while t.astimezone(BERLIN).weekday() >= 5 or t.astimezone(BERLIN).strftime("%Y-%m-%d") in FEIERTAGE:
+        t -= timedelta(days=1)
+    return t
+
+
 def kandidaten(st, live, jetzt):
     """Noch nicht beurteilte Kursfalke-Meldungen zu Aktien, deren Börse gerade offen ist (die neueste je Aktie)."""
-    ab, out = jetzt - timedelta(hours=72 if jetzt.astimezone(BERLIN).weekday() == 0 else 24), {}  # montags auch das Wochenende
+    ab, out = seit(jetzt), {}
     for m in live.get("meldungen") or []:
         s = m.get("s")
         try:
             z = datetime.fromisoformat(m["z"])
         except (KeyError, TypeError, ValueError):
             continue
-        if not isinstance(s, str) or not TICKER.match(s) or not m.get("id") or m["id"] in st["gesehen"] or not ab <= z <= jetzt + timedelta(minutes=5):
+        if not isinstance(s, str) or not TICKER.match(s) or s in NIE or not m.get("id") or m["id"] in st["gesehen"] or not ab <= z <= jetzt + timedelta(minutes=5):
             continue
         if handelszeit(s, jetzt) and (s not in out or m["z"] > out[s]["z"]):
             out[s] = m
+    for m in plan_meldungen(st, jetzt):
+        if handelszeit(m["s"], jetzt):
+            out.setdefault(m["s"], m)  # eine neue Meldung zur selben Aktie geht vor
     return sorted(out.values(), key=lambda m: m["z"], reverse=True)[:12]
 
 
@@ -379,6 +414,7 @@ def auftrag(st, kand, live, Q, jetzt):
     daten = {"challenge": {"start_eur": START, "ziel_eur": ZIEL, "bis": st["ende"], "handelstage_uebrig_mit_heute": len(rest), "fehlt_noch_pct": round((ZIEL / eq - 1) * 100, 1) if eq > 0 else None},
              "alle_positionen_mal_depot": round(brutto(st, Q) / eq, 2) if eq > 0 else None, "zeit_berlin": jetzt.astimezone(BERLIN).strftime("%A %d.%m.%Y %H:%M"), "depotwert_eur": round(eq, 2), "groesster_betrag_bei_4_prozent_stopp_eur": round(min(hoechstens(st, Q, 0.04), eq * MAX_RISIKO / 0.04)) if eq > NOTBREMSE else 0, "noch_nicht_ausgefuehrte_orders": [o["s"] for o in st["orders"]],
              "offene_positionen": pos, "marktlage": lage(live), "neue_meldungen": [meldung_kurz(m, Q) for m in kand],
+             "dein_plan_fuer_heute": {k: p[k] for k in ("kurz", "ideen", "regeln")} if (p := plan(jetzt)) else None,
              "deine_lektionen": [{"text": l["text"], "belege": len(l["belege"])} for l in st["lektionen"]], "deine_bilanz": bilanz(st),
              "letzte_abschluesse": [{k: t[k] for k in ("id", "s", "seite", "typ", "titel", "pct", "pnl", "hebel", "markt_pct", "anlass")} for t in st["geschlossen"][-12:]]}
     return f"""Du führst ein eigenes Depot mit Spielgeld. Deine Challenge: aus {START:.0f} € in {HANDELSTAGE} Handelstagen {ZIEL:.0f} € machen, und dabei Handeln lernen. Du entscheidest selbst.
@@ -397,6 +433,8 @@ So entscheidest du:
 - Übernahmen gegen bar: Der Kurs endet am Angebotspreis. Vergleiche den Restabstand mit dem Verlust, falls der Deal platzt.
 - Nutze deine Lektionen und deine Bilanz. Wenige Belege sind ein Hinweis, kein Gesetz.
 - Prüfe auch offene Positionen: Gilt die These noch? Wenn nein, schließen.
+- "dein_plan_fuer_heute" hast du vorab mit Recherche geschrieben und veröffentlicht. Prüfe jede Bedingung ("wenn") am Feld "kurs_jetzt". Ist sie erfüllt und spricht nichts Neues dagegen,
+  setze die Idee mit den geplanten Beträgen um. Weichst du ab, sag im Grund warum. Ist sie nicht erfüllt: "lassen".
 - Erfinde keine Fakten. Was nicht in den Daten steht, weißt du nicht.
 
 Regeln, die der Code durchsetzt: höchstens {MAX_POS} Positionen, je höchstens {MAX_ANTEIL} × Depotwert, alle zusammen höchstens {HEBEL:.0f} × Depotwert,
