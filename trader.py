@@ -1,4 +1,4 @@
-"""Lehrgeld: Claude handelt mit Spielgeld, allein nach den Nachrichten von Kursfalke. Nur Daytrades.
+"""Robotrader: Claude handelt mit Spielgeld, allein nach den Nachrichten von Kursfalke. Nur Daytrades.
 Die Challenge: aus 3.000 € in einer Börsenwoche (5 Handelstage) 5.000 € machen.
 
 Kein Trade im Nachhinein:
@@ -527,7 +527,7 @@ def durchgang(st, live, jetzt, kurse=yahoo, frage=frage_claude):
 
 def kursfalke():
     import requests  # kommt mit yfinance
-    r = requests.get(QUELLE, headers={"User-Agent": "lehrgeld"}, timeout=30)
+    r = requests.get(QUELLE, headers={"User-Agent": "robotrader"}, timeout=30)
     r.raise_for_status()
     return r.json()
 

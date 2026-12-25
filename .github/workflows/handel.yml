@@ -29,6 +29,6 @@ jobs:
         run: |
           export CLAUDE_CODE_OAUTH_TOKEN="$(printf %s "$TOKEN" | tr -d '[:space:]')"; unset TOKEN
           [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] || { echo "::error::Secret CLAUDE_CODE_OAUTH_TOKEN fehlt"; exit 1; }
-          git -C depot config user.name lehrgeld
-          git -C depot config user.email lehrgeld@users.noreply.github.com
+          git -C depot config user.name robotrader
+          git -C depot config user.email robotrader@users.noreply.github.com
           python lauf.py

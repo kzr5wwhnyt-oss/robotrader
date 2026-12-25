@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lehrgeld</title>
+<title>Robotrader</title>
 <meta name="description" content="Claude handelt mit Spielgeld: aus 3.000 € in einer Börsenwoche 5.000 € machen.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com; img-src 'self' data:">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Lehrgeld">
-<meta name="theme-color" content="#e6ece6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14201b" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Robotrader">
+<meta name="theme-color" content="#10231c">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -28,7 +28,7 @@ h2 { font: 700 1.15rem var(--text); margin: 34px 0 6px; }
 p { margin: 0 0 8px; overflow-wrap: anywhere; }
 .z { font-family: var(--zahl); font-variant-numeric: tabular-nums; }
 .plus { color: var(--plus); } .minus { color: var(--minus); } .leise { color: var(--blass); font-size: .88rem; }
-.wert { font: 700 clamp(3.4rem, 19vw, 5.6rem)/1 var(--zahl); letter-spacing: -.02em; margin: 18px 0 4px; }
+.wert { font: 700 clamp(3.4rem, 19vw, 5.6rem)/1 var(--zahl); letter-spacing: -.02em; margin: 22px 0 4px; }
 .wert small { font-size: .5em; margin-left: .12em; }
 .seit { font: 700 1.3rem var(--zahl); margin: 0 0 14px; }
 .kurve { margin: 0 -18px; } .kurve svg { display: block; width: 100%; height: auto; }
@@ -53,12 +53,21 @@ p { margin: 0 0 8px; overflow-wrap: anywhere; }
 .mehr { width: 100%; font: 600 .95rem var(--text); color: var(--tinte); background: none; border: 1px solid var(--linie); border-radius: 4px; min-height: 46px; cursor: pointer; }
 ol { margin: 0; padding: 0; list-style: none; }
 details { border-top: 1px solid var(--linie); margin-top: 34px; } summary { padding: 14px 0; font-weight: 700; cursor: pointer; } details li { margin-bottom: 7px; } details ul { padding-left: 18px; margin: 0 0 10px; }
+/* Kopfbereich: immer dunkel, volle Breite */
+.buehne { --papier: #10231c; --tinte: #f0f5f1; --blass: #a3b8ad; --linie: #2a4439; --plus: #6fe0ab; --minus: #ff9184; --markt: #9fb2c8; background: var(--papier); color: var(--tinte);
+  margin: calc(-14px - env(safe-area-inset-top)) calc(50% - 50vw) 0; padding: calc(14px + env(safe-area-inset-top)) max(18px, calc(50vw - 292px)) 20px; }
+.lage { font-size: 1.05rem; margin-bottom: 14px; }
+.tage { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin-top: 18px; }
+.tage div { border-top: 3px solid var(--linie); padding-top: 7px; min-width: 0; } .tage .plus { border-color: var(--plus); } .tage .minus { border-color: var(--minus); } .tage .jetzt { border-color: var(--tinte); }
+.tage span { display: block; font-size: .78rem; color: var(--blass); } .tage b { font: 700 1.02rem var(--zahl); white-space: nowrap; }
+.bilanz h2 { font-size: 1.6rem; line-height: 1.2; margin: 26px 0 8px; } .bilanz .zahlen { margin-top: 14px; }
+.zahlen b { white-space: nowrap; }
 :focus-visible { outline: 3px solid var(--markt); outline-offset: 2px; }
 </style>
 </head>
 <body>
 <main>
-  <header><h1>Lehrgeld</h1><button id="stand" type="button">Lädt …</button></header>
+  <div class="buehne"><header><h1>Robotrader</h1><button id="stand" type="button">Lädt …</button></header><div id="kopf"></div></div>
   <div id="app"></div>
   <details>
     <summary>So läuft die Challenge</summary>
@@ -108,8 +117,8 @@ function kurve() {
     ${T.map((t, i) => `<line x1="${x(i)}" x2="${x(i)}" y1="${O}" y2="${H - U}" stroke="var(--linie)"/><text x="${x(i + .5)}" y="${H - 8}" text-anchor="middle"${t === heute ? ' style="fill:var(--tinte)"' : ""}>${tag(t, { weekday: "short" })}</text>`).join("")}
     <line x1="${L}" x2="${W - R}" y1="${y(Z)}" y2="${y(Z)}" stroke="var(--plus)" stroke-width="2"/><text x="${L + 5}" y="${y(Z) - 7}" style="fill:var(--plus)">Ziel ${eur(Z)}</text>
     <line x1="${L}" x2="${W - R}" y1="${y(S)}" y2="${y(S)}" stroke="var(--blass)" stroke-dasharray="2 5"/><text x="${W - R - 4}" y="${y(S) + 15}" text-anchor="end">Start ${eur(S)}</text>
-    <path d="${weg(2)}" fill="none" stroke="var(--markt)" stroke-width="2"/><path d="${weg(1)}" fill="none" stroke="var(--tinte)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-    ${e ? `<circle cx="${x(e[0])}" cy="${y(e[1])}" r="5.5" fill="var(--tinte)"/>` : ""}</svg>`;
+    ${P.length > 1 ? `<path d="${weg(1)}L${x(e[0]).toFixed(1)} ${y(S)}L${x(P[0][0]).toFixed(1)} ${y(S)}Z" fill="${D.wert >= S ? "var(--plus)" : "var(--minus)"}" opacity=".16"/>` : ""}<path d="${weg(2)}" fill="none" stroke="var(--markt)" stroke-width="2"/><path d="${weg(1)}" fill="none" stroke="var(--tinte)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    ${e ? `<circle cx="${x(e[0])}" cy="${y(e[1])}" r="4.5" fill="var(--tinte)"/>` : ""}</svg>`;
   return [b, h("div", { class: "legende" }, h("span", {}, h("i", { style: "border-color:var(--tinte)" }), "Claude"), h("span", {}, h("i", { style: "border-color:var(--markt)" }), "3.000 € im S&P 500"))];
 }
 
@@ -159,6 +168,24 @@ function eintrag(e) {
     e.aktion === "anpassen" ? h("p", { class: "leise" }, `Stopp von ${preis(e.s, e.alt)} auf ${preis(e.s, e.neu)}.`) : !e.ok && e.hinweis ? h("p", { class: "leise" }, `Nicht ausgeführt: ${e.hinweis}.`) : null);
 }
 
+// Ergebnis je Handelstag: letzter Depotwert des Tages gegen den des Vortags
+function tage() {
+  const heute = berlinTag(new Date()); let vor = D.startgeld;
+  return boersentage().map((t) => { const w = D.verlauf.filter((x) => berlinTag(x[0]) === t), e = w.length ? w[w.length - 1][1] : null, d = e == null ? null : e - vor; if (e != null) vor = e; return { t, d, jetzt: t === heute && !D.fertig }; });
+}
+const tagleiste = () => h("div", { class: "tage" }, tage().map((x) => h("div", { class: [x.d == null ? "" : farbe(x.d), x.jetzt ? "jetzt" : ""].join(" ") }, h("span", {}, tag(x.t, { weekday: "short", day: "numeric", month: "numeric" })), h("b", { class: x.d == null ? "" : farbe(x.d) }, x.d == null ? "–" : mitVz(x.d, 0, "€")))));
+
+function bilanz() {  // erscheint nach dem letzten Handelstag
+  const T = D.geschlossen, S = D.startgeld, g = D.wert - S, markt = D.verlauf[D.verlauf.length - 1][2] - S, sort = T.slice().sort((a, b) => b.pnl - a.pnl), kosten = T.reduce((a, t) => a + t.kosten, 0), gew = T.filter((t) => t.pnl > 0).length;
+  const titel = D.wert >= D.zielgeld ? "Geschafft: Aus 3.000 € wurden 5.000 €." : g > 0 ? "Gewinn gemacht, Ziel verfehlt." : g < 0 ? "Verloren: Das war Lehrgeld." : "Null auf null.";
+  const zelle = (t, v, c) => h("div", {}, h("b", { class: c || "" }, v), h("span", {}, t)), zeile = (was, t) => h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, `${was}: ${t.name}`), h("span", { class: "z " + farbe(t.pnl) }, mitVz(t.pnl, 2, "€"))), h("p", {}, t.grund));
+  return h("section", { class: "bilanz" }, h("h2", {}, titel),
+    h("p", {}, `${T.length === 1 ? "Ein Trade" : T.length + " Trades"} in ${boersentage().length} Handelstagen. Im S&P 500 wären es im selben Zeitraum ${mitVz(markt, 0, "€")} gewesen, bei Claude sind es ${mitVz(g, 0, "€")}.`),
+    h("div", { class: "zahlen" }, zelle("Ziel erreicht zu", nf(Math.max(0, Math.min(100, g / (D.zielgeld - S) * 100)), 0) + "\u00a0%"), zelle("Gewinner", T.length ? `${gew} von ${T.length}` : "–"), zelle("Kosten", eur(kosten))),
+    D.fazit && D.fazit.text ? h("p", { style: "margin-top:14px" }, `Claudes Fazit: ${D.fazit.text}`) : null,
+    sort.length ? zeile("Bester Trade", sort[0]) : null, sort.length > 1 ? zeile("Schlechtester Trade", sort[sort.length - 1]) : null);
+}
+
 function tagebuch() {
   const gehandelt = D.geschlossen.concat(D.entscheidungen.filter((e) => ["anpassen", "verfallen"].includes(e.aktion) || (e.aktion !== "lassen" && !e.ok))), aus = D.entscheidungen.filter((e) => e.aktion === "lassen");
   const L = (sicht === "trades" ? gehandelt : aus).slice().sort((a, b) => (b.zu || b.z).localeCompare(a.zu || a.z));
@@ -169,23 +196,23 @@ function tagebuch() {
 }
 
 function zeichnen() {
-  const app = $("#app");
+  const app = $("#app"), kopf = $("#kopf");
   if (!D || !D.verlauf || !D.verlauf.length) {
-    app.replaceChildren(h("div", { class: "wert z" }, "3.000", h("small", {}, "€")), h("p", { class: "seit" }, "Ziel: 5.000 € in 5 Handelstagen"),
-      h("p", {}, "Claude legt los, sobald die Börse wieder öffnet. Dann siehst du hier jeden Trade mit Uhrzeit, Kurs, Begründung und Beleg."));
+    kopf.replaceChildren(h("div", { class: "wert z" }, "3.000", h("small", {}, "€")), h("p", { class: "seit" }, "Ziel: 5.000 € in 5 Handelstagen"));
+    app.replaceChildren(h("p", { style: "margin-top:22px" }, "Claude legt am Montag los, sobald die Börse öffnet. Dann siehst du hier jeden Trade mit Uhrzeit, Kurs, Begründung und Beleg."));
     return;
   }
   const S = D.startgeld, Z = D.zielgeld, g = D.wert - S, T = boersentage(), heute = berlinTag(new Date()), rest = T.filter((t) => t >= heute).length, zu = D.geschlossen, gew = zu.filter((t) => t.pnl > 0).length;
   const markt = D.verlauf[D.verlauf.length - 1][2], tg = D.tag && D.tag.datum === heute ? D.wert - D.tag.wert : null, pos = Object.entries(D.pos);
   const lage = D.fertig ? (D.wert >= Z ? "Challenge geschafft." : `Challenge vorbei, ${eur(Z - D.wert)} unter dem Ziel.`) : D.wert >= Z ? "Ziel erreicht, die Woche läuft noch." : `Noch ${eur(Z - D.wert)} bis zum Ziel, ${rest === 1 ? "letzter Handelstag" : rest + " Handelstage übrig"}.`;
   const zelle = (t, v, c) => h("div", {}, h("b", { class: c || "" }, v), h("span", {}, t));
-  app.replaceChildren(...[
-    h("div", { class: "wert z" }, eur(D.wert).replace("\u00a0€", ""), h("small", {}, "€")),
-    h("p", { class: "seit " + farbe(g) }, `${mitVz(g, 0, "€")} (${mitVz(g / S * 100, 1, "%")})`), h("p", {}, lage), ...kurve(),
-    h("div", { class: "zahlen" }, zelle("heute", tg == null ? "–" : mitVz(tg, 0, "€"), tg == null ? "" : farbe(tg)), zelle("gegen S&P 500", mitVz(D.wert - markt, 0, "€"), farbe(D.wert - markt)), zelle("Gewinner", zu.length ? `${gew} von ${zu.length}` : "–"),
+  kopf.replaceChildren(h("div", { class: "wert z" }, eur(D.wert).replace("\u00a0€", ""), h("small", {}, "€")),
+    h("p", { class: "seit " + farbe(g) }, `${mitVz(g, 0, "€")} (${mitVz(g / S * 100, 1, "%")})`), h("p", { class: "lage" }, lage), ...kurve(), tagleiste());
+  app.replaceChildren(...[ D.fertig ? bilanz() : null,
+    D.fertig ? null : h("div", { class: "zahlen" }, zelle("heute", tg == null ? "–" : mitVz(tg, 0, "€"), tg == null ? "" : farbe(tg)), zelle("gegen S&P 500", mitVz(D.wert - markt, 0, "€"), farbe(D.wert - markt)), zelle("Gewinner", zu.length ? `${gew} von ${zu.length}` : "–"),
       zelle("Hoch", eur(D.hoch)), zelle("Tief", eur(D.tief)), zelle("investiert", D.wert > 0 ? nf(D.brutto / D.wert * 100, 0) + " %" : "–")),
-    D.gedanke && D.gedanke.text ? h("div", { class: "gedanke" }, h("p", {}, D.fazit && D.fazit.z > D.gedanke.z ? D.fazit.text : D.gedanke.text), h("p", { class: "leise" }, `Claude, ${zeit(D.fazit && D.fazit.z > D.gedanke.z ? D.fazit.z : D.gedanke.z)}`)) : null,
-    h("h2", {}, "Gerade offen"), ...(pos.length || D.orders.length ? D.orders.map(order).concat(pos.map(position)) : [h("p", { class: "leise" }, D.fertig ? "Alles verkauft." : "Gerade nichts offen.")]),
+    !D.fertig && D.gedanke && D.gedanke.text ? h("div", { class: "gedanke" }, h("p", {}, D.fazit && D.fazit.z > D.gedanke.z ? D.fazit.text : D.gedanke.text), h("p", { class: "leise" }, `Claude, ${zeit(D.fazit && D.fazit.z > D.gedanke.z ? D.fazit.z : D.gedanke.z)}`)) : null,
+    ...(D.fertig ? [] : [h("h2", {}, "Gerade offen")]), ...(D.fertig ? [] : pos.length || D.orders.length ? D.orders.map(order).concat(pos.map(position)) : [h("p", { class: "leise" }, "Gerade hält Claude nichts.")]),
     ...tagebuch(),
     h("h2", {}, "Gelernt"), D.lektionen.length ? h("ol", {}, D.lektionen.map((l) => h("li", { class: "eintrag" }, l.text, h("p", { class: "leise" }, l.belege.length < 3 ? `Erst ${l.belege.length === 1 ? "ein Beleg" : l.belege.length + " Belege"}, noch unsicher` : `${l.belege.length} Belege`)))) : h("p", { class: "leise" }, "Die erste Lektion gibt es nach dem ersten ausgewerteten Tag."),
   ].filter(Boolean));
