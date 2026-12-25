@@ -93,4 +93,8 @@ st2 = T.neu(MO)
 def kaputt(p): raise ValueError("x")
 T.durchgang(st2, {"meldungen": [M("AAA")]}, MO, lambda s: Q(), kaputt)
 ok(not st2["gesehen"] and st2["tag"]["ki"] == 1, "KI-Ausfall: Meldung kommt später wieder")
+import json, tempfile
+f = os.path.join(tempfile.mkdtemp(), "depot.json"); open(f, "w").write('{"wartet": true}')
+ok(T.laden(f, MO)["cash"] == 3000, "Wartedatei wird am Montag zum frischen Depot")
+T.speichern(st, f); ok(T.laden(f, MO) == json.loads(json.dumps(st)), "laufendes Depot wird unverändert weitergeführt")
 print("Fehler:", fehl); sys.exit(bool(fehl))

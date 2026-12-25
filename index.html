@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Robotrader</title>
 <meta name="description" content="Claude handelt mit Spielgeld: aus 3.000 € in einer Börsenwoche 5.000 € machen.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com; img-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; img-src 'self' data:">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Robotrader">
 <meta name="theme-color" content="#10231c">
@@ -85,7 +85,8 @@ details { border-top: 1px solid var(--linie); margin-top: 34px; } summary { padd
 <script>
 "use strict";
 const LOKAL = ["localhost", "127.0.0.1"].includes(location.hostname);
-const URL_DEPOT = LOKAL ? "depot/depot.json" : `https://raw.githubusercontent.com/${location.hostname.split(".")[0]}/${location.pathname.split("/")[1]}/depot/depot.json`;
+const PFAD = `${location.hostname.split(".")[0]}/${location.pathname.split("/")[1]}`;
+const QUELLEN = LOKAL ? ["depot/depot.json"] : [`https://raw.githubusercontent.com/${PFAD}/depot/depot.json?t=`, `https://api.github.com/repos/${PFAD}/contents/depot.json?ref=depot&t=`];
 const REPO = LOKAL ? "https://example.org" : `https://github.com/${location.hostname.split(".")[0]}/${location.pathname.split("/")[1]}`;
 let D = null, sicht = "trades", anzahl = 12;
 const $ = (s) => document.querySelector(s);
@@ -221,14 +222,19 @@ function zeichnen() {
 async function laden() {
   const s = $("#stand");
   try {
-    const r = await fetch(`${URL_DEPOT}?t=${Math.floor(Date.now() / 60e3)}`, { cache: "no-store" });
-    if (r.status === 404) D = null; else if (!r.ok) throw 0; else D = await r.json();
+    let neu = null;
+    for (const u of QUELLEN) {  // zweiter Weg, falls GitHub den ersten drosselt
+      try { const r = await fetch(LOKAL ? u : u + Math.floor(Date.now() / 60e3), { cache: "no-store", signal: AbortSignal.timeout(8000), headers: u.includes("api.") ? { Accept: "application/vnd.github.raw+json" } : {} }); if (r.ok) { neu = await r.json(); break; } } catch {}
+    }
+    if (!neu) throw 0;
+    D = neu;
     zeichnen(); s.textContent = D && D.stand ? `Stand ${zeit(D.stand)}` : "Wartet auf den Start";
   } catch { if (!D) zeichnen(); s.textContent = "Keine Verbindung, antippen"; }
 }
 $("#stand").addEventListener("click", laden);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") laden(); });
 setInterval(() => { if (document.visibilityState === "visible") laden(); }, 120e3);
+zeichnen();
 laden();
 </script>
 </body>

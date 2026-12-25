@@ -536,7 +536,8 @@ def laden(pfad, jetzt):
     if not os.path.exists(pfad):
         return neu(jetzt)
     with open(pfad, encoding="utf-8") as f:
-        return json.load(f)  # kaputte Datei: lieber abbrechen als das Depot auf Anfang setzen
+        d = json.load(f)  # kaputte Datei: lieber abbrechen als das Depot auf Anfang setzen
+    return neu(jetzt) if d.get("wartet") else d
 
 
 def speichern(st, pfad):
