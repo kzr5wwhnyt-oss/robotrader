@@ -88,6 +88,7 @@ ok(st2["entscheidungen"][0]["folge"] == 30.0, "Ausgelassenes wird am Tagesende n
 a = copy.deepcopy(st); t = MO.replace(hour=22, minute=8); a["ende"] = "2026-12-28"
 T.durchgang(a, {}, t, lambda s: Q(t), lambda p: {"lektionen": [{"text": "Echt", "belege": ["T1", "T99"]}, {"text": "Ohne", "belege": ["T77"]}], "fazit": "x"})
 ok([(l["text"], l["belege"]) for l in a["lektionen"]] == [("Echt", ["T1"])] and a.get("fertig"), "Lektionen nur mit echten Belegen, Woche danach abgeschlossen")
+ok(a["tagesfazit"] == {"2026-12-28": "x"}, "Tagesfazit wird je Tag aufgehoben")
 ok(T.ende_tag(MO) == "2027-01-04", "5 Handelstage ab 28.12., Neujahr zählt nicht")
 st2 = T.neu(MO)
 def kaputt(p): raise ValueError("x")

@@ -58,7 +58,7 @@ details { border-top: 1px solid var(--linie); margin-top: 34px; } summary { padd
   margin: calc(-14px - env(safe-area-inset-top)) calc(50% - 50vw) 0; padding: calc(14px + env(safe-area-inset-top)) max(18px, calc(50vw - 292px)) 20px; }
 .lage { font-size: 1.05rem; margin-bottom: 14px; }
 .tage { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin-top: 18px; }
-.tage div { border-top: 3px solid var(--linie); padding-top: 7px; min-width: 0; } .tage .plus { border-color: var(--plus); } .tage .minus { border-color: var(--minus); } .tage .jetzt { border-color: var(--tinte); }
+.tage button { font: inherit; color: inherit; text-align: left; background: none; border: 0; border-top: 3px solid var(--linie); border-radius: 0; padding: 7px 0 8px 4px; min-width: 0; min-height: 56px; cursor: pointer; } .tage button:disabled { cursor: default; opacity: .6; } .tage button[aria-pressed="true"] { background: #1e3a2f; } .tage .plus { border-color: var(--plus); } .tage .minus { border-color: var(--minus); } .tage .jetzt { border-color: var(--tinte); }
 .tage span { display: block; font-size: .78rem; color: var(--blass); } .tage b { font: 700 1.02rem var(--zahl); white-space: nowrap; }
 .bilanz h2 { font-size: 1.6rem; line-height: 1.2; margin: 26px 0 8px; } .bilanz .zahlen { margin-top: 14px; }
 .zahlen b { white-space: nowrap; }
@@ -88,7 +88,7 @@ const LOKAL = ["localhost", "127.0.0.1"].includes(location.hostname);
 const PFAD = `${location.hostname.split(".")[0]}/${location.pathname.split("/")[1]}`;
 const QUELLEN = LOKAL ? ["depot/depot.json"] : [`https://raw.githubusercontent.com/${PFAD}/depot/depot.json?t=`, `https://api.github.com/repos/${PFAD}/contents/depot.json?ref=depot&t=`];
 const REPO = LOKAL ? "https://example.org" : `https://github.com/${location.hostname.split(".")[0]}/${location.pathname.split("/")[1]}`;
-let D = null, sicht = "trades", anzahl = 12;
+let D = null, sicht = "trades", anzahl = 12, tagwahl = null;
 const $ = (s) => document.querySelector(s);
 // Texte kommen aus Nachrichten: immer als Text einsetzen, nie als HTML
 function h(tag, a, ...k) { const e = document.createElement(tag); for (const [x, v] of Object.entries(a || {})) { if (v == null) continue; if (x === "on") e.addEventListener("click", v); else e.setAttribute(x, v); } e.append(...k.flat().filter((x) => x != null)); return e; }
@@ -171,10 +171,27 @@ function eintrag(e) {
 
 // Ergebnis je Handelstag: letzter Depotwert des Tages gegen den des Vortags
 function tage() {
-  const heute = berlinTag(new Date()); let vor = D.startgeld;
-  return boersentage().map((t) => { const w = D.verlauf.filter((x) => berlinTag(x[0]) === t), e = w.length ? w[w.length - 1][1] : null, d = e == null ? null : e - vor; if (e != null) vor = e; return { t, d, jetzt: t === heute && !D.fertig }; });
+  const heute = berlinTag(new Date()); let vor = D.startgeld, vorM = D.startgeld;
+  const V = D.verlauf, l = V[V.length - 1], punkte = D.stand > l[0] ? V.concat([[D.stand, D.wert, l[2]]]) : V;  // der letzte Tag endet immer beim aktuellen Depotwert
+  return boersentage().map((t) => { const w = punkte.filter((x) => berlinTag(x[0]) === t), e = w.length ? w[w.length - 1][1] : null, m = w.length ? w[w.length - 1][2] : null, x = { t, d: e == null ? null : e - vor, vor, e, m: m == null ? null : m - vorM, jetzt: t === heute && !D.fertig }; if (e != null) { vor = e; vorM = m; } return x; });
 }
-const tagleiste = () => h("div", { class: "tage" }, tage().map((x) => h("div", { class: [x.d == null ? "" : farbe(x.d), x.jetzt ? "jetzt" : ""].join(" ") }, h("span", {}, tag(x.t, { weekday: "short", day: "numeric", month: "numeric" })), h("b", { class: x.d == null ? "" : farbe(x.d) }, x.d == null ? "–" : mitVz(x.d, 0, "€")))));
+const tagleiste = () => h("div", { class: "tage" }, tage().map((x) => h("button", { type: "button", class: [x.d == null ? "" : farbe(x.d), x.jetzt ? "jetzt" : ""].join(" "), disabled: x.d == null ? "" : null, "aria-pressed": String(x.t === gewaehlt()), on: () => { tagwahl = x.t; zeichnen(); const z = $("#tagesbilanz"); if (z) z.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); } }, h("span", {}, tag(x.t, { weekday: "short" }).replace(".", "") + "\u00a0" + parseInt(x.t.slice(8), 10) + "."), h("b", { class: x.d == null ? "" : farbe(x.d) }, x.d == null ? "–" : mitVz(x.d, 0, "€")))));
+
+// ausgewählter Tag, sonst der letzte mit Daten
+function gewaehlt() { const m = tage().filter((x) => x.d != null); return (m.find((x) => x.t === tagwahl) || m[m.length - 1] || {}).t; }
+function tagesbilanz() {
+  const x = tage().find((y) => y.t === gewaehlt()); if (!x) return null;
+  const fazit = (D.tagesfazit || {})[x.t], laeuft = x.jetzt && !(D.tag && D.tag.datum === x.t && D.tag.rueckblick);
+  const T = D.geschlossen.filter((t) => berlinTag(t.zu) === x.t).sort((a, b) => b.pnl - a.pnl), aus = D.entscheidungen.filter((e) => e.aktion === "lassen" && berlinTag(e.z) === x.t).length;
+  const gew = T.filter((t) => t.pnl > 0).length, kosten = T.reduce((a, t) => a + t.kosten, 0), zelle = (t, v, c) => h("div", {}, h("b", { class: c || "" }, v), h("span", {}, t));
+  return h("section", { id: "tagesbilanz" }, h("h2", {}, `${laeuft ? "Zwischenstand" : "Tagesbilanz"} ${tag(x.t, { weekday: "long", day: "numeric", month: "long" })}`),
+    h("p", {}, `Von ${eur(x.vor)} auf ${eur(x.e)}, das sind `, h("b", { class: farbe(x.d) }, `${mitVz(x.d, 0, "€")} (${mitVz(x.d / x.vor * 100, 1, "%")})`), "."),
+    h("div", { class: "zahlen" }, zelle("Gewinner", T.length ? `${gew} von ${T.length}` : "–"), zelle("S&P 500 am Tag", mitVz(x.m, 0, "€"), farbe(x.m)), zelle("Kosten", eur(kosten))),
+    T.map((t) => h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, t.name), h("span", { class: "z " + farbe(t.pnl) }, mitVz(t.pnl, 2, "€"))),
+      h("p", { class: "leise" }, `${uhr(t.auf)} bis ${uhr(t.zu)} · ${t.seite === "short" ? "Short" : "Long"} · ${preis(t.s, t.kurs)} → ${preis(t.s, t.kurs_zu)} · ${ANLASS[t.anlass] || t.anlass}`))),
+    h("p", { class: "leise", style: "margin-top:12px" }, `${T.length ? "" : laeuft ? "Bisher kein Trade abgeschlossen. " : "Kein Trade an diesem Tag. "}${aus === 0 ? "Keine Meldung ausgelassen." : (aus === 1 ? "Eine Meldung" : aus + " Meldungen") + " geprüft und ausgelassen."}`),
+    fazit ? h("div", { class: "gedanke" }, h("p", {}, fazit), h("p", { class: "leise" }, "Claudes Fazit zum Tag")) : laeuft ? h("p", { class: "leise" }, "Claudes Fazit kommt nach 22 Uhr.") : null);
+}
 
 function bilanz() {  // erscheint nach dem letzten Handelstag
   const T = D.geschlossen, S = D.startgeld, g = D.wert - S, markt = D.verlauf[D.verlauf.length - 1][2] - S, sort = T.slice().sort((a, b) => b.pnl - a.pnl), kosten = T.reduce((a, t) => a + t.kosten, 0), gew = T.filter((t) => t.pnl > 0).length;
@@ -204,16 +221,17 @@ function zeichnen() {
     return;
   }
   const S = D.startgeld, Z = D.zielgeld, g = D.wert - S, T = boersentage(), heute = berlinTag(new Date()), rest = T.filter((t) => t >= heute).length, zu = D.geschlossen, gew = zu.filter((t) => t.pnl > 0).length;
-  const markt = D.verlauf[D.verlauf.length - 1][2], tg = D.tag && D.tag.datum === heute ? D.wert - D.tag.wert : null, pos = Object.entries(D.pos);
+  const markt = D.verlauf[D.verlauf.length - 1][2], pos = Object.entries(D.pos);
   const lage = D.fertig ? (D.wert >= Z ? "Challenge geschafft." : `Challenge vorbei, ${eur(Z - D.wert)} unter dem Ziel.`) : D.wert >= Z ? "Ziel erreicht, die Woche läuft noch." : `Noch ${eur(Z - D.wert)} bis zum Ziel, ${rest === 1 ? "letzter Handelstag" : rest + " Handelstage übrig"}.`;
   const zelle = (t, v, c) => h("div", {}, h("b", { class: c || "" }, v), h("span", {}, t));
   kopf.replaceChildren(h("div", { class: "wert z" }, eur(D.wert).replace("\u00a0€", ""), h("small", {}, "€")),
     h("p", { class: "seit " + farbe(g) }, `${mitVz(g, 0, "€")} (${mitVz(g / S * 100, 1, "%")})`), h("p", { class: "lage" }, lage), ...kurve(), tagleiste());
   app.replaceChildren(...[ D.fertig ? bilanz() : null,
-    D.fertig ? null : h("div", { class: "zahlen" }, zelle("heute", tg == null ? "–" : mitVz(tg, 0, "€"), tg == null ? "" : farbe(tg)), zelle("gegen S&P 500", mitVz(D.wert - markt, 0, "€"), farbe(D.wert - markt)), zelle("Gewinner", zu.length ? `${gew} von ${zu.length}` : "–"),
-      zelle("Hoch", eur(D.hoch)), zelle("Tief", eur(D.tief)), zelle("investiert", D.wert > 0 ? nf(D.brutto / D.wert * 100, 0) + " %" : "–")),
-    !D.fertig && D.gedanke && D.gedanke.text ? h("div", { class: "gedanke" }, h("p", {}, D.fazit && D.fazit.z > D.gedanke.z ? D.fazit.text : D.gedanke.text), h("p", { class: "leise" }, `Claude, ${zeit(D.fazit && D.fazit.z > D.gedanke.z ? D.fazit.z : D.gedanke.z)}`)) : null,
+    !D.fertig && D.gedanke && D.gedanke.text && !(D.fazit && D.fazit.z > D.gedanke.z) ? h("div", { class: "gedanke" }, h("p", {}, D.gedanke.text), h("p", { class: "leise" }, `So sieht Claude die Lage, ${zeit(D.gedanke.z)}`)) : null,
     ...(D.fertig ? [] : [h("h2", {}, "Gerade offen")]), ...(D.fertig ? [] : pos.length || D.orders.length ? D.orders.map(order).concat(pos.map(position)) : [h("p", { class: "leise" }, "Gerade hält Claude nichts.")]),
+    tagesbilanz(),
+    D.fertig ? null : h("h2", {}, "Woche bisher"), D.fertig ? null : h("div", { class: "zahlen" }, zelle("Trades", String(zu.length)), zelle("gegen S&P 500", mitVz(D.wert - markt, 0, "€"), farbe(D.wert - markt)), zelle("Gewinner", zu.length ? `${gew} von ${zu.length}` : "–"),
+      zelle("Hoch", eur(D.hoch)), zelle("Tief", eur(D.tief)), zelle("investiert", D.wert > 0 ? nf(D.brutto / D.wert * 100, 0) + " %" : "–")),
     ...tagebuch(),
     h("h2", {}, "Gelernt"), D.lektionen.length ? h("ol", {}, D.lektionen.map((l) => h("li", { class: "eintrag" }, l.text, h("p", { class: "leise" }, l.belege.length < 3 ? `Erst ${l.belege.length === 1 ? "ein Beleg" : l.belege.length + " Belege"}, noch unsicher` : `${l.belege.length} Belege`)))) : h("p", { class: "leise" }, "Die erste Lektion gibt es nach dem ersten ausgewerteten Tag."),
   ].filter(Boolean));

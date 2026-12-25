@@ -447,7 +447,7 @@ Bisherige Lektionen: {json.dumps([{k: l[k] for k in ("text", "belege")} for l in
 
 Gib die vollständige, überarbeitete Liste zurück: höchstens 10 Lektionen, konkret und überprüfbar, je ein Satz auf Deutsch. Widerlegte streichen, bestätigte behalten
 und ihre Belege ergänzen. "belege" enthält nur Kennungen von oben (T… oder A…). Ohne Beleg keine Lektion.
-Antworte NUR mit JSON: {{"lektionen": [{{"text": "...", "belege": ["T1"]}}], "fazit": "1 bis 2 Sätze zum heutigen Tag"}}""")
+Antworte NUR mit JSON: {{"lektionen": [{{"text": "...", "belege": ["T1"]}}], "fazit": "2 bis 3 Sätze Tagesbilanz: was lief gut, was schlecht, was machst du morgen anders"}}""")
     echt = {t["id"] for t in st["geschlossen"]} | {e["ref"] for e in st["entscheidungen"] if e.get("ref")} | {b for l in st["lektionen"] for b in l["belege"]}
     alt = {l["text"]: l["z"] for l in st["lektionen"]}
     neue = []
@@ -459,6 +459,7 @@ Antworte NUR mit JSON: {{"lektionen": [{{"text": "...", "belege": ["T1"]}}], "fa
     if neue or not st["lektionen"]:
         st["lektionen"] = neue
     st["fazit"] = {"z": iso(jetzt), "text": kurz(a.get("fazit"), 400)}
+    st.setdefault("tagesfazit", {})[jetzt.astimezone(BERLIN).strftime("%Y-%m-%d")] = st["fazit"]["text"]
     st["rueckblick"] = iso(jetzt)
     for e in aus:
         e["gelernt"] = True
