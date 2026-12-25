@@ -86,7 +86,7 @@ details { border-top: 1px solid var(--linie); margin-top: 34px; } summary { padd
 "use strict";
 const LOKAL = ["localhost", "127.0.0.1"].includes(location.hostname);
 const PFAD = `${location.hostname.split(".")[0]}/${location.pathname.split("/")[1]}`;
-const QUELLEN = LOKAL ? ["depot/depot.json"] : [`https://raw.githubusercontent.com/${PFAD}/depot/depot.json?t=`, `https://api.github.com/repos/${PFAD}/contents/depot.json?ref=depot&t=`];
+const QUELLEN = LOKAL ? ["depot/depot.json"] : [`https://api.github.com/repos/${PFAD}/contents/depot.json?ref=depot&t=`, `https://raw.githubusercontent.com/${PFAD}/depot/depot.json?t=`];
 const REPO = LOKAL ? "https://example.org" : `https://github.com/${location.hostname.split(".")[0]}/${location.pathname.split("/")[1]}`;
 let D = null, sicht = "trades", anzahl = 12, tagwahl = null;
 const $ = (s) => document.querySelector(s);
@@ -245,7 +245,7 @@ async function laden() {
   try {
     let neu = null;
     for (const u of QUELLEN) {  // zweiter Weg, falls GitHub den ersten drosselt
-      try { const r = await fetch(LOKAL ? u : u + Math.floor(Date.now() / 60e3), { cache: "no-store", signal: AbortSignal.timeout(8000), headers: u.includes("api.") ? { Accept: "application/vnd.github.raw+json" } : {} }); if (r.ok) { neu = await r.json(); break; } } catch {}
+      try { const r = await fetch(LOKAL ? u : u + Math.floor(Date.now() / 60e3), { cache: "no-store", signal: AbortSignal.timeout(6000), headers: u.includes("api.") ? { Accept: "application/vnd.github.raw+json" } : {} }); if (r.ok) { neu = await r.json(); break; } } catch {}
     }
     if (!neu) throw 0;
     D = neu;
