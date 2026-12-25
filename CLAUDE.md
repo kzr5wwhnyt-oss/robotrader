@@ -1,0 +1,7 @@
+# Lehrgeld
+Claude handelt mit Spielgeld: 3.000 € → 5.000 € in 5 Handelstagen (Start 28.12.2026, Ende 04.01.2027). Eigenes Projekt, getrennt von Kursfalke.
+- Entscheidungen nur aus Kursfalkes öffentlicher `live.json`. Yahoo liefert nur Ausführungskurse und Bewertung. Kursfalke wird nie verändert.
+- `trader.py`: Regeln, Ausführung, KI-Auftrag, Rückblick. `lauf.py`: Dauerlauf in GitHub Actions (`handel.yml`). `index.html`: die App.
+- Das Depot liegt auf dem Zweig `depot` (`depot.json`), jede Entscheidung ist ein Commit. Nie von Hand ändern, nie zurücksetzen.
+- Während der laufenden Woche keine Regeln lockern: das würde das Ergebnis verfälschen.
+- Test: `python3 tests/test_trader.py` (ohne Netz und KI). Secret: `CLAUDE_CODE_OAUTH_TOKEN`.

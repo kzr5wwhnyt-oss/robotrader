@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lehrgeld</title>
+<meta name="description" content="Claude handelt mit Spielgeld: aus 3.000 € in einer Börsenwoche 5.000 € machen.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com; img-src 'self' data:">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lehrgeld">
+<meta name="theme-color" content="#e6ece6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14201b" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root { --papier: #e6ece6; --blatt: #f4f7f3; --tinte: #14261f; --blass: #55675f; --linie: #c3cfc6; --plus: #0b6b45; --minus: #b3261e; --markt: #6d7f93;
+  --zahl: "DIN Alternate", "Bahnschrift", "Roboto Condensed", sans-serif; --text: "Avenir Next", "Segoe UI", Roboto, sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --papier: #14201b; --blatt: #1b2a24; --tinte: #e7efe9; --blass: #9db0a6; --linie: #33473e; --plus: #5fce9b; --minus: #ff8a7d; --markt: #9fb2c8; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--papier); color: var(--tinte); font: 400 1rem/1.45 var(--text); }
+main { max-width: 620px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom)); }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+h1 { font: 700 1.05rem var(--text); margin: 0; }
+#stand { font: inherit; font-size: .8rem; color: var(--blass); background: none; border: 0; padding: 8px 0; text-align: right; cursor: pointer; }
+h2 { font: 700 1.15rem var(--text); margin: 34px 0 6px; }
+p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.z { font-family: var(--zahl); font-variant-numeric: tabular-nums; }
+.plus { color: var(--plus); } .minus { color: var(--minus); } .leise { color: var(--blass); font-size: .88rem; }
+.wert { font: 700 clamp(3.4rem, 19vw, 5.6rem)/1 var(--zahl); letter-spacing: -.02em; margin: 18px 0 4px; }
+.wert small { font-size: .5em; margin-left: .12em; }
+.seit { font: 700 1.3rem var(--zahl); margin: 0 0 14px; }
+.kurve { margin: 0 -18px; } .kurve svg { display: block; width: 100%; height: auto; }
+.kurve text { font: 600 12px var(--zahl); fill: var(--blass); }
+.legende { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .82rem; color: var(--blass); margin: 6px 0 0; }
+.legende i { display: inline-block; width: 16px; border-top: 3px solid; vertical-align: middle; margin-right: 6px; }
+.zahlen { display: grid; grid-template-columns: repeat(3, 1fr); margin: 18px 0 0; border-top: 1px solid var(--linie); }
+.zahlen div { padding: 10px 8px 10px 0; border-bottom: 1px solid var(--linie); }
+.zahlen b { display: block; font: 700 1.2rem var(--zahl); } .zahlen span { font-size: .78rem; color: var(--blass); }
+.gedanke { background: var(--blatt); border-radius: 4px; padding: 14px 16px; margin-top: 22px; } .gedanke p:last-child { margin: 0; }
+.eintrag { border-top: 1px solid var(--linie); padding: 13px 0; }
+.kopf { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; } .kopf b { font-weight: 700; min-width: 0; overflow-wrap: anywhere; } .kopf .z { font-size: 1.12rem; font-weight: 700; white-space: nowrap; }
+.eintrag p { margin: 4px 0 0; } .eintrag a { color: inherit; text-underline-offset: 3px; }
+.spanne { position: relative; height: 4px; background: var(--linie); border-radius: 2px; margin: 16px 0 5px; }
+.spanne i { position: absolute; top: -5px; width: 4px; height: 14px; margin-left: -2px; border-radius: 2px; background: var(--tinte); }
+.enden { display: flex; justify-content: space-between; font-size: .8rem; color: var(--blass); }
+.wahl { display: flex; gap: 6px; margin: 8px 0 12px; }
+.wahl button { font: 600 .88rem var(--text); color: var(--tinte); background: none; border: 1px solid var(--linie); border-radius: 4px; padding: 10px 12px; min-height: 44px; cursor: pointer; }
+.wahl button[aria-pressed="true"] { background: var(--tinte); color: var(--papier); border-color: var(--tinte); }
+.mehr { width: 100%; font: 600 .95rem var(--text); color: var(--tinte); background: none; border: 1px solid var(--linie); border-radius: 4px; min-height: 46px; cursor: pointer; }
+ol { margin: 0; padding: 0; list-style: none; }
+details { border-top: 1px solid var(--linie); margin-top: 34px; } summary { padding: 14px 0; font-weight: 700; cursor: pointer; } details li { margin-bottom: 7px; } details ul { padding-left: 18px; margin: 0 0 10px; }
+:focus-visible { outline: 3px solid var(--markt); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Lehrgeld</h1><button id="stand" type="button">Lädt …</button></header>
+  <div id="app"></div>
+  <details>
+    <summary>So läuft die Challenge</summary>
+    <ul>
+      <li>Claude startet mit 3.000 € Spielgeld und will daraus in 5 Handelstagen 5.000 € machen. Es fließt kein echtes Geld.</li>
+      <li>Entschieden wird allein nach den Nachrichten von Kursfalke. Jede Entscheidung steht mit Begründung im Tagebuch, auch die ausgelassenen.</li>
+      <li>Höchstens 4 Positionen, zusammen höchstens das Dreifache des Depots. Jeder Trade hat einen Stopp, dort gehen höchstens rund 8 % des Depots verloren. Springt der Kurs über den Stopp, kann es mehr sein.</li>
+      <li>Jede Order kostet 1 € und 0,2 % Spanne. Gehandelt werden US-Aktien und Xetra-Werte zu Börsenzeiten, mit Kursen von Yahoo Finance.</li>
+      <li>Abends wertet Claude Abschlüsse und ausgelassene Meldungen aus. Die Lektionen daraus fließen in die nächsten Entscheidungen ein.</li>
+      <li>Am letzten Tag wird vor Börsenschluss alles verkauft.</li>
+    </ul>
+  </details>
+</main>
+<script>
+"use strict";
+const LOKAL = ["localhost", "127.0.0.1"].includes(location.hostname);
+const URL_DEPOT = LOKAL ? "depot/depot.json" : `https://raw.githubusercontent.com/${location.hostname.split(".")[0]}/${location.pathname.split("/")[1]}/depot/depot.json`;
+let D = null, sicht = "trades", anzahl = 12;
+const $ = (s) => document.querySelector(s);
+// Texte kommen aus Nachrichten: immer als Text einsetzen, nie als HTML
+function h(tag, a, ...k) { const e = document.createElement(tag); for (const [x, v] of Object.entries(a || {})) { if (v == null) continue; if (x === "on") e.addEventListener("click", v); else e.setAttribute(x, v); } e.append(...k.flat().filter((x) => x != null)); return e; }
+const nf = (v, d) => Math.abs(v).toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
+const rund = (v, d) => +(+v).toFixed(d) || 0;
+const eur = (v, d = 0) => (rund(v, d) < 0 ? "−" : "") + nf(rund(v, d), d) + " €";
+const mitVz = (v, d, einheit) => { const r = rund(v, d); return (r > 0 ? "+" : r < 0 ? "−" : "±") + nf(r, d) + " " + einheit; };
+const farbe = (v) => rund(v, 2) > 0 ? "plus" : rund(v, 2) < 0 ? "minus" : "";
+const wann = (z, o) => new Date(z).toLocaleString("de-DE", { timeZone: "Europe/Berlin", ...o });
+const zeit = (z) => wann(z, { weekday: "short", hour: "2-digit", minute: "2-digit" });
+const tag = (d, o = { weekday: "short", day: "numeric", month: "numeric" }) => new Date(d + "T12:00:00Z").toLocaleDateString("de-DE", o);
+const berlinTag = (z) => new Date(z).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+const FREI = ["2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26"];
+function boersentage() { const t = [], d = new Date(berlinTag(D.start) + "T12:00:00Z"); while (t.length < 15) { const s = d.toISOString().slice(0, 10); if (s > D.ende) break; if (d.getUTCDay() % 6 && !FREI.includes(s)) t.push(s); d.setUTCDate(d.getUTCDate() + 1); } return t; }
+
+function kurve() {
+  const T = boersentage(), W = 390, H = 250, L = 18, R = 18, O = 24, U = 26, S = D.startgeld, Z = D.zielgeld;
+  const P = D.verlauf.map(([z, w, m]) => { const i = T.indexOf(berlinTag(z)); const [hh, mm] = wann(z, { hour: "2-digit", minute: "2-digit" }).split(":").map(Number);
+    return i < 0 ? null : [i + Math.min(1, Math.max(0, (hh * 60 + mm - 540) / 790)), w, m]; }).filter(Boolean);
+  const alle = P.flatMap((p) => [p[1], p[2]]).concat(S, Z), mn = Math.min(...alle) - 120, mx = Math.max(...alle);
+  const x = (v) => L + v / T.length * (W - L - R), y = (v) => H - U - (v - mn) / (mx - mn) * (H - O - U);
+  const weg = (n) => P.map((p, i) => (i ? "L" : "M") + x(p[0]).toFixed(1) + " " + y(p[n]).toFixed(1)).join("");
+  const e = P[P.length - 1], heute = berlinTag(new Date());
+  const b = h("div", { class: "kurve" });
+  // nur Zahlen und eigene Texte, keine Nachrichtentexte
+  b.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Depotverlauf von ${eur(S)} Richtung ${eur(Z)}, aktuell ${eur(D.wert)}">
+    ${T.map((t, i) => `<line x1="${x(i)}" x2="${x(i)}" y1="${O}" y2="${H - U}" stroke="var(--linie)"/><text x="${x(i + .5)}" y="${H - 8}" text-anchor="middle"${t === heute ? ' style="fill:var(--tinte)"' : ""}>${tag(t, { weekday: "short" })}</text>`).join("")}
+    <line x1="${L}" x2="${W - R}" y1="${y(Z)}" y2="${y(Z)}" stroke="var(--plus)" stroke-width="2"/><text x="${L + 5}" y="${y(Z) - 7}" style="fill:var(--plus)">Ziel ${eur(Z)}</text>
+    <line x1="${L}" x2="${W - R}" y1="${y(S)}" y2="${y(S)}" stroke="var(--blass)" stroke-dasharray="2 5"/><text x="${W - R - 4}" y="${y(S) + 15}" text-anchor="end">Start ${eur(S)}</text>
+    <path d="${weg(2)}" fill="none" stroke="var(--markt)" stroke-width="2"/><path d="${weg(1)}" fill="none" stroke="var(--tinte)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    ${e ? `<circle cx="${x(e[0])}" cy="${y(e[1])}" r="5.5" fill="var(--tinte)"/>` : ""}</svg>`;
+  return [b, h("div", { class: "legende" }, h("span", {}, h("i", { style: "border-color:var(--tinte)" }), "Claude"), h("span", {}, h("i", { style: "border-color:var(--markt)" }), "3.000 € im S&P 500"))];
+}
+
+function position([s, p]) {
+  const k = D.anzeige[s] ?? p.ek, g = (k - p.ek) * p.n, pct = (k / p.ek - 1) * 100 * Math.sign(p.n), an = Math.max(0, Math.min(100, (k - p.stopp) / (p.ziel - p.stopp) * 100));
+  return h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, p.name), h("span", { class: "z " + farbe(g) }, mitVz(g, 2, "€"))),
+    h("p", { class: "leise" }, `${p.n > 0 ? "Wette auf steigend" : "Wette auf fallend"} · ${s} · ${eur(Math.abs(p.n) * k)} groß · ${mitVz(pct, 1, "%")}`),
+    h("div", { class: "spanne" }, h("i", { style: `left:${an}%` })), h("div", { class: "enden" }, h("span", {}, `Stopp ${eur(p.stopp, 2)}`), h("span", {}, `jetzt ${eur(k, 2)}`), h("span", {}, `Ziel ${eur(p.ziel, 2)}`)),
+    h("p", {}, p.these));
+}
+
+const ANLASS = { stopp: "Stopp erreicht", ziel: "Ziel erreicht", frist: "Haltedauer vorbei", entscheidung: "selbst verkauft", ende: "Challenge zu Ende", zwang: "Zwangsverkauf" };
+function eintrag(e) {
+  if (e.vk) return h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, `${e.name} geschlossen`), h("span", { class: "z " + farbe(e.pnl) }, mitVz(e.pnl, 2, "€"))),
+    h("p", { class: "leise" }, `${zeit(e.zu)} · ${ANLASS[e.anlass] || e.anlass} · ${mitVz(e.pct, 1, "%")}${e.markt_pct != null ? ` (S&P 500 ${mitVz(e.markt_pct, 1, "%")})` : ""}`), e.anlass === "entscheidung" ? h("p", {}, e.grund) : null);
+  const was = { kaufen: "gekauft", short: "geshortet", lassen: "ausgelassen", anpassen: e.hinweis, schliessen: "Verkauf ging nicht" }[e.aktion];
+  return h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, `${e.name}: ${e.ok || e.aktion === "schliessen" ? was : (e.aktion === "short" ? "Short" : "Kauf") + " abgelehnt"}`),
+      e.folge != null ? h("span", { class: "z leise" }, `danach ${mitVz(e.folge, 1, "%")}`) : null),
+    h("p", { class: "leise" }, zeit(e.z), e.titel ? " · " : "", e.url && /^https:\/\//.test(e.url) ? h("a", { href: e.url, target: "_blank", rel: "noopener noreferrer" }, e.titel) : e.titel || ""),
+    h("p", {}, e.grund), !e.ok && e.hinweis ? h("p", { class: "leise" }, `Nicht ausgeführt: ${e.hinweis}.`) : null);
+}
+
+function tagebuch() {
+  const gehandelt = D.geschlossen.concat(D.entscheidungen.filter((e) => e.aktion !== "lassen" && !(e.aktion === "schliessen" && e.ok))), aus = D.entscheidungen.filter((e) => e.aktion === "lassen");
+  const L = (sicht === "trades" ? gehandelt : aus).slice().sort((a, b) => (b.zu || b.z).localeCompare(a.zu || a.z));
+  const knopf = (k, t) => h("button", { type: "button", "aria-pressed": String(sicht === k), on: () => { sicht = k; anzahl = 12; zeichnen(); } }, t);
+  return [h("h2", {}, "Tagebuch"), h("div", { class: "wahl" }, knopf("trades", `Gehandelt (${gehandelt.length})`), knopf("aus", `Ausgelassen (${aus.length})`)),
+    ...(L.length ? L.slice(0, anzahl).map(eintrag) : [h("p", { class: "leise" }, sicht === "trades" ? "Noch kein Trade." : "Noch nichts ausgelassen.")]),
+    L.length > anzahl ? h("button", { class: "mehr", type: "button", on: () => { anzahl += 20; zeichnen(); } }, "Ältere zeigen") : null];
+}
+
+function zeichnen() {
+  const app = $("#app");
+  if (!D || !D.verlauf || !D.verlauf.length) {
+    app.replaceChildren(h("div", { class: "wert z" }, "3.000", h("small", {}, "€")), h("p", { class: "seit" }, "Ziel: 5.000 € in 5 Handelstagen"),
+      h("p", {}, "Claude legt los, sobald die Börse wieder öffnet. Dann siehst du hier Depotwert, Trades und jede Begründung."));
+    return;
+  }
+  const S = D.startgeld, Z = D.zielgeld, g = D.wert - S, T = boersentage(), heute = berlinTag(new Date()), rest = T.filter((t) => t >= heute).length, zu = D.geschlossen, gew = zu.filter((t) => t.pnl > 0).length;
+  const markt = D.verlauf[D.verlauf.length - 1][2], tg = D.tag && D.tag.datum === heute ? D.wert - D.tag.wert : null, pos = Object.entries(D.pos);
+  const lage = D.fertig ? (D.wert >= Z ? "Challenge geschafft." : `Challenge vorbei, ${eur(Z - D.wert)} unter dem Ziel.`) : D.wert >= Z ? "Ziel erreicht, die Woche läuft noch." : `Noch ${eur(Z - D.wert)} bis zum Ziel, ${rest === 1 ? "letzter Handelstag" : rest + " Handelstage übrig"}.`;
+  const zelle = (t, v, c) => h("div", {}, h("b", { class: c || "" }, v), h("span", {}, t));
+  app.replaceChildren(...[
+    h("div", { class: "wert z" }, eur(D.wert).replace(" €", ""), h("small", {}, "€")),
+    h("p", { class: "seit " + farbe(g) }, `${mitVz(g, 0, "€")} (${mitVz(g / S * 100, 1, "%")})`), h("p", {}, lage), ...kurve(),
+    h("div", { class: "zahlen" }, zelle("heute", tg == null ? "–" : mitVz(tg, 0, "€"), tg == null ? "" : farbe(tg)), zelle("gegen S&P 500", mitVz(D.wert - markt, 0, "€"), farbe(D.wert - markt)), zelle("Gewinner", zu.length ? `${gew} von ${zu.length}` : "–"),
+      zelle("Hoch", eur(D.hoch)), zelle("Tief", eur(D.tief)), zelle("investiert", D.wert > 0 ? nf(D.brutto / D.wert * 100, 0) + " %" : "–")),
+    D.gedanke && D.gedanke.text ? h("div", { class: "gedanke" }, h("p", {}, D.fazit && D.fazit.z > D.gedanke.z ? D.fazit.text : D.gedanke.text), h("p", { class: "leise" }, `Claude, ${zeit(D.fazit && D.fazit.z > D.gedanke.z ? D.fazit.z : D.gedanke.z)}`)) : null,
+    h("h2", {}, "Offene Positionen"), ...(pos.length ? pos.map(position) : [h("p", { class: "leise" }, D.fertig ? "Alles verkauft." : "Gerade nichts offen.")]),
+    ...tagebuch(),
+    h("h2", {}, "Gelernt"), D.lektionen.length ? h("ol", {}, D.lektionen.map((l) => h("li", { class: "eintrag" }, l.text, h("p", { class: "leise" }, l.belege.length < 3 ? `Erst ${l.belege.length === 1 ? "ein Beleg" : l.belege.length + " Belege"}, noch unsicher` : `${l.belege.length} Belege`)))) : h("p", { class: "leise" }, "Die erste Lektion gibt es nach dem ersten ausgewerteten Tag."),
+  ].filter(Boolean));
+}
+
+async function laden() {
+  const s = $("#stand");
+  try {
+    const r = await fetch(`${URL_DEPOT}?t=${Math.floor(Date.now() / 60e3)}`, { cache: "no-store" });
+    if (r.status === 404) D = null; else if (!r.ok) throw 0; else D = await r.json();
+    zeichnen(); s.textContent = D && D.stand ? `Stand ${zeit(D.stand)}` : "Wartet auf den Start";
+  } catch { if (!D) zeichnen(); s.textContent = "Keine Verbindung, antippen"; }
+}
+$("#stand").addEventListener("click", laden);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") laden(); });
+setInterval(() => { if (document.visibilityState === "visible") laden(); }, 120e3);
+laden();
+</script>
+</body>
+</html>
