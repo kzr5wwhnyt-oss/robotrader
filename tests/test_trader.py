@@ -26,7 +26,7 @@ def lauf(st, ms, antwort, t=MO, q=None):
     T.durchgang(st, {"meldungen": ms, "q": {}}, t, lambda s: q or Q(t), frage)
     return rufe
 def raus(st, t):
-    for o in st["orders"]: o.update(raus=T.iso(t), commit="abc")
+    for o in st["orders"]: o.update(raus=T.iso(t), commit="abc", gemeldet=T.iso(t))
 def offen(s="AAA", a="kaufen", **k):
     st = T.neu(MO); lauf(st, [M(s)], {"meldungen": [E(s, a, **k)]}); raus(st, MO + MIN / 2); lauf(st, [], {}, MO + 2 * MIN); return st
 
@@ -94,6 +94,10 @@ st2 = T.neu(MO)
 def kaputt(p): raise ValueError("x")
 T.durchgang(st2, {"meldungen": [M("AAA")]}, MO, lambda s: Q(), kaputt)
 ok(not st2["gesehen"] and st2["tag"]["ki"] == 1, "KI-Ausfall: Meldung kommt später wieder")
+# ohne Mitteilung kein Kauf
+x = T.neu(MO); lauf(x, [M("AAA")], {"meldungen": [E("AAA")]}); raus(x, MO); x["orders"][0].pop("gemeldet"); lauf(x, [], {}, MO + 5 * MIN); ok(not x["pos"] and len(x["orders"]) == 1, "ohne zugestellte Mitteilung wird nicht gekauft")
+y = copy.deepcopy(x); y["orders"][0]["gemeldet"] = T.iso(MO + 5 * MIN); lauf(y, [], {}, MO + 8 * MIN); ok(y["pos"]["AAA"]["bar"] > (MO + 5 * MIN).timestamp(), "späte Mitteilung: gekauft wird erst danach")
+t = MO + 40 * MIN; lauf(x, [], {}, t); ok(not x["pos"] and not x["orders"] and "Mitteilung" in x["entscheidungen"][-1]["grund"], "bleibt die Mitteilung aus, verfällt der Kauf")
 # Untergrenze 1.500 €
 def arm(c, **k): x = T.neu(MO); x["cash"] = float(c); x.update(k); return x
 x = arm(1640); lauf(x, [M("AAA")], {"meldungen": [E("AAA")]}); ok(not x["orders"] and "Untergrenze" in x["entscheidungen"][0]["hinweis"], "unter 1.650 € kein neuer Kauf")

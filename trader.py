@@ -190,13 +190,18 @@ def quelle(m):
 
 # ---------- Ausführen ----------
 def ausfuehren(st, Q, jetzt):
-    """Nur veröffentlichte Orders ("raus" gesetzt) und nur zu Kerzen, die nach der Veröffentlichung beginnen."""
+    """Nur veröffentlichte ("raus") und beim Kauf auch gemeldete Orders und nur zu Kerzen, die nach der Veröffentlichung beginnen."""
     was = False
     for o in list(st["orders"]):
         s, raus = o["s"], o.get("raus")
         if not raus:
             continue
-        ab = datetime.fromisoformat(raus).timestamp()
+        if o["art"] == "auf" and not o.get("gemeldet"):  # Vorgabe des Nutzers: ohne zugestellte Mitteilung kein Kauf
+            if jetzt.timestamp() - datetime.fromisoformat(raus).timestamp() > VERFALL:
+                verfallen(st, o, jetzt, "Die Mitteilung an dein Handy ging nicht raus. Ohne Mitteilung kaufe ich nicht.")
+                was = True
+            continue
+        ab = datetime.fromisoformat(max(raus, o.get("gemeldet") or raus)).timestamp()  # erst öffentlich und gemeldet, dann der nächste Kurs
         kerze = next((b for b in Q.get(s) or [] if b[0] > ab), None)
         if o["art"] == "zu":
             p = st["pos"].get(s)

@@ -7,4 +7,4 @@ Claude handelt mit Spielgeld: 3.000 € → 5.000 € in 5 Handelstagen (Start 2
 - Untergrenze (Vorgabe des Nutzers): Depot nie unter 1.500 €. `reserve`/`hoechstens` begrenzen Käufe, `NOTBREMSE` verkauft bei 1.650 € alles.
 - Während der laufenden Woche keine Regeln lockern: das würde das Ergebnis verfälschen.
 - Test: `python3 tests/test_trader.py` (ohne Netz und KI). Secrets: `CLAUDE_CODE_OAUTH_TOKEN`, `PUSH_ABO`.
-- `melder.py`, `sw.js`: Mitteilungen aufs Handy. Ankündigung vor jedem Kauf, dann Kauf und Verkauf (ausdrücklicher Wunsch des Nutzers). Beleg in `gemeldet`.
+- `melder.py`, `sw.js`: Mitteilungen aufs Handy. Ankündigung vor jedem Kauf; ohne zugestellte Mitteilung kein Kauf (ausdrückliche Vorgabe des Nutzers). Dazu Kauf, Verkauf, Stopp, Tagesbilanz. Beleg in `gemeldet`.

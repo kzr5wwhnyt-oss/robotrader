@@ -7,7 +7,7 @@ from urllib.parse import urlparse
 import trader as T
 
 DIENSTE = ("push.apple.com", "fcm.googleapis.com", "push.services.mozilla.com", "notify.windows.com")
-MAX_ALTER, VERSUCHE = 3 * 3600, {}
+MAX_ALTER = 12 * 3600
 ANLASS = {"stopp": "Stopp erreicht", "ziel": "Ziel erreicht", "entscheidung": "Meine Entscheidung", "tagesende": "Tagesende", "zwang": "Zwangsverkauf", "boden": "Notbremse für die 1.500-€-Grenze"}
 
 
@@ -60,6 +60,8 @@ def ereignisse(st):
         if o["art"] == "auf" and o["raus"]:
             yield (f"{o['id']}:an", o["raus"], f"{'Ich setze gleich auf fallend' if o['seite'] == 'short' else 'Ich kaufe gleich'}: {o['name']}",
                    f"Für bis zu {z(o['betrag'], 0)} € Spielgeld. Stopp {z(o['stopp_pct'], 1)} %, Ziel {z(o['ziel_pct'], 1)} %. {o['grund']}")
+        if o["art"] == "zu" and o["raus"]:
+            yield f"{o['id']}:zuan", o["raus"], f"Ich verkaufe gleich: {o['name']}" if o["seite"] != "short" else f"Ich kaufe gleich zurück: {o['name']}", o["grund"]
     for s, p in [*st["pos"].items(), *((t["s"], t) for t in st["geschlossen"])]:
         betrag = p["einsatz"] if "einsatz" in p else abs(p["n"]) * p["ek"]
         yield (f"{p['id']}:auf", p["auf"], f"{'Leerverkauft' if p['seite'] == 'short' else 'Gekauft'}: {p['name']} für {z(betrag, 0)} €",
@@ -71,18 +73,30 @@ def ereignisse(st):
         if e["aktion"] == "verfallen":
             yield f"{e['trade']}:weg", e["z"], f"Doch nicht gekauft: {e['name']}", e["grund"]
 
+        elif e["aktion"] == "anpassen":
+            yield f"{e['trade']}:stopp:{e['z']}", e["z"], f"Stopp nachgezogen: {e['name']}", f"Von {preis(e['s'], e['alt'])} auf {preis(e['s'], e['neu'])}. {e['grund']}"
+    tag = st["tag"]
+    if tag.get("rueckblick") and tag.get("wert") and st.get("wert"):
+        T_ = [t for t in st["geschlossen"] if datetime.fromisoformat(t["zu"]).astimezone(T.BERLIN).strftime("%Y-%m-%d") == tag["datum"]]
+        plus = st["wert"] - tag["wert"]
+        yield (f"tag:{tag['datum']}", st["stand"], f"Tagesbilanz: {geld(plus)}", f"Depot {z(st['wert'], 0)} €. " + (f"{len(T_)} Trade{'s' if len(T_) != 1 else ''}, {sum(t['pnl'] > 0 for t in T_)} mit Gewinn." if T_ else "Heute kein Trade."))
+
 
 def melden(st, jetzt=None, abos=None):
-    """Schickt alles Neue genau einmal. Was scheitert, wird bis zu fünfmal erneut versucht. Rückgabe: ob etwas zugestellt wurde."""
+    """Schickt alles Neue genau einmal. Was scheitert, wird bei jedem Durchgang erneut versucht. Rückgabe: ob etwas zugestellt wurde."""
     abos, jetzt, was = geraete() if abos is None else abos, jetzt or datetime.now(timezone.utc), False
     if not abos:
+        st["push_ok"] = False
         return False
     fertig = st.setdefault("gemeldet", {})
     for k, wann, titel, text in sorted(ereignisse(st), key=lambda e: e[1]):
-        if k in fertig or VERSUCHE.get(k, 0) >= 5 or (jetzt - datetime.fromisoformat(wann)).total_seconds() > MAX_ALTER:
+        if k in fertig or (jetzt - datetime.fromisoformat(wann)).total_seconds() > MAX_ALTER:
             continue
-        VERSUCHE[k] = VERSUCHE.get(k, 0) + 1
-        if senden(titel, text, k, abos):
+        st["push_ok"] = senden(titel, text, k, abos)
+        if st["push_ok"]:
             fertig[k] = T.iso(jetzt)
+            for o in st["orders"]:
+                if k == f"{o['id']}:an" and o["art"] == "auf":
+                    o["gemeldet"] = fertig[k]  # erst jetzt darf gekauft werden
             was = True
     return was

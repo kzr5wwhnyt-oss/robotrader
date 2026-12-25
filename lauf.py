@@ -65,8 +65,8 @@ def main():
                 else:
                     T.speichern(st, PFAD)
                 try:  # erst öffentlich, dann aufs Handy; der Kauf folgt frühestens im nächsten Durchgang
-                    if melder.melden(st):
-                        T.speichern(st, PFAD)
+                    melder.melden(st)
+                    T.speichern(st, PFAD)
                 except Exception as e:
                     T.log(f"::warning::Mitteilungen: {type(e).__name__}")
                 warten = 60 if aktiv else 180

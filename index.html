@@ -83,7 +83,7 @@ details { border-top: 1px solid var(--linie); margin-top: 34px; } summary { padd
       <li>Claude startet mit 3.000 € Spielgeld und will daraus in 5 Handelstagen 5.000 € machen. Es fließt kein echtes Geld.</li>
       <li>Entschieden wird allein nach den Nachrichten von Kursfalke. Jede Entscheidung steht mit Begründung im Tagebuch, auch die ausgelassenen.</li>
       <li><b>Nichts im Nachhinein:</b> Jeder Kauf wird zuerst mit Betrag, Stopp und Ziel auf GitHub veröffentlicht. Ausgeführt wird er erst danach, zum ersten echten Minutenkurs nach der Ankündigung. Der Beleg hängt an jedem Trade.</li>
-      <li>Vor jedem Kauf bekommst du eine Mitteilung: was, für wie viel und warum. Danach meldet sich Claude auch bei Kauf und Verkauf.</li>
+      <li>Vor jedem Kauf bekommst du eine Mitteilung: was, für wie viel und warum. <b>Ohne zugestellte Mitteilung wird nicht gekauft.</b> Auch Kauf, Verkauf, geänderte Stopps und die Tagesbilanz werden gemeldet.</li>
       <li>Nur Daytrades: Xetra-Werte werden spätestens um 17:15 Uhr verkauft, US-Aktien um 21:45 Uhr. Nichts bleibt über Nacht.</li>
       <li><b>Untergrenze 1.500 €:</b> Käufe werden so begrenzt, dass selbst ein doppelt so großer Verlust wie am Stopp darüber bleibt. Fällt das Depot auf 1.650 €, wird alles verkauft. Nur ein extremer Kurssprung könnte das durchbrechen.</li>
       <li>Hebel ist erlaubt: höchstens 4 Positionen, zusammen höchstens das Fünffache des Depots. Am Stopp gehen je Trade höchstens rund 8 % des Depots verloren, bei Kurssprüngen kann es mehr sein.</li>
@@ -156,7 +156,8 @@ function mini(t, s) {  // echte Minutenkurse vom Einstieg bis zum Ausstieg bzw. 
 const anfang = (t, s, kauf) => [schritt(uhr(t.news), "Meldung bei Kursfalke: ", news(t)),
   schritt(uhr(t.angekuendigt || t.raus || t.z), beleg(t.commit, "Öffentlich angekündigt"), `: ${t.seite === "short" ? "Short" : "Kauf"}, Stopp ${nf(t.stopp_pct, 1)}\u00a0%, Ziel ${nf(t.ziel_pct, 1)}\u00a0%`),
   (D.gemeldet || {})[t.id + ":an"] ? schritt(uhr(D.gemeldet[t.id + ":an"]), "Mitteilung an dein Handy geschickt") : null, kauf].filter(Boolean);
-const einstieg = (t, s) => schritt(uhr(t.auf), `${t.seite === "short" ? "Leerverkauft" : "Gekauft"}: ${nf(t.n, Math.abs(t.n) < 100 ? 2 : 0)} Stück zu ${preis(s, t.kurs)}, ${faktor(t.hebel)}er Depoteinsatz`);
+const gemeldet = (t, k) => { const z = (D.gemeldet || {})[`${t.id}:${k}`]; return z ? ` (Mitteilung ${uhr(z)})` : ""; };
+const einstieg = (t, s) => schritt(uhr(t.auf), `${t.seite === "short" ? "Leerverkauft" : "Gekauft"}: ${nf(t.n, Math.abs(t.n) < 100 ? 2 : 0)} Stück zu ${preis(s, t.kurs)}, ${faktor(t.hebel)}er Depoteinsatz${gemeldet(t, "auf")}`);
 
 function position([s, p]) {
   const j = p.jetzt || { kurs: p.kurs, eur: 0, wert: Math.abs(p.n) * p.ek, z: p.auf }, pct = (j.kurs / p.kurs - 1) * 100 * Math.sign(p.n), an = Math.max(0, Math.min(100, (j.kurs - p.stopp) / (p.ziel - p.stopp) * 100));
@@ -167,7 +168,7 @@ function position([s, p]) {
 }
 const order = (o) => o.art === "zu"
   ? h("div", { class: "eintrag" }, h("b", {}, `${o.name}: Verkauf angekündigt`), h("p", {}, o.grund), h("p", { class: "leise" }, "Wird zum nächsten Minutenkurs verkauft."))
-  : h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, `${o.name}: angekündigt`), h("span", { class: "z" }, eur(o.betrag))), h("p", {}, o.grund), h("ul", { class: "ablauf" }, anfang(o, o.s)), h("p", { class: "leise" }, "Noch nicht gekauft, wartet auf den nächsten Minutenkurs."));
+  : h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, `${o.name}: angekündigt`), h("span", { class: "z" }, eur(o.betrag))), h("p", {}, o.grund), h("ul", { class: "ablauf" }, anfang(o, o.s)), h("p", { class: "leise" }, o.gemeldet ? "Noch nicht gekauft, wartet auf den nächsten Minutenkurs." : "Noch nicht gekauft, erst muss die Mitteilung raus sein."));
 
 const ANLASS = { stopp: "Stopp erreicht, verkauft", ziel: "Ziel erreicht, verkauft", entscheidung: "Von Claude verkauft", tagesende: "Tagesende, verkauft", zwang: "Zwangsverkauf", boden: "Notbremse für die 1.500-€-Grenze" };
 function eintrag(e) {
@@ -175,7 +176,7 @@ function eintrag(e) {
     return h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, e.name), h("span", { class: "z " + farbe(e.pnl) }, mitVz(e.pnl, 2, "€"))),
       h("p", { class: "leise" }, `${wann(e.auf, { weekday: "short", day: "numeric", month: "numeric" })} · ${e.seite === "short" ? "Short" : "Long"} · ${e.s} · ${eur(e.einsatz)} groß · ${mitVz(e.pct, 1, "%")}${e.markt_pct != null ? ` (S&P 500 ${mitVz(e.markt_pct, 1, "%")})` : ""}`),
       h("p", {}, e.grund), mini(e, e.s),
-      h("ul", { class: "ablauf" }, anfang(e, e.s, einstieg(e, e.s)), schritt(uhr(e.zu), beleg(e.commit_zu, e.seite === "short" ? text.replace("verkauft", "zurückgekauft") : text), ` zu ${preis(e.s, e.kurs_zu)}${e.anlass === "entscheidung" ? ". " + e.grund_zu : ""}`)),
+      h("ul", { class: "ablauf" }, anfang(e, e.s, einstieg(e, e.s)), schritt(uhr(e.zu), beleg(e.commit_zu, e.seite === "short" ? text.replace("verkauft", "zurückgekauft") : text), ` zu ${preis(e.s, e.kurs_zu)}${e.anlass === "entscheidung" ? ". " + e.grund_zu : ""}${gemeldet(e, "zu")}`)),
       h("p", { class: "leise" }, `Kosten ${eur(e.kosten, 2)}, im Ergebnis schon abgezogen.`)); }
   const was = e.aktion === "lassen" ? "ausgelassen" : e.aktion === "anpassen" ? "Stopp nachgezogen" : e.aktion === "verfallen" ? "Order verfallen" : (e.aktion === "short" ? "Short" : "Kauf") + " abgelehnt";
   return h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, `${e.name}: ${was}`), e.folge != null ? h("span", { class: "leise" }, `bis Tagesende ${mitVz(e.folge, 1, "%")}`) : null),
@@ -318,6 +319,7 @@ function zeichnen() {
   kopf.replaceChildren(h("div", { class: "wert z" }, eur(D.wert).replace("\u00a0€", ""), h("small", {}, "€")),
     h("p", { class: "seit " + farbe(g) }, `${mitVz(g, 0, "€")} (${mitVz(g / S * 100, 1, "%")})`), h("p", { class: "lage" }, lage), ...kurve(), tagleiste());
   app.replaceChildren(...[ D.fertig ? bilanz() : null,
+    !D.fertig && D.push_ok === false ? h("div", { class: "gedanke", role: "status" }, h("p", {}, h("b", {}, "Mitteilungen kommen nicht an.")), h("p", {}, "Solange kaufe ich nichts. Schalte sie unten neu ein und trage den neuen Code bei GitHub ein.")) : null,
     !D.fertig && D.gedanke && D.gedanke.text && !(D.fazit && D.fazit.z > D.gedanke.z) ? h("div", { class: "gedanke" }, h("p", {}, D.gedanke.text), h("p", { class: "leise" }, `So sieht Claude die Lage, ${zeit(D.gedanke.z)}`)) : null,
     ...(D.fertig ? [] : [h("h2", {}, "Gerade offen")]), ...(D.fertig ? [] : pos.length || D.orders.length ? D.orders.map(order).concat(pos.map(position)) : [h("p", { class: "leise" }, "Gerade hält Claude nichts.")]),
     tagesbilanz(),
