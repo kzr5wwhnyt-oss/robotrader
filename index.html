@@ -97,10 +97,13 @@ const rund = (v, d) => +(+v).toFixed(d) || 0;
 const eur = (v, d = 0) => (rund(v, d) < 0 ? "−" : "") + nf(rund(v, d), d) + "\u00a0€";
 const mitVz = (v, d, einheit) => { const r = rund(v, d); return (r > 0 ? "+" : r < 0 ? "−" : "±") + nf(r, d) + "\u00a0" + einheit; };
 const farbe = (v) => rund(v, 2) > 0 ? "plus" : rund(v, 2) < 0 ? "minus" : "";
-const wann = (z, o) => new Date(z).toLocaleString("de-DE", { timeZone: "Europe/Berlin", ...o });
+// Datumsformate sind teuer: je Format einmal anlegen, Tage je Zeitstempel merken
+const FMT = new Map(), TAG = new Map();
+const wann = (z, o) => { const k = JSON.stringify(o); if (!FMT.has(k)) FMT.set(k, new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", ...o })); return FMT.get(k).format(new Date(z)); };
 const zeit = (z) => wann(z, { weekday: "short", hour: "2-digit", minute: "2-digit" });
 const tag = (d, o = { weekday: "short", day: "numeric", month: "numeric" }) => new Date(d + "T12:00:00Z").toLocaleDateString("de-DE", o);
-const berlinTag = (z) => new Date(z).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+const TAGFMT = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" });
+const berlinTag = (z) => { if (z instanceof Date) return TAGFMT.format(z); if (!TAG.has(z)) TAG.set(z, TAGFMT.format(new Date(z))); return TAG.get(z); };
 const FREI = ["2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26"];
 function boersentage() { const t = [], d = new Date(berlinTag(D.start) + "T12:00:00Z"); while (t.length < 15) { const s = d.toISOString().slice(0, 10); if (s > D.ende) break; if (d.getUTCDay() % 6 && !FREI.includes(s)) t.push(s); d.setUTCDate(d.getUTCDate() + 1); } return t; }
 
@@ -175,7 +178,7 @@ function tage() {
   const V = D.verlauf, l = V[V.length - 1], punkte = D.stand > l[0] ? V.concat([[D.stand, D.wert, l[2]]]) : V;  // der letzte Tag endet immer beim aktuellen Depotwert
   return boersentage().map((t) => { const w = punkte.filter((x) => berlinTag(x[0]) === t), e = w.length ? w[w.length - 1][1] : null, m = w.length ? w[w.length - 1][2] : null, x = { t, d: e == null ? null : e - vor, vor, e, m: m == null ? null : m - vorM, jetzt: t === heute && !D.fertig }; if (e != null) { vor = e; vorM = m; } return x; });
 }
-const tagleiste = () => h("div", { class: "tage" }, tage().map((x) => h("button", { type: "button", class: [x.d == null ? "" : farbe(x.d), x.jetzt ? "jetzt" : ""].join(" "), disabled: x.d == null ? "" : null, "aria-pressed": String(x.t === gewaehlt()), on: () => { tagwahl = x.t; zeichnen(); const z = $("#tagesbilanz"); if (z) z.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); } }, h("span", {}, tag(x.t, { weekday: "short" }).replace(".", "") + "\u00a0" + parseInt(x.t.slice(8), 10) + "."), h("b", { class: x.d == null ? "" : farbe(x.d) }, x.d == null ? "–" : mitVz(x.d, 0, "€")))));
+const tagleiste = (aktiv = gewaehlt()) => h("div", { class: "tage" }, tage().map((x) => h("button", { type: "button", class: [x.d == null ? "" : farbe(x.d), x.jetzt ? "jetzt" : ""].join(" "), disabled: x.d == null ? "" : null, "aria-pressed": String(x.t === aktiv), on: () => { tagwahl = x.t; zeichnen(); const z = $("#tagesbilanz"); if (z) z.scrollIntoView({ block: "start" }); } }, h("span", {}, tag(x.t, { weekday: "short" }).replace(".", "") + "\u00a0" + parseInt(x.t.slice(8), 10) + "."), h("b", { class: x.d == null ? "" : farbe(x.d) }, x.d == null ? "–" : mitVz(x.d, 0, "€")))));
 
 // ausgewählter Tag, sonst der letzte mit Daten
 function gewaehlt() { const m = tage().filter((x) => x.d != null); return (m.find((x) => x.t === tagwahl) || m[m.length - 1] || {}).t; }
