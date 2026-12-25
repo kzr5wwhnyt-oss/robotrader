@@ -27,6 +27,8 @@ STOPP_MIN, STOPP_MAX = 0.01, 0.15
 TAGESBREMSE = -0.20                 # ab −20 % am Tag keine neuen Positionen mehr
 ZWANG = 0.10                        # Eigenkapital unter 10 % der Positionen: alles wird zwangsweise geschlossen
 MIN_ORDER = 150.0
+BODEN, NOTBREMSE = 1500.0, 1650.0   # Vorgabe des Nutzers: nie unter 1.500 €. Bei 1.650 € wird alles verkauft
+SPRUNG = 2.0                        # so gerechnet, als ginge am Stopp das Doppelte verloren (Kurssprung)
 KI_PRO_TAG = 12                     # inklusive Rückblick
 RUNDEN_ABSTAND = 20 * 60            # frühestens so schnell eine neue Runde, wenn es neue Meldungen gibt
 PRUEF_ABSTAND = 60 * 60             # offene Positionen auch ohne neue Meldung so oft überdenken
@@ -134,6 +136,20 @@ def brutto(st, Q):
     return sum(abs(p["n"]) * aktuell(s, p, Q) for s, p in st["pos"].items())
 
 
+def reserve(st, Q, ohne=None):
+    """Euro, die noch riskiert werden dürfen, ohne dass das Depot im schlechten Fall unter den Boden fällt."""
+    frei = wert(st, Q) - BODEN
+    for s, p in st["pos"].items():
+        k = aktuell(s, p, Q)
+        frei -= max(0.0, (k - p["stopp"] / (fx(s, Q) or 1)) * p["n"]) * SPRUNG + abs(p["n"]) * k * 4 * SPREAD + GEBUEHR
+    return frei - sum(o["betrag"] * (o["stopp_pct"] / 100 * SPRUNG + 5 * SPREAD) + 2 * GEBUEHR for o in st["orders"] if o["art"] == "auf" and o is not ohne)
+
+
+def hoechstens(st, Q, sp, ohne=None):
+    """Größter Betrag für einen Trade mit Stopp sp (als Anteil), der den Boden schützt."""
+    return max(0.0, (reserve(st, Q, ohne) - 2 * GEBUEHR) / (sp * SPRUNG + 5 * SPREAD))
+
+
 # ---------- Ankündigen ----------
 def order_pruefen(st, e, m, Q, jetzt):
     """Prüft Claudes Wunsch gegen die Regeln und merkt die Order vor. Rückgabe: (Order, None) oder (None, Grund)."""
@@ -150,13 +166,16 @@ def order_pruefen(st, e, m, Q, jetzt):
     eq = wert(st, Q)
     if st["tag"].get("wert") and eq / st["tag"]["wert"] - 1 <= TAGESBREMSE:
         return None, "Tagesbremse: heute schon über 20 % verloren"
+    if eq <= NOTBREMSE:
+        return None, "Untergrenze: Das Depot ist zu nah an 1.500 €"
     sp, zp = zahl(e.get("stopp_pct")), zahl(e.get("ziel_pct"))
     if sp is None or zp is None or sp <= 0 or zp <= 0:
         return None, "ohne Stopp und Ziel kein Trade"
     sp, zp = min(max(sp / 100, STOPP_MIN), STOPP_MAX), min(zp / 100, 0.9 if short else 3.0)
     betrag = min(zahl(e.get("betrag_eur")) or 0, eq * MAX_ANTEIL, eq * MAX_RISIKO / sp, eq * HEBEL - brutto(st, Q) - sum(o["betrag"] for o in rein))
-    if betrag < MIN_ORDER:
-        return None, "Betrag nach den Regeln zu klein"
+    if min(betrag, hoechstens(st, Q, sp)) < MIN_ORDER:
+        return None, "Betrag nach den Regeln zu klein" if betrag < MIN_ORDER else "Untergrenze: Das Risiko könnte das Depot unter 1.500 € drücken"
+    betrag = min(betrag, hoechstens(st, Q, sp))
     st["nr"] += 1
     o = {"art": "auf", "id": f"T{st['nr']}", "s": s, "name": kurz(m.get("n") or s, 60), "seite": "short" if short else "long", "betrag": round(betrag, 2), "stopp_pct": round(sp * 100, 2),
          "ziel_pct": round(zp * 100, 2), "z": iso(jetzt), "raus": None, "commit": None, "grund": kurz(e.get("grund"), 400), "typ": m.get("typ"), "titel": kurz(m.get("titel"), 120),
@@ -195,7 +214,11 @@ def ausfuehren(st, Q, jetzt):
             v = -1 if o["seite"] == "short" else 1
             nat = kerze[1] * (1 + v * SPREAD)
             eff, eq = nat / fx(s, Q), wert(st, Q)
-            betrag = min(o["betrag"], eq * HEBEL - brutto(st, Q))
+            betrag = min(o["betrag"], eq * HEBEL - brutto(st, Q), hoechstens(st, Q, o["stopp_pct"] / 100, o) if eq > NOTBREMSE else 0)
+            if betrag < MIN_ORDER:
+                verfallen(st, o, jetzt, "Seit der Ankündigung ist das Depot gefallen. Der Kauf hätte die Untergrenze von 1.500 € gefährdet.")
+                was = True
+                continue
             n = round(betrag / eff, 6) * v
             st["cash"] -= n * eff + GEBUEHR
             st["pos"][s] = {**{k: o[k] for k in ("id", "name", "seite", "typ", "titel", "url", "news", "grund", "commit", "stopp_pct", "ziel_pct")}, "angekuendigt": raus, "n": n, "ek": round(eff, 6),
@@ -205,11 +228,15 @@ def ausfuehren(st, Q, jetzt):
             was = True
             log(f"Eröffnet {s} {o['seite']}: {betrag:.0f} € zu {kerze[1]:.2f} um {zeit_iso(kerze[0])}")
         elif kerze or jetzt.timestamp() - ab > VERFALL:
-            st["orders"].remove(o)
-            st["entscheidungen"].append({"z": iso(jetzt), "aktion": "verfallen", "ok": False, "s": s, "name": o["name"], "typ": o["typ"], "titel": o["titel"], "url": o["url"],
-                                         "grund": "Nach der Ankündigung kam rechtzeitig kein neuer Kurs. Die Order ist verfallen.", "trade": o["id"], "commit": o["commit"]})
+            verfallen(st, o, jetzt, "Nach der Ankündigung kam rechtzeitig kein neuer Kurs. Die Order ist verfallen.")
             was = True
     return was
+
+
+def verfallen(st, o, jetzt, grund):
+    st["orders"].remove(o)
+    st["entscheidungen"].append({"z": iso(jetzt), "aktion": "verfallen", "ok": False, "s": o["s"], "name": o["name"], "typ": o["typ"], "titel": o["titel"], "url": o["url"],
+                                 "grund": grund, "trade": o["id"], "commit": o["commit"]})
 
 
 def zeit_iso(t):
@@ -239,7 +266,7 @@ def schliessen(st, s, kurs, t, Q, anlass, grund, order=None):
 
 
 TEXT = {"stopp": "Der vorher festgelegte Stopp wurde erreicht.", "ziel": "Das vorher festgelegte Ziel wurde erreicht.", "tagesende": "Daytrade: Vor Börsenschluss wird alles verkauft.",
-        "zwang": "Zwangsverkauf: zu wenig Eigenkapital."}
+        "zwang": "Zwangsverkauf: zu wenig Eigenkapital.", "boden": "Notbremse: Das Depot darf nie unter 1.500 € fallen."}
 
 
 def waechter(st, Q, jetzt, nur=None, bis=None):
@@ -268,10 +295,11 @@ def waechter(st, Q, jetzt, nur=None, bis=None):
             k = [b for b in Q.get(s) or [] if b[0] >= p["bar"]]
             if k and not bis and boersenzeit(s, jetzt)[1] >= (17 * 60 + 50 if ist_de(s) else 16 * 60 + 5):  # verkürzter Handelstag oder Handelsstopp: letzter echter Kurs
                 schliessen(st, s, k[-1][4], k[-1][0], Q, "tagesende", TEXT["tagesende"])
-    if not nur and st["pos"] and wert(st, Q) < ZWANG * brutto(st, Q):
+    boden = wert(st, Q) <= NOTBREMSE
+    if not nur and st["pos"] and (boden or wert(st, Q) < ZWANG * brutto(st, Q)):
         for s in list(st["pos"]):
             if Q.get(s) and Q[s][-1][0] >= st["pos"][s]["bar"]:
-                schliessen(st, s, Q[s][-1][4], Q[s][-1][0], Q, "zwang", TEXT["zwang"])
+                schliessen(st, s, Q[s][-1][4], Q[s][-1][0], Q, "boden" if boden else "zwang", TEXT["boden" if boden else "zwang"])
     return len(st["geschlossen"]) > vorher
 
 
@@ -344,7 +372,7 @@ def auftrag(st, kand, live, Q, jetzt):
                     "abstand_stopp_pct": round((k / p["stopp"] - 1) * 100 * v, 1), "abstand_ziel_pct": round((p["ziel"] / k - 1) * 100 * v, 1)})
     rest = [d for d in ((jetzt + timedelta(days=i)).astimezone(BERLIN) for i in range(12)) if d.weekday() < 5 and d.strftime("%Y-%m-%d") not in FEIERTAGE and d.strftime("%Y-%m-%d") <= st["ende"]]
     daten = {"challenge": {"start_eur": START, "ziel_eur": ZIEL, "bis": st["ende"], "handelstage_uebrig_mit_heute": len(rest), "fehlt_noch_pct": round((ZIEL / eq - 1) * 100, 1) if eq > 0 else None},
-             "alle_positionen_mal_depot": round(brutto(st, Q) / eq, 2) if eq > 0 else None, "zeit_berlin": jetzt.astimezone(BERLIN).strftime("%A %d.%m.%Y %H:%M"), "depotwert_eur": round(eq, 2), "noch_nicht_ausgefuehrte_orders": [o["s"] for o in st["orders"]],
+             "alle_positionen_mal_depot": round(brutto(st, Q) / eq, 2) if eq > 0 else None, "zeit_berlin": jetzt.astimezone(BERLIN).strftime("%A %d.%m.%Y %H:%M"), "depotwert_eur": round(eq, 2), "groesster_betrag_bei_4_prozent_stopp_eur": round(min(hoechstens(st, Q, 0.04), eq * MAX_RISIKO / 0.04)) if eq > NOTBREMSE else 0, "noch_nicht_ausgefuehrte_orders": [o["s"] for o in st["orders"]],
              "offene_positionen": pos, "marktlage": lage(live), "neue_meldungen": [meldung_kurz(m, Q) for m in kand],
              "deine_lektionen": [{"text": l["text"], "belege": len(l["belege"])} for l in st["lektionen"]], "deine_bilanz": bilanz(st),
              "letzte_abschluesse": [{k: t[k] for k in ("id", "s", "seite", "typ", "titel", "pct", "pnl", "hebel", "markt_pct", "anlass")} for t in st["geschlossen"][-12:]]}
@@ -358,6 +386,7 @@ So entscheidest du:
 - Es ist Spielgeld zum Lernen: Wer nie handelt, erreicht das Ziel sicher nicht und lernt nichts. Spricht bei einer Meldung mehr dafür als dagegen,
   nimm die beste Idee der Runde, bei Zweifeln mit kleiner Größe. Perfekte Gewissheit gibt es an der Börse nicht. Eine Idee zu erzwingen ist aber genauso falsch.
 - Trotzdem zählt jeder Trade für sich: Du musst sagen können, warum der Kurs sich von hier aus weiter bewegen sollte. Sonst "lassen".
+- Feste Untergrenze: Das Depot darf nie unter {BODEN:.0f} € fallen. Der Code begrenzt deshalb jeden Betrag und verkauft bei {NOTBREMSE:.0f} € alles. Teile dir das Risiko so ein, dass du bis zum letzten Tag handeln kannst.
 - Nie aus Zeitdruck oder nach Verlusten den Einsatz erhöhen. Wer das Depot verspielt, kann das Ziel nicht mehr erreichen.
 - "vermutung_von_kursfalke" ist die Meinung eines kleineren Modells. Prüfe sie, folge ihr nicht blind.
 - Übernahmen gegen bar: Der Kurs endet am Angebotspreis. Vergleiche den Restabstand mit dem Verlust, falls der Deal platzt.

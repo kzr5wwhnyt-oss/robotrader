@@ -69,7 +69,7 @@ ok(sum(o["betrag"] for o in st2["orders"]) <= 15000 and len(st2["orders"]) <= 4,
 raus(st2, MO + MIN / 2); lauf(st2, [], {}, MO + 2 * MIN, Q(MO + 2 * MIN, **k)); z = copy.deepcopy(st2)
 for p in z["pos"].values(): p["stopp"] = 1
 t = MO + 5 * MIN; lauf(z, [], {}, t, Q(t, bars={n: {4: (8.6,) * 4, 5: (8.6,) * 4} for n in nam}, **k))
-ok(not z["pos"] and z["geschlossen"][0]["anlass"] == "zwang", "Zwangsverkauf, wenn das Eigenkapital fast weg ist")
+ok(not z["pos"] and z["geschlossen"][0]["anlass"] == "boden", "Eigenkapital fast weg: alles wird sofort verkauft")
 st2 = T.neu(MO); lauf(st2, [M("AAA")], {"meldungen": [E("AAA", stopp_pct=0)]})
 ok(not st2["orders"] and not st2["entscheidungen"][0]["ok"], "ohne Stopp kein Trade")
 st2 = T.neu(MO); lauf(st2, [M("AAA")], {"meldungen": [E("ZZZ"), {"id": "m-AAA", "aktion": "alles rein"}, "quatsch"], "positionen": [{"aktie": ["x"], "aktion": "schliessen"}]})
@@ -94,6 +94,28 @@ st2 = T.neu(MO)
 def kaputt(p): raise ValueError("x")
 T.durchgang(st2, {"meldungen": [M("AAA")]}, MO, lambda s: Q(), kaputt)
 ok(not st2["gesehen"] and st2["tag"]["ki"] == 1, "KI-Ausfall: Meldung kommt später wieder")
+# Untergrenze 1.500 €
+def arm(c, **k): x = T.neu(MO); x["cash"] = float(c); x.update(k); return x
+x = arm(1640); lauf(x, [M("AAA")], {"meldungen": [E("AAA")]}); ok(not x["orders"] and "Untergrenze" in x["entscheidungen"][0]["hinweis"], "unter 1.650 € kein neuer Kauf")
+x = arm(1800); lauf(x, [M("AAA")], {"meldungen": [E("AAA")]}); b_ = x["orders"][0]["betrag"]; ok(1800 - b_ * (.08 + .004) - 2 >= 1499.9 and b_ > 3000 * .99 or 1800 - b_ * .084 - 2 >= 1499.9, "bei 1.800 € bleibt auch der doppelte Verlust über 1.500 €")
+raus(x, MO); x["cash"] = 1600.0; t = MO + 2 * MIN; lauf(x, [], {}, t); ok(not x["pos"] and x["entscheidungen"][-1]["aktion"] == "verfallen", "vor dem Kauf wird noch einmal geprüft")
+x = arm(1900); lauf(x, [M("AAA")], {"meldungen": [E("AAA", stopp_pct=10, betrag_eur=1500)]}); raus(x, MO); lauf(x, [], {}, MO + 2 * MIN); x["cash"] -= 125; vorher = len(x["pos"])
+t = MO + 4 * MIN; lauf(x, [], {}, t, Q(t, bars={"AAA": {3: (91.5,) * 4, 4: (91.5,) * 4}})); ok(vorher == 1 and not x["pos"] and x["geschlossen"][0]["anlass"] == "boden" and x["cash"] >= 1500, "Notbremse verkauft alles rechtzeitig")
+import random
+tiefst = 9e9; trades = 0
+for woche in range(400):  # Pechsträhne: jeder Trade läuft in den Stopp, jeder dritte springt bis zum Doppelten darüber hinaus
+    random.seed(woche); x = T.neu(MO)
+    for k in range(40):
+        x["tag"] = {"datum": "2026-12-28", "ki": 0}; x["orders"] = []; q0 = Q(MO, AAA=100., BBB=50., CCC=20., DDD=10.); n0 = len(x["geschlossen"]); hebel = []
+        for s in ("AAA", "BBB", "CCC", "DDD"): T.order_pruefen(x, {"aktion": random.choice(["kaufen", "short"]), "betrag_eur": 99999, "stopp_pct": random.uniform(1, 15), "ziel_pct": 9}, M(s), q0, MO)
+        raus(x, MO - MIN); T.ausfuehren(x, q0, MO)
+        if not x["pos"]: break
+        q1 = copy.deepcopy(q0); neu_t = int((MO + MIN).timestamp())
+        for s, p in x["pos"].items():
+            f = 2.0 if random.random() < .33 else random.uniform(1, 1.3); v = 1 if p["n"] > 0 else -1; preis = p["kurs"] * (1 - v * f * p["stopp_pct"] / 100); q1[s].append([neu_t] + [preis] * 4)
+        for s in ("EURUSD=X", "^GSPC"): q1[s].append([neu_t] + q1[s][-1][1:])
+        T.waechter(x, q1, MO + 3 * MIN); trades += len(x["geschlossen"]) - n0; tiefst = min(tiefst, T.wert(x, q1))
+ok(tiefst >= 1500 and trades > 300, f"400 Pechwochen mit {trades} Verlusttrades: tiefster Stand {tiefst:.0f} €")
 import json, tempfile
 f = os.path.join(tempfile.mkdtemp(), "depot.json"); open(f, "w").write('{"wartet": true}')
 ok(T.laden(f, MO)["cash"] == 3000, "Wartedatei wird am Montag zum frischen Depot")

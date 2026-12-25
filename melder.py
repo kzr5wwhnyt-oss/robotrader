@@ -8,7 +8,7 @@ import trader as T
 
 DIENSTE = ("push.apple.com", "fcm.googleapis.com", "push.services.mozilla.com", "notify.windows.com")
 MAX_ALTER, VERSUCHE = 3 * 3600, {}
-ANLASS = {"stopp": "Stopp erreicht", "ziel": "Ziel erreicht", "entscheidung": "Meine Entscheidung", "tagesende": "Tagesende", "zwang": "Zwangsverkauf"}
+ANLASS = {"stopp": "Stopp erreicht", "ziel": "Ziel erreicht", "entscheidung": "Meine Entscheidung", "tagesende": "Tagesende", "zwang": "Zwangsverkauf", "boden": "Notbremse für die 1.500-€-Grenze"}
 
 
 def geraete(text=None):
