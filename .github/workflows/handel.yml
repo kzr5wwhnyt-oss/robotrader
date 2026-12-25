@@ -31,4 +31,5 @@ jobs:
           [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] || { echo "::error::Secret CLAUDE_CODE_OAUTH_TOKEN fehlt"; exit 1; }
           git -C depot config user.name robotrader
           git -C depot config user.email robotrader@users.noreply.github.com
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then python selbsttest.py; fi
           python lauf.py
