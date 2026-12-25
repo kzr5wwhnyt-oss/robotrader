@@ -44,6 +44,8 @@ p { margin: 0 0 8px; overflow-wrap: anywhere; }
 .eintrag p { margin: 4px 0 0; } .eintrag a { color: inherit; text-underline-offset: 3px; }
 .spanne { position: relative; height: 4px; background: var(--linie); border-radius: 2px; margin: 16px 0 5px; }
 .spanne i { position: absolute; top: -5px; width: 4px; height: 14px; margin-left: -2px; border-radius: 2px; background: var(--tinte); }
+.ablauf { list-style: none; margin: 10px 0 0; padding: 0; } .ablauf li { display: grid; grid-template-columns: 3.1rem 1fr; gap: 0 10px; padding: 3px 0; font-size: .92rem; overflow-wrap: anywhere; }
+.ablauf .z { font-weight: 700; font-size: 1rem; } .mini { margin: 10px 0 0; } .mini svg { display: block; width: 100%; height: auto; } .mini text { font: 600 11px var(--zahl); fill: var(--blass); }
 .enden { display: flex; justify-content: space-between; font-size: .8rem; color: var(--blass); }
 .wahl { display: flex; gap: 6px; margin: 8px 0 12px; }
 .wahl button { font: 600 .88rem var(--text); color: var(--tinte); background: none; border: 1px solid var(--linie); border-radius: 4px; padding: 10px 12px; min-height: 44px; cursor: pointer; }
@@ -63,10 +65,11 @@ details { border-top: 1px solid var(--linie); margin-top: 34px; } summary { padd
     <ul>
       <li>Claude startet mit 3.000 € Spielgeld und will daraus in 5 Handelstagen 5.000 € machen. Es fließt kein echtes Geld.</li>
       <li>Entschieden wird allein nach den Nachrichten von Kursfalke. Jede Entscheidung steht mit Begründung im Tagebuch, auch die ausgelassenen.</li>
-      <li>Höchstens 4 Positionen, zusammen höchstens das Dreifache des Depots. Jeder Trade hat einen Stopp, dort gehen höchstens rund 8 % des Depots verloren. Springt der Kurs über den Stopp, kann es mehr sein.</li>
-      <li>Jede Order kostet 1 € und 0,2 % Spanne. Gehandelt werden US-Aktien und Xetra-Werte zu Börsenzeiten, mit Kursen von Yahoo Finance.</li>
-      <li>Abends wertet Claude Abschlüsse und ausgelassene Meldungen aus. Die Lektionen daraus fließen in die nächsten Entscheidungen ein.</li>
-      <li>Am letzten Tag wird vor Börsenschluss alles verkauft.</li>
+      <li><b>Nichts im Nachhinein:</b> Jeder Kauf wird zuerst mit Betrag, Stopp und Ziel auf GitHub veröffentlicht. Ausgeführt wird er erst danach, zum ersten echten Minutenkurs nach der Ankündigung. Der Beleg hängt an jedem Trade.</li>
+      <li>Nur Daytrades: Xetra-Werte werden spätestens um 17:15 Uhr verkauft, US-Aktien um 21:45 Uhr. Nichts bleibt über Nacht.</li>
+      <li>Hebel ist erlaubt: höchstens 4 Positionen, zusammen höchstens das Fünffache des Depots. Am Stopp gehen je Trade höchstens rund 8 % des Depots verloren, bei Kurssprüngen kann es mehr sein.</li>
+      <li>Kurse sind echte Minutenkurse von Yahoo Finance. Jede Order kostet 1 € und 0,2 % Spanne, wie bei einem Broker.</li>
+      <li>Abends wertet Claude nur Trades aus, die wirklich gelaufen sind. Verpasste Chancen stehen getrennt unter „Ausgelassen“ und zählen nie zum Ergebnis.</li>
     </ul>
   </details>
 </main>
@@ -74,14 +77,15 @@ details { border-top: 1px solid var(--linie); margin-top: 34px; } summary { padd
 "use strict";
 const LOKAL = ["localhost", "127.0.0.1"].includes(location.hostname);
 const URL_DEPOT = LOKAL ? "depot/depot.json" : `https://raw.githubusercontent.com/${location.hostname.split(".")[0]}/${location.pathname.split("/")[1]}/depot/depot.json`;
+const REPO = LOKAL ? "https://example.org" : `https://github.com/${location.hostname.split(".")[0]}/${location.pathname.split("/")[1]}`;
 let D = null, sicht = "trades", anzahl = 12;
 const $ = (s) => document.querySelector(s);
 // Texte kommen aus Nachrichten: immer als Text einsetzen, nie als HTML
 function h(tag, a, ...k) { const e = document.createElement(tag); for (const [x, v] of Object.entries(a || {})) { if (v == null) continue; if (x === "on") e.addEventListener("click", v); else e.setAttribute(x, v); } e.append(...k.flat().filter((x) => x != null)); return e; }
 const nf = (v, d) => Math.abs(v).toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
 const rund = (v, d) => +(+v).toFixed(d) || 0;
-const eur = (v, d = 0) => (rund(v, d) < 0 ? "−" : "") + nf(rund(v, d), d) + " €";
-const mitVz = (v, d, einheit) => { const r = rund(v, d); return (r > 0 ? "+" : r < 0 ? "−" : "±") + nf(r, d) + " " + einheit; };
+const eur = (v, d = 0) => (rund(v, d) < 0 ? "−" : "") + nf(rund(v, d), d) + "\u00a0€";
+const mitVz = (v, d, einheit) => { const r = rund(v, d); return (r > 0 ? "+" : r < 0 ? "−" : "±") + nf(r, d) + "\u00a0" + einheit; };
 const farbe = (v) => rund(v, 2) > 0 ? "plus" : rund(v, 2) < 0 ? "minus" : "";
 const wann = (z, o) => new Date(z).toLocaleString("de-DE", { timeZone: "Europe/Berlin", ...o });
 const zeit = (z) => wann(z, { weekday: "short", hour: "2-digit", minute: "2-digit" });
@@ -109,30 +113,57 @@ function kurve() {
   return [b, h("div", { class: "legende" }, h("span", {}, h("i", { style: "border-color:var(--tinte)" }), "Claude"), h("span", {}, h("i", { style: "border-color:var(--markt)" }), "3.000 € im S&P 500"))];
 }
 
-function position([s, p]) {
-  const k = D.anzeige[s] ?? p.ek, g = (k - p.ek) * p.n, pct = (k / p.ek - 1) * 100 * Math.sign(p.n), an = Math.max(0, Math.min(100, (k - p.stopp) / (p.ziel - p.stopp) * 100));
-  return h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, p.name), h("span", { class: "z " + farbe(g) }, mitVz(g, 2, "€"))),
-    h("p", { class: "leise" }, `${p.n > 0 ? "Wette auf steigend" : "Wette auf fallend"} · ${s} · ${eur(Math.abs(p.n) * k)} groß · ${mitVz(pct, 1, "%")}`),
-    h("div", { class: "spanne" }, h("i", { style: `left:${an}%` })), h("div", { class: "enden" }, h("span", {}, `Stopp ${eur(p.stopp, 2)}`), h("span", {}, `jetzt ${eur(k, 2)}`), h("span", {}, `Ziel ${eur(p.ziel, 2)}`)),
-    h("p", {}, p.these));
+const uhr = (z) => wann(z, { hour: "2-digit", minute: "2-digit" });
+const preis = (s, k) => k == null ? "–" : nf(k, Math.abs(k) < 5 ? 3 : 2) + (s.endsWith(".DE") ? "\u00a0€" : "\u00a0$");
+const faktor = (v) => nf(v, 1) + "-fach";
+const beleg = (c, t) => /^[0-9a-f]{40}$/.test(c || "") ? h("a", { href: `${REPO}/commit/${c}`, target: "_blank", rel: "noopener noreferrer" }, t) : t;
+const news = (t) => t.url && /^https:\/\//.test(t.url) ? h("a", { href: t.url, target: "_blank", rel: "noopener noreferrer" }, t.titel) : t.titel;
+const schritt = (z, ...k) => h("li", {}, h("span", { class: "z" }, z), h("span", {}, ...k));
+function mini(t, s) {  // echte Minutenkurse vom Einstieg bis zum Ausstieg bzw. bis jetzt
+  const w = t.weg || []; if (w.length < 2) return null;
+  const W = 350, H = 96, ks = w.map((x) => x[1]), mn = Math.min(...ks), mx = Math.max(...ks), sp = Math.max(mx - mn, mx * .002), t0 = w[0][0], t1 = w[w.length - 1][0];
+  const x = (v) => 6 + (v - t0) / Math.max(1, t1 - t0) * (W - 12), y = (v) => H - 24 - (v - mn) / sp * (H - 46), e = w[w.length - 1], g = (t.pnl ?? (t.jetzt && t.jetzt.eur)) || 0, c = g >= 0 ? "var(--plus)" : "var(--minus)";
+  const b = h("div", { class: "mini" });
+  b.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kursverlauf vom Einstieg bis ${t.zu ? "zum Ausstieg" : "jetzt"}"><line x1="6" x2="${W - 6}" y1="${y(w[0][1])}" y2="${y(w[0][1])}" stroke="var(--blass)" stroke-dasharray="2 5"/>
+    <path d="${w.map((p, i) => (i ? "L" : "M") + x(p[0]).toFixed(1) + " " + y(p[1]).toFixed(1)).join("")}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="${x(t0)}" cy="${y(w[0][1])}" r="4.5" fill="var(--papier)" stroke="var(--tinte)" stroke-width="2"/><circle cx="${x(t1)}" cy="${y(e[1])}" r="4.5" fill="${c}"/>
+    <text x="6" y="${H - 5}">${uhr(t0 * 1000)} Einstieg</text><text x="${W - 6}" y="${H - 5}" text-anchor="end">${t.zu ? "Ausstieg" : "jetzt"} ${uhr(t1 * 1000)}</text></svg>`;
+  return b;
 }
+const anfang = (t, s, kauf) => [schritt(uhr(t.news), "Meldung bei Kursfalke: ", news(t)),
+  schritt(uhr(t.angekuendigt || t.raus || t.z), beleg(t.commit, "Öffentlich angekündigt"), `: ${t.seite === "short" ? "Short" : "Kauf"}, Stopp ${nf(t.stopp_pct, 1)}\u00a0%, Ziel ${nf(t.ziel_pct, 1)}\u00a0%`), kauf].filter(Boolean);
+const einstieg = (t, s) => schritt(uhr(t.auf), `${t.seite === "short" ? "Leerverkauft" : "Gekauft"}: ${nf(t.n, Math.abs(t.n) < 100 ? 2 : 0)} Stück zu ${preis(s, t.kurs)}, ${faktor(t.hebel)}er Depoteinsatz`);
 
-const ANLASS = { stopp: "Stopp erreicht", ziel: "Ziel erreicht", frist: "Haltedauer vorbei", entscheidung: "selbst verkauft", ende: "Challenge zu Ende", zwang: "Zwangsverkauf" };
+function position([s, p]) {
+  const j = p.jetzt || { kurs: p.kurs, eur: 0, wert: Math.abs(p.n) * p.ek, z: p.auf }, pct = (j.kurs / p.kurs - 1) * 100 * Math.sign(p.n), an = Math.max(0, Math.min(100, (j.kurs - p.stopp) / (p.ziel - p.stopp) * 100));
+  return h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, p.name), h("span", { class: "z " + farbe(j.eur) }, mitVz(j.eur, 2, "€"))),
+    h("p", { class: "leise" }, `${p.seite === "short" ? "Short, setzt auf fallend" : "Long, setzt auf steigend"} · ${s} · ${eur(j.wert)} groß · ${mitVz(pct, 1, "%")}`),
+    h("div", { class: "spanne" }, h("i", { style: `left:${an}%` })), h("div", { class: "enden" }, h("span", {}, `Stopp ${preis(s, p.stopp)}`), h("span", {}, `${uhr(j.z)}: ${preis(s, j.kurs)}`), h("span", {}, `Ziel ${preis(s, p.ziel)}`)),
+    h("p", {}, p.grund), mini(p, s), h("ul", { class: "ablauf" }, anfang(p, s, einstieg(p, s))));
+}
+const order = (o) => o.art === "zu"
+  ? h("div", { class: "eintrag" }, h("b", {}, `${o.name}: Verkauf angekündigt`), h("p", {}, o.grund), h("p", { class: "leise" }, "Wird zum nächsten Minutenkurs verkauft."))
+  : h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, `${o.name}: angekündigt`), h("span", { class: "z" }, eur(o.betrag))), h("p", {}, o.grund), h("ul", { class: "ablauf" }, anfang(o, o.s)), h("p", { class: "leise" }, "Noch nicht gekauft, wartet auf den nächsten Minutenkurs."));
+
+const ANLASS = { stopp: "Stopp erreicht, verkauft", ziel: "Ziel erreicht, verkauft", entscheidung: "Von Claude verkauft", tagesende: "Tagesende, verkauft", zwang: "Zwangsverkauf" };
 function eintrag(e) {
-  if (e.vk) return h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, `${e.name} geschlossen`), h("span", { class: "z " + farbe(e.pnl) }, mitVz(e.pnl, 2, "€"))),
-    h("p", { class: "leise" }, `${zeit(e.zu)} · ${ANLASS[e.anlass] || e.anlass} · ${mitVz(e.pct, 1, "%")}${e.markt_pct != null ? ` (S&P 500 ${mitVz(e.markt_pct, 1, "%")})` : ""}`), e.anlass === "entscheidung" ? h("p", {}, e.grund) : null);
-  const was = { kaufen: "gekauft", short: "geshortet", lassen: "ausgelassen", anpassen: e.hinweis, schliessen: "Verkauf ging nicht" }[e.aktion];
-  return h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, `${e.name}: ${e.ok || e.aktion === "schliessen" ? was : (e.aktion === "short" ? "Short" : "Kauf") + " abgelehnt"}`),
-      e.folge != null ? h("span", { class: "z leise" }, `danach ${mitVz(e.folge, 1, "%")}`) : null),
-    h("p", { class: "leise" }, zeit(e.z), e.titel ? " · " : "", e.url && /^https:\/\//.test(e.url) ? h("a", { href: e.url, target: "_blank", rel: "noopener noreferrer" }, e.titel) : e.titel || ""),
-    h("p", {}, e.grund), !e.ok && e.hinweis ? h("p", { class: "leise" }, `Nicht ausgeführt: ${e.hinweis}.`) : null);
+  if (e.zu) { const text = ANLASS[e.anlass] || e.anlass;
+    return h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, e.name), h("span", { class: "z " + farbe(e.pnl) }, mitVz(e.pnl, 2, "€"))),
+      h("p", { class: "leise" }, `${wann(e.auf, { weekday: "short", day: "numeric", month: "numeric" })} · ${e.seite === "short" ? "Short" : "Long"} · ${e.s} · ${eur(e.einsatz)} groß · ${mitVz(e.pct, 1, "%")}${e.markt_pct != null ? ` (S&P 500 ${mitVz(e.markt_pct, 1, "%")})` : ""}`),
+      h("p", {}, e.grund), mini(e, e.s),
+      h("ul", { class: "ablauf" }, anfang(e, e.s, einstieg(e, e.s)), schritt(uhr(e.zu), beleg(e.commit_zu, e.seite === "short" ? text.replace("verkauft", "zurückgekauft") : text), ` zu ${preis(e.s, e.kurs_zu)}${e.anlass === "entscheidung" ? ". " + e.grund_zu : ""}`)),
+      h("p", { class: "leise" }, `Kosten ${eur(e.kosten, 2)}, im Ergebnis schon abgezogen.`)); }
+  const was = e.aktion === "lassen" ? "ausgelassen" : e.aktion === "anpassen" ? "Stopp nachgezogen" : e.aktion === "verfallen" ? "Order verfallen" : (e.aktion === "short" ? "Short" : "Kauf") + " abgelehnt";
+  return h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, `${e.name}: ${was}`), e.folge != null ? h("span", { class: "leise" }, `bis Tagesende ${mitVz(e.folge, 1, "%")}`) : null),
+    h("p", { class: "leise" }, zeit(e.z), " · ", news(e) || ""), h("p", {}, e.grund),
+    e.aktion === "anpassen" ? h("p", { class: "leise" }, `Stopp von ${preis(e.s, e.alt)} auf ${preis(e.s, e.neu)}.`) : !e.ok && e.hinweis ? h("p", { class: "leise" }, `Nicht ausgeführt: ${e.hinweis}.`) : null);
 }
 
 function tagebuch() {
-  const gehandelt = D.geschlossen.concat(D.entscheidungen.filter((e) => e.aktion !== "lassen" && !(e.aktion === "schliessen" && e.ok))), aus = D.entscheidungen.filter((e) => e.aktion === "lassen");
+  const gehandelt = D.geschlossen.concat(D.entscheidungen.filter((e) => ["anpassen", "verfallen"].includes(e.aktion) || (e.aktion !== "lassen" && !e.ok))), aus = D.entscheidungen.filter((e) => e.aktion === "lassen");
   const L = (sicht === "trades" ? gehandelt : aus).slice().sort((a, b) => (b.zu || b.z).localeCompare(a.zu || a.z));
   const knopf = (k, t) => h("button", { type: "button", "aria-pressed": String(sicht === k), on: () => { sicht = k; anzahl = 12; zeichnen(); } }, t);
-  return [h("h2", {}, "Tagebuch"), h("div", { class: "wahl" }, knopf("trades", `Gehandelt (${gehandelt.length})`), knopf("aus", `Ausgelassen (${aus.length})`)),
+  return [h("h2", {}, "Tagebuch"), h("div", { class: "wahl" }, knopf("trades", `Trades (${D.geschlossen.length})`), knopf("aus", `Ausgelassen (${aus.length})`)),
     ...(L.length ? L.slice(0, anzahl).map(eintrag) : [h("p", { class: "leise" }, sicht === "trades" ? "Noch kein Trade." : "Noch nichts ausgelassen.")]),
     L.length > anzahl ? h("button", { class: "mehr", type: "button", on: () => { anzahl += 20; zeichnen(); } }, "Ältere zeigen") : null];
 }
@@ -141,7 +172,7 @@ function zeichnen() {
   const app = $("#app");
   if (!D || !D.verlauf || !D.verlauf.length) {
     app.replaceChildren(h("div", { class: "wert z" }, "3.000", h("small", {}, "€")), h("p", { class: "seit" }, "Ziel: 5.000 € in 5 Handelstagen"),
-      h("p", {}, "Claude legt los, sobald die Börse wieder öffnet. Dann siehst du hier Depotwert, Trades und jede Begründung."));
+      h("p", {}, "Claude legt los, sobald die Börse wieder öffnet. Dann siehst du hier jeden Trade mit Uhrzeit, Kurs, Begründung und Beleg."));
     return;
   }
   const S = D.startgeld, Z = D.zielgeld, g = D.wert - S, T = boersentage(), heute = berlinTag(new Date()), rest = T.filter((t) => t >= heute).length, zu = D.geschlossen, gew = zu.filter((t) => t.pnl > 0).length;
@@ -149,12 +180,12 @@ function zeichnen() {
   const lage = D.fertig ? (D.wert >= Z ? "Challenge geschafft." : `Challenge vorbei, ${eur(Z - D.wert)} unter dem Ziel.`) : D.wert >= Z ? "Ziel erreicht, die Woche läuft noch." : `Noch ${eur(Z - D.wert)} bis zum Ziel, ${rest === 1 ? "letzter Handelstag" : rest + " Handelstage übrig"}.`;
   const zelle = (t, v, c) => h("div", {}, h("b", { class: c || "" }, v), h("span", {}, t));
   app.replaceChildren(...[
-    h("div", { class: "wert z" }, eur(D.wert).replace(" €", ""), h("small", {}, "€")),
+    h("div", { class: "wert z" }, eur(D.wert).replace("\u00a0€", ""), h("small", {}, "€")),
     h("p", { class: "seit " + farbe(g) }, `${mitVz(g, 0, "€")} (${mitVz(g / S * 100, 1, "%")})`), h("p", {}, lage), ...kurve(),
     h("div", { class: "zahlen" }, zelle("heute", tg == null ? "–" : mitVz(tg, 0, "€"), tg == null ? "" : farbe(tg)), zelle("gegen S&P 500", mitVz(D.wert - markt, 0, "€"), farbe(D.wert - markt)), zelle("Gewinner", zu.length ? `${gew} von ${zu.length}` : "–"),
       zelle("Hoch", eur(D.hoch)), zelle("Tief", eur(D.tief)), zelle("investiert", D.wert > 0 ? nf(D.brutto / D.wert * 100, 0) + " %" : "–")),
     D.gedanke && D.gedanke.text ? h("div", { class: "gedanke" }, h("p", {}, D.fazit && D.fazit.z > D.gedanke.z ? D.fazit.text : D.gedanke.text), h("p", { class: "leise" }, `Claude, ${zeit(D.fazit && D.fazit.z > D.gedanke.z ? D.fazit.z : D.gedanke.z)}`)) : null,
-    h("h2", {}, "Offene Positionen"), ...(pos.length ? pos.map(position) : [h("p", { class: "leise" }, D.fertig ? "Alles verkauft." : "Gerade nichts offen.")]),
+    h("h2", {}, "Gerade offen"), ...(pos.length || D.orders.length ? D.orders.map(order).concat(pos.map(position)) : [h("p", { class: "leise" }, D.fertig ? "Alles verkauft." : "Gerade nichts offen.")]),
     ...tagebuch(),
     h("h2", {}, "Gelernt"), D.lektionen.length ? h("ol", {}, D.lektionen.map((l) => h("li", { class: "eintrag" }, l.text, h("p", { class: "leise" }, l.belege.length < 3 ? `Erst ${l.belege.length === 1 ? "ein Beleg" : l.belege.length + " Belege"}, noch unsicher` : `${l.belege.length} Belege`)))) : h("p", { class: "leise" }, "Die erste Lektion gibt es nach dem ersten ausgewerteten Tag."),
   ].filter(Boolean));

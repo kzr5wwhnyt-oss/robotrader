@@ -1,5 +1,6 @@
-"""Dauerlauf in GitHub Actions: werktags von 8:55 bis 22:25 Uhr (Berlin) alle 5 Minuten ein Durchgang.
-Das Depot liegt auf dem Zweig „depot“. Jede Entscheidung ist ein eigener Commit, die Historie bleibt nachprüfbar."""
+"""Dauerlauf in GitHub Actions, werktags bis 22:25 Uhr (Berlin): jede Minute bei offenen Trades oder Orders, sonst alle 3 Minuten.
+Das Depot liegt auf dem Zweig „depot“. Jede Order wird zuerst als eigener Commit veröffentlicht und erst danach ausgeführt.
+Es gibt keinen Force-Push: Was einmal in der Historie steht, bleibt dort stehen."""
 import os, subprocess, sys, time
 from datetime import datetime, timezone
 
@@ -10,7 +11,7 @@ PFAD, MAX = os.path.join(DIR, "depot.json"), 335 * 60
 
 
 def git(*a):
-    subprocess.run(["git", *a], cwd=DIR, check=True, capture_output=True, text=True)
+    return subprocess.run(["git", *a], cwd=DIR, check=True, capture_output=True, text=True).stdout.strip()
 
 
 def sichern(text):
@@ -18,12 +19,27 @@ def sichern(text):
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=DIR).returncode:
         git("commit", "-q", "-m", text)
     git("push", "-q", "origin", "HEAD:depot")
+    return git("rev-parse", "HEAD")
+
+
+def veroeffentlichen(st, wichtig):
+    """Schiebt den Stand hoch. Erst nach erfolgreichem Push bekommen neue Orders ihren Zeitstempel und dürfen ausgeführt werden."""
+    T.speichern(st, PFAD)
+    neu = [o for o in st["orders"] if not o["raus"]]
+    text = "Angekündigt: " + ", ".join(f"{'Verkauf' if o['art'] == 'zu' else o['seite']} {o['s']}" for o in neu) if neu else "Trades" if wichtig else "Kurse"
+    sha = sichern(text)
+    if neu:
+        jetzt = T.iso(datetime.now(timezone.utc))
+        for o in neu:
+            o["raus"], o["commit"] = jetzt, sha
+        T.speichern(st, PFAD)
+        sichern("Beleg zur Ankündigung")
 
 
 def main():
     los, fehler, gesichert = time.time(), 0, 0.0
     while time.time() - los < MAX:
-        jetzt = datetime.now(timezone.utc)
+        jetzt, warten = datetime.now(timezone.utc), 180
         b = jetzt.astimezone(T.BERLIN)
         m = b.hour * 60 + b.minute
         if b.strftime("%Y-%m-%d") < T.START_AB:
@@ -37,19 +53,25 @@ def main():
                 if st.get("fertig"):
                     T.log("Challenge beendet")
                     break
+                offen = [o for o in st["orders"] if not o["raus"]]  # nach einem Absturz zuerst veröffentlichen
+                if offen:
+                    veroeffentlichen(st, True)
                 wichtig = T.durchgang(st, T.kursfalke(), jetzt)
-                T.speichern(st, PFAD)
-                if wichtig or time.time() - gesichert > 900:
-                    sichern("Entscheidung" if wichtig else "Kurse")
+                aktiv = bool(st["pos"] or st["orders"])
+                if wichtig or st["orders"] or time.time() - gesichert > (300 if aktiv else 900):
+                    veroeffentlichen(st, wichtig)
                     gesichert = time.time()
-                T.log(f"{b:%H:%M} Depot {st['wert']:.2f} €, {len(st['pos'])} Positionen, KI {st['tag']['ki']}/{T.KI_PRO_TAG}")
+                else:
+                    T.speichern(st, PFAD)
+                warten = 60 if aktiv else 180
+                T.log(f"{b:%H:%M} Depot {st['wert']:.2f} €, {len(st['pos'])} Positionen, {len(st['orders'])} Orders, KI {st['tag']['ki']}/{T.KI_PRO_TAG}")
                 fehler = 0
             except Exception as e:
                 fehler += 1
                 T.log(f"::warning::Durchgang {b:%H:%M}: {type(e).__name__} {str(e)[:160]}")
-                if fehler >= 6:
+                if fehler >= 10:
                     sys.exit(1)
-        time.sleep(300)
+        time.sleep(warten)
     if os.path.exists(PFAD):
         sichern("Stand")
 
