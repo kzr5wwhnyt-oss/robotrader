@@ -37,16 +37,16 @@
    "kurs": 737.92,
    "auf": "2026-12-28T14:38:00+00:00",
    "bar": 1798468680,
-   "geprueft": 1798471920,
+   "geprueft": 1798472220,
    "hebel": 0.5,
    "stopp": 765.9019,
    "ziel": 684.8931,
    "spx": 7390.3701171875,
    "jetzt": {
-    "kurs": 743.9000244140625,
-    "z": "2026-12-28T15:33:00+00:00",
-    "eur": -15.35,
-    "wert": 1515.35
+    "kurs": 743.4099731445312,
+    "z": "2026-12-28T15:38:00+00:00",
+    "eur": -14.35,
+    "wert": 1514.35
    },
    "weg": [
     [
@@ -58,224 +58,124 @@
      734.3300170898438
     ],
     [
-     1798468800,
-     737.4500122070312
-    ],
-    [
      1798468860,
      734.5349731445312
-    ],
-    [
-     1798468920,
-     733.6599731445312
     ],
     [
      1798468980,
      732.8049926757812
     ],
     [
-     1798469040,
-     734.8250122070312
-    ],
-    [
      1798469100,
      735.27001953125
-    ],
-    [
-     1798469160,
-     735.3900146484375
     ],
     [
      1798469220,
      735.969970703125
     ],
     [
-     1798469280,
-     735.4199829101562
-    ],
-    [
      1798469340,
      734.7883911132812
-    ],
-    [
-     1798469400,
-     735.5349731445312
     ],
     [
      1798469460,
      736.85498046875
     ],
     [
-     1798469520,
-     736.969970703125
-    ],
-    [
      1798469580,
      739.9000244140625
-    ],
-    [
-     1798469640,
-     740.0
     ],
     [
      1798469700,
      738.5700073242188
     ],
     [
-     1798469760,
-     738.4749755859375
-    ],
-    [
      1798469820,
      737.7899780273438
-    ],
-    [
-     1798469880,
-     739.239990234375
     ],
     [
      1798469940,
      737.9500122070312
     ],
     [
-     1798470000,
-     740.0900268554688
-    ],
-    [
      1798470060,
      741.655029296875
-    ],
-    [
-     1798470120,
-     741.7999877929688
     ],
     [
      1798470180,
      741.5050048828125
     ],
     [
-     1798470240,
-     743.885009765625
-    ],
-    [
      1798470300,
      742.5800170898438
-    ],
-    [
-     1798470360,
-     741.3150024414062
     ],
     [
      1798470420,
      740.8306274414062
     ],
     [
-     1798470480,
-     742.4000244140625
-    ],
-    [
      1798470540,
      743.0700073242188
-    ],
-    [
-     1798470600,
-     744.6500244140625
     ],
     [
      1798470660,
      744.4000244140625
     ],
     [
-     1798470720,
-     745.5399780273438
-    ],
-    [
      1798470780,
      745.2501220703125
-    ],
-    [
-     1798470840,
-     746.0814819335938
     ],
     [
      1798470900,
      746.0850219726562
     ],
     [
-     1798470960,
-     744.72998046875
-    ],
-    [
      1798471020,
      744.1749877929688
-    ],
-    [
-     1798471080,
-     744.4949951171875
     ],
     [
      1798471140,
      744.3499755859375
     ],
     [
-     1798471200,
-     745.405029296875
-    ],
-    [
      1798471260,
      744.760009765625
-    ],
-    [
-     1798471320,
-     743.4149780273438
     ],
     [
      1798471380,
      742.5399780273438
     ],
     [
-     1798471440,
-     742.5
-    ],
-    [
      1798471500,
      742.905029296875
-    ],
-    [
-     1798471560,
-     741.9039916992188
     ],
     [
      1798471620,
      743.3300170898438
     ],
     [
-     1798471680,
-     743.6849975585938
-    ],
-    [
      1798471740,
      744.0349731445312
-    ],
-    [
-     1798471800,
-     745.1099853515625
     ],
     [
      1798471860,
      743.8200073242188
     ],
     [
-     1798471920,
-     743.1400756835938
+     1798471980,
+     745.1644287109375
     ],
     [
-     1798471980,
-     743.9000244140625
+     1798472100,
+     743.364990234375
     ],
     [
-     1798471980,
-     743.9000244140625
+     1798472220,
+     743.5800170898438
+    ],
+    [
+     1798472280,
+     743.4099731445312
     ]
    ]
   },
@@ -311,16 +211,16 @@
    "kurs": 7.28,
    "auf": "2026-12-28T14:59:00+00:00",
    "bar": 1798469940,
-   "geprueft": 1798471920,
+   "geprueft": 1798472220,
    "hebel": 0.4,
    "stopp": 6.9298,
    "ziel": 7.9511,
    "spx": 7392.259765625,
    "jetzt": {
-    "kurs": 7.195000171661377,
-    "z": "2026-12-28T15:33:00+00:00",
-    "eur": -16.88,
-    "wert": 1183.12
+    "kurs": 7.235000133514404,
+    "z": "2026-12-28T15:38:00+00:00",
+    "eur": -10.31,
+    "wert": 1189.69
    },
    "weg": [
     [
@@ -461,11 +361,31 @@
     ],
     [
      1798471980,
-     7.195000171661377
+     7.219900131225586
     ],
     [
-     1798471980,
-     7.195000171661377
+     1798472040,
+     7.244999885559082
+    ],
+    [
+     1798472100,
+     7.244999885559082
+    ],
+    [
+     1798472160,
+     7.249899864196777
+    ],
+    [
+     1798472220,
+     7.239999771118164
+    ],
+    [
+     1798472280,
+     7.235000133514404
+    ],
+    [
+     1798472280,
+     7.235000133514404
     ]
    ]
   },
@@ -501,16 +421,16 @@
    "kurs": 298.77,
    "auf": "2026-12-28T14:59:00+00:00",
    "bar": 1798469940,
-   "geprueft": 1798471920,
+   "geprueft": 1798472220,
    "hebel": 0.5,
    "stopp": 305.6268,
    "ziel": 286.2456,
    "spx": 7391.39013671875,
    "jetzt": {
-    "kurs": 301.70001220703125,
-    "z": "2026-12-28T15:33:00+00:00",
-    "eur": -17.42,
-    "wert": 1517.42
+    "kurs": 304.010009765625,
+    "z": "2026-12-28T15:38:00+00:00",
+    "eur": -29.04,
+    "wert": 1529.04
    },
    "weg": [
     [
@@ -591,7 +511,7 @@
     ],
     [
      1798471080,
-     299.7300109863281
+     299.94000244140625
     ],
     [
      1798471140,
@@ -603,11 +523,11 @@
     ],
     [
      1798471260,
-     299.42999267578125
+     299.4849853515625
     ],
     [
      1798471320,
-     299.8450012207031
+     299.8550109863281
     ],
     [
      1798471380,
@@ -651,11 +571,31 @@
     ],
     [
      1798471980,
-     301.70001220703125
+     301.7349853515625
     ],
     [
-     1798471980,
-     301.70001220703125
+     1798472040,
+     302.0849914550781
+    ],
+    [
+     1798472100,
+     302.94000244140625
+    ],
+    [
+     1798472160,
+     302.57000732421875
+    ],
+    [
+     1798472220,
+     303.6600036621094
+    ],
+    [
+     1798472280,
+     304.010009765625
+    ],
+    [
+     1798472280,
+     304.010009765625
     ]
    ]
   }
@@ -914,6 +854,62 @@
    "grund": "Die Kursbedingung (unter 30,53 $) ist mit 29,35 $ zwar erfüllt, aber mein Plan erlaubt IonQ neben Micron nur, wenn Micron im Plus ist, und der Short liegt 1,24 % hinten. Dazu fehlt ein konkreter Auslöser, und der Kurs hat sich vom Tagestief bei 29,01 $ schon etwas erholt.",
    "trade": null,
    "k": 29.350000381469727
+  },
+  {
+   "z": "2026-12-28T15:38:47+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "MAAS",
+   "name": "Maase",
+   "typ": "bewegung",
+   "titel": "Maase: Kursrutsch ohne bekannten Auslöser",
+   "url": null,
+   "grund": "Für den Rutsch von rund 14 % ist kein Auslöser bekannt, und die Aktie schwankt normal schon 14,6 % am Tag. Ohne Nachricht kann ich weder eine Erholung noch weitere Verluste begründen.",
+   "trade": null,
+   "k": 20.93000030517578
+  },
+  {
+   "z": "2026-12-28T15:38:47+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "AGLT",
+   "name": "Agility Robotics",
+   "typ": "frueh",
+   "titel": "Frühsignal: Agility Robotics +10 %: Digit geht in den Kundeneinsatz",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/agility-robotics-aglt-moves-digit-051120928.html",
+   "grund": "Die Planbedingung ist nicht erfüllt: 16,86 $ liegen klar unter 17,86 $, und der Kurs steht nahe am Tagestief. Das sieht eher nach den befürchteten Gewinnmitnahmen aus als nach neuem Schwung.",
+   "trade": null,
+   "k": 16.860000610351562
+  },
+  {
+   "z": "2026-12-28T15:38:47+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "IONQ",
+   "name": "IonQ, Inc.",
+   "typ": "unser",
+   "titel": "IonQ: Quanten-Ausverkauf trifft die Aktie hart",
+   "url": "https://www.marketbeat.com/articles/d-waves-15-million-quantum-breakthrough-still-leaves-one-big-question/?utm_source=yahoofinance&utm_medium=yahoofinance",
+   "grund": "Die Kursbedingung ist mit 29,27 $ erfüllt, aber laut Plan kommt IonQ neben Micron nur dazu, wenn Micron im Plus ist, und Micron liegt 0,96 % hinten. Dreht Micron ins Plus und bleibt IonQ unter 30,53 $, prüfe ich den Short erneut.",
+   "trade": null,
+   "k": 29.270200729370117
+  },
+  {
+   "z": "2026-12-28T15:38:47+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "MP",
+   "name": "MP Materials",
+   "typ": "frueh",
+   "titel": "Frühsignal: MP Materials, China droht mit Exportstopp",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-mp-shares-jump-180934432.html",
+   "grund": "Der Kurs liegt mit 42,10 $ zwar über 41,56 $, aber MP ist fast dieselbe Wette wie Energy Fuels, und die ist noch 0,86 % im Minus. Außerdem läuft MP heute mit +1,3 % deutlich schwächer als Energy Fuels mit +7,2 %.",
+   "trade": null,
+   "k": 42.099998474121094
   }
  ],
  "lektionen": [],
@@ -1157,6 +1153,16 @@
    "2026-12-28T15:27:30+00:00",
    2960.83,
    2989.77
+  ],
+  [
+   "2026-12-28T15:36:35+00:00",
+   2949.46,
+   2988.7
+  ],
+  [
+   "2026-12-28T15:38:35+00:00",
+   2943.3,
+   2989.14
   ]
  ],
  "gesehen": {
@@ -1177,20 +1183,24 @@
   "2026-12-24-IONQ-1-plan1": "2026-12-28T14:58:04+00:00",
   "2026-12-23-MP-f-plan1": "2026-12-28T14:58:04+00:00",
   "2026-12-28-deal-ZIM": "2026-12-28T15:18:25+00:00",
-  "2026-12-28-IONQ-0": "2026-12-28T15:18:25+00:00"
+  "2026-12-28-IONQ-0": "2026-12-28T15:18:25+00:00",
+  "2026-12-28-MAAS-1": "2026-12-28T15:38:47+00:00",
+  "2026-12-24-AGLT-f-plan2": "2026-12-28T15:38:47+00:00",
+  "2026-12-24-IONQ-1-plan2": "2026-12-28T15:38:47+00:00",
+  "2026-12-23-MP-f-plan2": "2026-12-28T15:38:47+00:00"
  },
  "tag": {
   "datum": "2026-12-28",
-  "ki": 3,
+  "ki": 4,
   "wert": 3000.0
  },
  "nr": 3,
  "spx_start": 6959.423757860113,
- "stand": "2026-12-28T15:33:33+00:00",
- "wert": 2947.35,
- "brutto": 4215.89,
+ "stand": "2026-12-28T15:38:35+00:00",
+ "wert": 2943.3,
+ "brutto": 4233.08,
  "hoch": 3005.8,
- "tief": 2947.33,
+ "tief": 2943.3,
  "gemeldet": {
   "T1:an": "2026-12-28T14:37:32+00:00",
   "T1:auf": "2026-12-28T14:38:34+00:00",
@@ -1199,10 +1209,10 @@
   "T2:auf": "2026-12-28T14:59:08+00:00",
   "T3:auf": "2026-12-28T15:00:10+00:00"
  },
- "runde": "2026-12-28T15:18:19+00:00",
+ "runde": "2026-12-28T15:38:35+00:00",
  "gedanke": {
-  "z": "2026-12-28T15:18:25+00:00",
-  "text": "Alle drei Positionen liegen leicht im Minus, aber innerhalb der normalen Schwankung und ohne Nachricht gegen die Thesen, deshalb bleiben sie mit unveränderten Stopps offen. Der schwache S&P 500 und der steigende VIX stützen die beiden Shorts; den vierten Platz halte ich für eine Meldung mit klarem Auslöser frei."
+  "z": "2026-12-28T15:38:47+00:00",
+  "text": "Alle drei Positionen liegen leicht im Minus, deshalb halte ich mich an meine Regel und vergrößere das Risiko jetzt nicht. Royal Caribbean steht kurz vor dem Stopp, dort begrenzt er den Verlust wie geplant; den vierten Platz nutze ich erst, wenn Micron oder Energy Fuels ins Plus dreht oder eine starke neue Meldung kommt."
  },
  "push_ok": true,
  "protokoll": [
