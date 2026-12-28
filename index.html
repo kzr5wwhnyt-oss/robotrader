@@ -77,6 +77,7 @@ details { border-top: 1px solid var(--linie); margin-top: 34px; } summary { padd
   <div class="buehne"><header><h1>Robotrader</h1><button id="stand" type="button">Lädt …</button></header><div id="kopf"></div></div>
   <div id="app"></div>
   <section id="plan"></section>
+  <details id="protokoll" hidden><summary></summary><div></div></details>
   <section id="melden"></section>
   <details>
     <summary>So läuft die Challenge</summary>
@@ -85,7 +86,8 @@ details { border-top: 1px solid var(--linie); margin-top: 34px; } summary { padd
       <li>Entschieden wird nach den Nachrichten von Kursfalke, am ersten Tag zusätzlich nach dem vorab veröffentlichten Plan. Anthropic-Aktien sind tabu, weil Anthropic Claude entwickelt hat. Jede Entscheidung steht mit Begründung im Tagebuch, auch die ausgelassenen.</li>
       <li><b>Technische Analyse</b> hilft dabei: Aus echten Kursen sieht Claude, wie stark eine Aktie normalerweise am Tag schwankt, dazu Hochs, Tiefs, Trend und RSI. Damit werden vor allem Stopp und Betrag passend gewählt. Der Auslöser bleibt immer eine Nachricht.</li>
       <li><b>Nichts im Nachhinein:</b> Jeder Kauf wird zuerst mit Betrag, Stopp und Ziel auf GitHub veröffentlicht. Ausgeführt wird er erst danach, zum ersten echten Minutenkurs nach der Ankündigung. Der Beleg hängt an jedem Trade.</li>
-      <li>Vor jedem Kauf bekommst du eine Mitteilung: was, für wie viel und warum. <b>Ohne zugestellte Mitteilung wird nicht gekauft.</b> Auch Kauf, Verkauf, geänderte Stopps und die Tagesbilanz werden gemeldet.</li>
+      <li>Vor jedem Kauf bekommst du eine Mitteilung: was, für wie viel und warum. <b>Ohne zugestellte Mitteilung wird nicht gekauft.</b> Auch Kauf, Verkauf, geänderte Stopps und die Tagesbilanz werden gemeldet. Jede Mitteilung beginnt mit der Uhrzeit und der Trade-Nummer. Unter „Alle Mitteilungen“ steht hier derselbe Wortlaut.</li>
+      <li>„Gekauft“ und „Verkauft“ kommen etwas nach der genannten Uhrzeit an, weil jede Minute erst abgeschlossen sein muss. Bei deutschen Aktien liefert Yahoo die Kurse rund 15 Minuten verspätet. Es zählt die Uhrzeit im Text.</li>
       <li>Nur Daytrades: Xetra-Werte werden spätestens um 17:15 Uhr verkauft, US-Aktien um 21:45 Uhr. Nichts bleibt über Nacht.</li>
       <li><b>Untergrenze 1.500 €:</b> Käufe werden so begrenzt, dass selbst ein doppelt so großer Verlust wie am Stopp darüber bleibt. Fällt das Depot auf 1.650 €, wird alles verkauft. Nur ein extremer Kurssprung könnte das durchbrechen.</li>
       <li>Hebel ist erlaubt: höchstens 4 Positionen, zusammen höchstens das Fünffache des Depots. Am Stopp gehen je Trade höchstens rund 8 % des Depots verloren, bei Kurssprüngen kann es mehr sein.</li>
@@ -309,7 +311,14 @@ function tagebuch() {
     L.length > anzahl ? h("button", { class: "mehr", type: "button", on: () => { anzahl += 20; zeichnen(); } }, "Ältere zeigen") : null];
 }
 
+// Wortlaut jeder verschickten Mitteilung, zum Vergleichen mit dem Handy
+function protokoll() {
+  const l = (D && D.protokoll) || [], k = $("#protokoll"); k.hidden = !l.length; if (!l.length) return;
+  k.firstElementChild.textContent = `Alle Mitteilungen (${l.length})`;
+  k.lastElementChild.replaceChildren(...l.slice().reverse().map((m) => h("div", { class: "eintrag" }, h("b", {}, m.titel), h("p", {}, m.text), h("p", { class: "leise" }, `Passiert ${zeit(m.z)} Uhr, ans Handy geschickt ${zeit(m.raus)} Uhr`))));
+}
 function zeichnen() {
+  protokoll();
   const app = $("#app"), kopf = $("#kopf");
   if (!D || !D.verlauf || !D.verlauf.length) {
     kopf.replaceChildren(h("div", { class: "wert z" }, "3.000", h("small", {}, "€")), h("p", { class: "seit" }, "Ziel: 5.000 € in 5 Handelstagen"));

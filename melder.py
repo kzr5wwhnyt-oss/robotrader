@@ -58,17 +58,18 @@ def ereignisse(st):
     """(Schlüssel, Zeitpunkt, Titel, Text) für alles, was das Handy erfahren muss."""
     for o in st["orders"]:
         if o["art"] == "auf" and o["raus"]:
+            kurs = f", letzter Kurs {preis(o['s'], o['kurs_vorher'])}" if o.get("kurs_vorher") else ""
             yield (f"{o['id']}:an", o["raus"], f"{'Ich setze gleich auf fallend' if o['seite'] == 'short' else 'Ich kaufe gleich'}: {o['name']}",
-                   f"Für bis zu {z(o['betrag'], 0)} € Spielgeld. Stopp {z(o['stopp_pct'], 1)} %, Ziel {z(o['ziel_pct'], 1)} %. {o['grund']}")
+                   f"Für bis zu {z(o['betrag'], 0)} € Spielgeld{kurs}. Stopp {z(o['stopp_pct'], 1)} %, Ziel {z(o['ziel_pct'], 1)} %. {o['grund']}")
         if o["art"] == "zu" and o["raus"]:
             yield f"{o['id']}:zuan", o["raus"], f"Ich verkaufe gleich: {o['name']}" if o["seite"] != "short" else f"Ich kaufe gleich zurück: {o['name']}", o["grund"]
     for s, p in [*st["pos"].items(), *((t["s"], t) for t in st["geschlossen"])]:
         betrag = p["einsatz"] if "einsatz" in p else abs(p["n"]) * p["ek"]
         yield (f"{p['id']}:auf", p["auf"], f"{'Leerverkauft' if p['seite'] == 'short' else 'Gekauft'}: {p['name']} für {z(betrag, 0)} €",
-               f"{z(p['n'], 2 if abs(p['n']) < 100 else 0)} Stück zu {preis(s, p['kurs'])} um {uhr(p['auf'])} Uhr. Angekündigt um {uhr(p['angekuendigt'])} Uhr. Spielgeld.")
+               f"{z(p['n'], 2 if abs(p['n']) < 100 else 0)} Stück zu {preis(s, p['kurs'])}. Angekündigt um {uhr(p['angekuendigt'])} Uhr. Spielgeld.")
     for t in st["geschlossen"]:
         yield (f"{t['id']}:zu", t["zu"], f"{'Zurückgekauft' if t['seite'] == 'short' else 'Verkauft'}: {t['name']} {geld(t['pnl'])}",
-               f"{ANLASS.get(t['anlass'], t['anlass'])} um {uhr(t['zu'])} Uhr zu {preis(t['s'], t['kurs_zu'])}." + (f" Depot jetzt {z(st['wert'], 0)} €." if st.get("wert") else ""))
+               f"{ANLASS.get(t['anlass'], t['anlass'])}, Kurs {preis(t['s'], t['kurs_zu'])}. Eröffnet um {uhr(t['auf'])} Uhr." + (f" Depot jetzt {z(st['wert'], 0)} €." if st.get("wert") else ""))
     for e in st["entscheidungen"]:
         if e["aktion"] == "verfallen":
             yield f"{e['trade']}:weg", e["z"], f"Doch nicht gekauft: {e['name']}", e["grund"]
@@ -92,9 +93,12 @@ def melden(st, jetzt=None, abos=None):
     for k, wann, titel, text in sorted(ereignisse(st), key=lambda e: e[1]):
         if k in fertig or (jetzt - datetime.fromisoformat(wann)).total_seconds() > MAX_ALTER:
             continue
+        nr = re.match(r"T(\d+):", k)  # jede Mitteilung beginnt mit der Uhrzeit des Ereignisses und der Trade-Nummer
+        text = f"{uhr(wann)} Uhr{f' · Trade {nr[1]}' if nr else ''} · {text}"[:300]
         st["push_ok"] = senden(titel, text, k, abos)
         if st["push_ok"]:
             fertig[k] = T.iso(jetzt)
+            st.setdefault("protokoll", []).append({"z": wann, "raus": fertig[k], "titel": titel, "text": text})  # zum Vergleichen in der App
             for o in st["orders"]:
                 if k == f"{o['id']}:an" and o["art"] == "auf":
                     o["gemeldet"] = fertig[k]  # erst jetzt darf gekauft werden
