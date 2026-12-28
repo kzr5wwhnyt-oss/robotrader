@@ -37,16 +37,16 @@
    "kurs": 737.92,
    "auf": "2026-12-28T14:38:00+00:00",
    "bar": 1798468680,
-   "geprueft": 1798474800,
+   "geprueft": 1798475100,
    "hebel": 0.5,
    "stopp": 765.9019,
    "ziel": 684.8931,
    "spx": 7390.3701171875,
    "jetzt": {
-    "kurs": 735.6400146484375,
-    "z": "2026-12-28T16:21:00+00:00",
-    "eur": 1.8,
-    "wert": 1498.2
+    "kurs": 734.35498046875,
+    "z": "2026-12-28T16:26:00+00:00",
+    "eur": 4.41,
+    "wert": 1495.59
    },
    "weg": [
     [
@@ -259,11 +259,19 @@
     ],
     [
      1798474860,
-     735.6400146484375
+     735.5499877929688
     ],
     [
-     1798474860,
-     735.6400146484375
+     1798474980,
+     734.8099975585938
+    ],
+    [
+     1798475100,
+     733.969970703125
+    ],
+    [
+     1798475160,
+     734.35498046875
     ]
    ]
   },
@@ -299,16 +307,16 @@
    "kurs": 7.28,
    "auf": "2026-12-28T14:59:00+00:00",
    "bar": 1798469940,
-   "geprueft": 1798474800,
+   "geprueft": 1798475100,
    "hebel": 0.4,
    "stopp": 6.9298,
    "ziel": 7.9511,
    "spx": 7392.259765625,
    "jetzt": {
-    "kurs": 7.09499979019165,
-    "z": "2026-12-28T16:21:00+00:00",
-    "eur": -33.58,
-    "wert": 1166.42
+    "kurs": 7.099999904632568,
+    "z": "2026-12-28T16:26:00+00:00",
+    "eur": -32.75,
+    "wert": 1167.25
    },
    "weg": [
     [
@@ -449,7 +457,7 @@
     ],
     [
      1798473960,
-     7.184999942779541
+     7.179999828338623
     ],
     [
      1798474080,
@@ -457,7 +465,7 @@
     ],
     [
      1798474200,
-     7.190000057220459
+     7.199999809265137
     ],
     [
      1798474320,
@@ -480,8 +488,20 @@
      7.09499979019165
     ],
     [
-     1798474860,
+     1798474920,
      7.09499979019165
+    ],
+    [
+     1798475040,
+     7.110000133514404
+    ],
+    [
+     1798475160,
+     7.099999904632568
+    ],
+    [
+     1798475160,
+     7.099999904632568
     ]
    ]
   }
@@ -1027,6 +1047,20 @@
    "grund": "Der FCC-Vorschlag ist positiv, trotzdem fällt die Aktie und liegt unter der Spanne der ersten 30 Minuten. Solange der Grund für den Rückgang unbekannt ist und nur eine Erholung von 0,7 % zu sehen ist, wäre ein Long geraten.",
    "trade": null,
    "k": 26.31999969482422
+  },
+  {
+   "z": "2026-12-28T16:26:29+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "RXRX",
+   "name": "Recursion Pharmaceuticals, Inc.",
+   "typ": "unser",
+   "titel": "Recursion Pharmaceuticals, Inc, −6,1 %",
+   "url": null,
+   "grund": "Für das Minus von 6 % gibt es keine Schlagzeile und damit keinen Auslöser, auf den ich setzen könnte. Der Kurs klebt am Tagestief, seit der Meldung bewegt er sich kaum (+0,2 %), und ein normaler Tagesweg ist schon zu 60 % gelaufen.",
+   "trade": null,
+   "k": 2.765000104904175
   }
  ],
  "lektionen": [],
@@ -1310,6 +1344,11 @@
    "2026-12-28T16:19:22+00:00",
    2936.08,
    2985.83
+  ],
+  [
+   "2026-12-28T16:26:25+00:00",
+   2937.77,
+   2984.6
   ]
  ],
  "gesehen": {
@@ -1337,20 +1376,21 @@
   "2026-12-23-MP-f-plan2": "2026-12-28T15:38:47+00:00",
   "2026-12-28-LUNR-0": "2026-12-28T15:59:07+00:00",
   "2026-12-28-SOUN-0": "2026-12-28T15:59:07+00:00",
-  "2026-12-28-ASTS-0": "2026-12-28T15:59:07+00:00"
+  "2026-12-28-ASTS-0": "2026-12-28T15:59:07+00:00",
+  "2026-12-28-RXRX-0": "2026-12-28T16:26:29+00:00"
  },
  "tag": {
   "datum": "2026-12-28",
-  "ki": 5,
+  "ki": 6,
   "wert": 3000.0
  },
  "nr": 3,
  "spx_start": 6959.423757860113,
- "stand": "2026-12-28T16:21:22+00:00",
- "wert": 2934.33,
- "brutto": 2664.63,
+ "stand": "2026-12-28T16:26:25+00:00",
+ "wert": 2937.77,
+ "brutto": 2662.83,
  "hoch": 3005.8,
- "tief": 2932.79,
+ "tief": 2932.17,
  "gemeldet": {
   "T1:an": "2026-12-28T14:37:32+00:00",
   "T1:auf": "2026-12-28T14:38:34+00:00",
@@ -1361,10 +1401,10 @@
   "T3:zuan": "2026-12-28T15:59:10+00:00",
   "T3:zu": "2026-12-28T16:01:14+00:00"
  },
- "runde": "2026-12-28T15:58:57+00:00",
+ "runde": "2026-12-28T16:26:25+00:00",
  "gedanke": {
-  "z": "2026-12-28T15:59:07+00:00",
-  "text": "Alle drei neuen Meldungen beschreiben Kursverluste ohne belegten Auslöser, deshalb kaufe ich in dieser Runde nichts. Micron und Energy Fuels laufen mit unverändertem Stopp weiter, und größer werde ich erst, wenn ein Trade im Plus ist."
+  "z": "2026-12-28T16:26:29+00:00",
+  "text": "Der Markt ist leicht schwächer und der VIX steigt, das hilft meinem Micron-Short, der knapp im Plus liegt. Energy Fuels ist im Minus, hält sich aber über 7,01 $, also gilt die These noch und der Stopp bleibt, wo er ist; für neue Trades warte ich auf eine Meldung mit klarem Auslöser."
  },
  "push_ok": true,
  "protokoll": [
