@@ -576,8 +576,8 @@
    "name": "Royal Caribbean",
    "seite": "short",
    "z": "2026-12-28T15:59:07+00:00",
-   "raus": null,
-   "commit": null,
+   "raus": "2026-12-28T15:59:09+00:00",
+   "commit": "54408c39b74e92159f3d6b4dfbc61ff973f1d28f",
    "grund": "Der Kurs liegt wieder klar über 300 $ und über der Spanne der ersten 30 Minuten, damit gilt die Planbedingung nicht mehr, und der Kuba-Zusammenhang war ohnehin nur vermutet."
   }
  ],
