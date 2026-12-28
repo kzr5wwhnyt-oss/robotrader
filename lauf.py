@@ -1,8 +1,10 @@
 """Dauerlauf in GitHub Actions, werktags bis 22:25 Uhr (Berlin): jede Minute bei offenen Trades oder Orders, sonst alle 3 Minuten.
 Das Depot liegt auf dem Zweig „depot“. Jede Order wird zuerst als eigener Commit veröffentlicht und erst danach ausgeführt.
 Es gibt keinen Force-Push: Was einmal in der Historie steht, bleibt dort stehen."""
-import os, subprocess, sys, time
+import json, os, subprocess, sys, time
 from datetime import datetime, timezone
+
+import requests
 
 import trader as T
 import melder
@@ -37,6 +39,18 @@ def veroeffentlichen(st, wichtig):
         sichern("Beleg zur Ankündigung")
 
 
+def plan_holen():
+    """Ein vorab veröffentlichter Plan gilt auch, wenn er nach dem Start dieses Laufs dazukam."""
+    try:
+        r = requests.get("https://raw.githubusercontent.com/kzr5wwhnyt-oss/robotrader/main/plan.json", headers={"User-Agent": "robotrader"}, timeout=15)
+        p = r.json()
+        if r.ok and p["datum"] and all(isinstance(p[k], list) for k in ("ideen", "meldungen", "regeln")):
+            with open("plan.json", "w", encoding="utf-8") as f:
+                json.dump(p, f, ensure_ascii=False)
+    except Exception as e:
+        T.log(f"Plan nicht aktualisiert: {type(e).__name__}")
+
+
 def main():
     los, fehler, gesichert = time.time(), 0, 0.0
     while time.time() - los < MAX:
@@ -57,6 +71,7 @@ def main():
                 offen = [o for o in st["orders"] if not o["raus"]]  # nach einem Absturz zuerst veröffentlichen
                 if offen:
                     veroeffentlichen(st, True)
+                plan_holen()
                 wichtig = T.durchgang(st, T.kursfalke(), jetzt)
                 aktiv = bool(st["pos"] or st["orders"])
                 if wichtig or st["orders"] or time.time() - gesichert > (300 if aktiv else 900):

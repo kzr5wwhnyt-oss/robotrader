@@ -96,11 +96,11 @@ def kaputt(p): raise ValueError("x")
 T.durchgang(st2, {"meldungen": [M("AAA")]}, MO, lambda s: Q(), kaputt, lambda s, tag: {})
 ok(not st2["gesehen"] and st2["tag"]["ki"] == 1, "KI-Ausfall: Meldung kommt später wieder")
 # Plan und Zeitfenster
-T.plan = echt_plan; t = MO.replace(hour=15, minute=46); q = Q(t, AGLT=18., MP=42., IONQ=30.); x = T.neu(t); x["tag"] = {"datum": "2026-12-28", "ki": 0}
-ok({m["s"] for m in T.kandidaten(x, {}, t)} == {"AGLT", "MP", "IONQ"} and T.kandidaten(x, {}, t.replace(minute=44)) == [], "Plan-Ideen kommen ab 15:45 Uhr zur Prüfung")
-r = lauf(x, [], {"meldungen": [{"id": m["id"], "aktion": "lassen" if m["s"] == "IONQ" else "kaufen", "betrag_eur": 1800, "stopp_pct": 6, "ziel_pct": 12, "grund": "Plan"} for m in T.plan_meldungen(x, t)]}, t, q)
+T.plan = echt_plan; t = MO.replace(hour=15, minute=46); q = Q(t, AGLT=18., MP=42., IONQ=30., UUUU=7.3, MU=720., RCL=296.); x = T.neu(t); x["tag"] = {"datum": "2026-12-28", "ki": 0}
+ok({m["s"] for m in T.kandidaten(x, {}, t)} == {"AGLT", "MP", "IONQ", "UUUU", "MU", "RCL"} and T.kandidaten(x, {}, t.replace(minute=44)) == [], "Plan-Ideen kommen ab 15:45 Uhr zur Prüfung")
+r = lauf(x, [], {"meldungen": [{"id": m["id"], "aktion": "kaufen" if m["s"] in ("AGLT", "MP") else "lassen", "betrag_eur": 1800, "stopp_pct": 6, "ziel_pct": 12, "grund": "Plan"} for m in T.plan_meldungen(x, t)]}, t, q)
 ok("dein_plan_fuer_heute" in r[0] and "17,86" in r[0] and [o["s"] for o in x["orders"]] == ["MP", "AGLT"] or [o["s"] for o in x["orders"]] == ["AGLT", "MP"], "Plan steht im Auftrag, Orders entstehen")
-ok(T.kandidaten(x, {}, t + 5 * MIN) == [] and [m["s"] for m in T.kandidaten(x, {}, t.replace(hour=16, minute=31))] == ["IONQ"], "Offenes wird später noch einmal geprüft, Gekauftes nicht")
+ok(T.kandidaten(x, {}, t + 5 * MIN) == [] and {m["s"] for m in T.kandidaten(x, {}, t.replace(hour=16, minute=31))} == {"IONQ", "UUUU", "MU", "RCL"}, "Offenes wird später noch einmal geprüft, Gekauftes nicht")
 ok(T.plan(MO + timedelta(days=1)) is None and T.kandidaten(T.neu(t), {}, t + timedelta(days=1)) == [], "Plan gilt nur am Montag"); T.plan = lambda j: None
 ok(T.seit(MO).strftime("%d.%m") == "24.12" and T.seit(datetime(2027, 1, 4, 16, tzinfo=T.BERLIN)).strftime("%d.%m") == "31.12", "Meldungen über Feiertage und Wochenende gehen nicht verloren")
 ok(T.kandidaten(T.neu(MO), {"meldungen": [M("ANT")]}, MO) == [], "keine Anthropic-Aktien")

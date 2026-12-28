@@ -35,12 +35,50 @@
    "wenn": "Nur als Ersatz, falls eine der ersten beiden Ideen ausfällt, und nur unter 30,53 $ (Tief vom 24.12.)",
    "warum": "Schwächste Aktie auf meiner Liste: Quantenwerte fallen, und ein Aktionär darf 3,45 Mio. Aktien verkaufen.",
    "risiko": "Der Gesamtmarkt ist freundlich. Eine Erholung kann schnell gegen mich laufen."
+  },
+  {
+   "s": "UUUU",
+   "name": "Energy Fuels",
+   "seite": "long",
+   "betrag": 1200,
+   "stopp_pct": 5,
+   "ziel_pct": 9,
+   "wenn": "Kurs hält sich über 7,01 $ (bisheriges 20-Tage-Hoch) und ist nicht schon über 7,70 $",
+   "warum": "Seltene Erden steigen, weil Trump das Chip-Gesetz gegen China nicht stoppt und China mit einem Exportstopp gedroht hat. Vorbörslich +9,0 % auf 7,36 $.",
+   "risiko": "Die normale Tagesschwankung ist vorbörslich schon ausgereizt. Es ist fast dieselbe Wette wie MP.",
+   "nachtrag": "2026-12-28T14:00:00+00:00"
+  },
+  {
+   "s": "MU",
+   "name": "Micron",
+   "seite": "short",
+   "betrag": 1500,
+   "stopp_pct": 4,
+   "ziel_pct": 7,
+   "wenn": "Kurs bleibt unter 735 $ und ist nicht schon unter 695 $",
+   "warum": "Chip-Aktien leiden unter dem neuen Exportgesetz, Micron stärker als Nvidia. Vorbörslich −4,9 % auf 723 $.",
+   "risiko": "Nach so einem Rutsch kommt oft eine schnelle Gegenbewegung.",
+   "nachtrag": "2026-12-28T14:00:00+00:00"
+  },
+  {
+   "s": "RCL",
+   "name": "Royal Caribbean",
+   "seite": "short",
+   "betrag": 1500,
+   "stopp_pct": 2.5,
+   "ziel_pct": 4,
+   "wenn": "Kurs bleibt unter 300 $ und ist nicht schon unter 285 $",
+   "warum": "Vorbörslich −4,2 % auf 296,50 $, Carnival fällt ähnlich. Vermuteter Grund ist der US-Angriff auf Kuba, belegt ist das nicht.",
+   "risiko": "Die Aktie ist schon stärker gefallen als an einem normalen ganzen Tag.",
+   "nachtrag": "2026-12-28T14:00:00+00:00"
   }
  ],
  "regeln": [
   "Bis 15:30 Uhr kaufe ich nur, wenn eine neue Meldung zu einer deutschen Aktie wirklich stark ist.",
   "Eine starke neue Meldung schlägt den Plan. Passt keine Bedingung, kaufe ich nichts davon.",
-  "Größer werde ich erst, wenn der erste Trade im Plus ist."
+  "Größer werde ich erst, wenn der erste Trade im Plus ist.",
+  "Nachtrag vom 28.12., vor Öffnung der US-Börse und vom Nutzer erlaubt: Energy Fuels, Micron und Royal Caribbean kommen aus eigener Recherche, nicht von Kursfalke. Die ersten drei Ideen sind unverändert.",
+  "Mit dem Nachtrag sind auch mehr als zwei Trades möglich, höchstens vier gleichzeitig. MP und Energy Fuels sind fast dieselbe Wette, IonQ und Micron ebenfalls: Aus jedem Paar nehme ich zuerst nur die stärkere Idee. Die zweite kommt nur dazu, wenn die erste im Plus ist."
  ],
  "meldungen": [
   {
@@ -227,6 +265,76 @@
      }
     ]
    }
+  },
+  {
+   "id": "2026-12-28-UUUU-idee",
+   "z": "2026-12-28T14:00:00+00:00",
+   "typ": "idee",
+   "s": "UUUU",
+   "n": "Energy Fuels",
+   "p": 9.0,
+   "k": 7.36,
+   "w": "USD",
+   "titel": "Seltene Erden steigen wegen Chinas möglicher Reaktion auf das Chip-Gesetz",
+   "was": "Seltene Erden steigen, weil Trump das Chip-Gesetz gegen China nicht stoppt und China mit einem Exportstopp gedroht hat. Vorbörslich +9,0 % auf 7,36 $.",
+   "markt": "Die normale Tagesschwankung ist vorbörslich schon ausgereizt. Es ist fast dieselbe Wette wie MP.",
+   "tipp": null,
+   "richtung": "long",
+   "quellen": [
+    {
+     "t": "MP Materials Stock Soars as China Rare Earth Risk Returns",
+     "q": "Yahoo Finance",
+     "u": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-stock-soars-china-122844530.html",
+     "z": "2026-12-28T14:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-MU-idee",
+   "z": "2026-12-28T14:00:00+00:00",
+   "typ": "idee",
+   "s": "MU",
+   "n": "Micron",
+   "p": -4.9,
+   "k": 723.25,
+   "w": "USD",
+   "titel": "Chip-Aktien fallen wegen des Exportgesetzes",
+   "was": "Chip-Aktien leiden unter dem neuen Exportgesetz, Micron stärker als Nvidia. Vorbörslich −4,9 % auf 723 $.",
+   "markt": "Nach so einem Rutsch kommt oft eine schnelle Gegenbewegung.",
+   "tipp": null,
+   "richtung": "short",
+   "quellen": [
+    {
+     "t": "US chip stocks fall before market open: Trump lets AI export bill become law",
+     "q": "Business Upturn",
+     "u": "https://businessupturn.com/usa/money/us-markets/us-chip-stocks-fall-before-market-open-trump-lets-ai-export-bill-become-law/",
+     "z": "2026-12-28T14:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-RCL-idee",
+   "z": "2026-12-28T14:00:00+00:00",
+   "typ": "idee",
+   "s": "RCL",
+   "n": "Royal Caribbean",
+   "p": -4.2,
+   "k": 296.5,
+   "w": "USD",
+   "titel": "Kreuzfahrt-Aktien fallen nach dem US-Angriff auf Kuba",
+   "was": "Vorbörslich −4,2 % auf 296,50 $, Carnival fällt ähnlich. Vermuteter Grund ist der US-Angriff auf Kuba, belegt ist das nicht.",
+   "markt": "Die Aktie ist schon stärker gefallen als an einem normalen ganzen Tag.",
+   "tipp": null,
+   "richtung": "short",
+   "quellen": [
+    {
+     "t": "Oil futures stabilize after spike following U.S. strike on Cuba",
+     "q": "CNBC",
+     "u": "https://www.cnbc.com/2026/12/28/oil-futures-stabilize-after-spike-following-us-strike-on-cuba.html",
+     "z": "2026-12-28T14:00:00+00:00"
+    }
+   ]
   }
- ]
+ ],
+ "nachtrag": "2026-12-28T14:00:00+00:00"
 }
