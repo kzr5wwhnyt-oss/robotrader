@@ -108,6 +108,15 @@ ok(T.kandidaten(T.neu(MO), {"meldungen": [M("ANT")]}, MO) == [], "keine Anthropi
 x = T.neu(MO); lauf(x, [M("AAA")], {"meldungen": [E("AAA")]}); raus(x, MO); x["orders"][0].pop("gemeldet"); lauf(x, [], {}, MO + 5 * MIN); ok(not x["pos"] and len(x["orders"]) == 1, "ohne zugestellte Mitteilung wird nicht gekauft")
 y = copy.deepcopy(x); y["orders"][0]["gemeldet"] = T.iso(MO + 5 * MIN); lauf(y, [], {}, MO + 8 * MIN); ok(y["pos"]["AAA"]["bar"] > (MO + 5 * MIN).timestamp(), "späte Mitteilung: gekauft wird erst danach")
 t = MO + 40 * MIN; lauf(x, [], {}, t); ok(not x["pos"] and not x["orders"] and "Mitteilung" in x["entscheidungen"][-1]["grund"], "bleibt die Mitteilung aus, verfällt der Kauf")
+# Mehrere Trades am Tag
+x = T.neu(MO); t = MO
+for i, s in enumerate(["AAA", "BBB", "AAA", "BBB", "AAA"]):  # kaufen, Ziel erreicht, nächste Idee
+    lauf(x, [M(s, id=f"n{i}")], {"meldungen": [dict(E(s), id=f"n{i}")]}, t); raus(x, t + MIN / 2); lauf(x, [], {}, t + 2 * MIN)
+    k = {"AAA": 100., "BBB": 50.}[s] * 1.08; q = Q(t + 6 * MIN); q[s][-3] = [q[s][-3][0]] + [k] * 4; lauf(x, [], {}, t + 6 * MIN, q); t += 21 * MIN
+ok(len(x["geschlossen"]) == 5 and not x["pos"], "fünf Trades nacheinander am selben Tag möglich")
+x = T.neu(MO); t = MO.replace(hour=11); x["tag"] = {"datum": "2026-12-28", "ki": 3}; r = lauf(x, [M("SAP.DE", t)], {}, t, Q(t, SAP_DE=150.)); y = T.neu(MO); y["tag"] = {"datum": "2026-12-28", "ki": 3}
+z = T.neu(MO); z["tag"] = {"datum": "2026-12-28", "ki": 2}
+ok(r == [] and len(lauf(z, [M("SAP.DE", t)], {}, t, Q(t, SAP_DE=150.))) == 1 and len(lauf(y, [M("AAA")], {})) == 1, "Vormittag höchstens 3 Runden, der Rest bleibt für die US-Börse")
 # Technische Analyse
 import technik as K
 tk = [[(MO - timedelta(days=60 - i)).strftime("%Y-%m-%d"), 102., 98., 100., 1000.] for i in range(60)]

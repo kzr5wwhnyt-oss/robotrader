@@ -32,6 +32,7 @@ MIN_ORDER = 150.0
 BODEN, NOTBREMSE = 1500.0, 1650.0   # Vorgabe des Nutzers: nie unter 1.500 €. Bei 1.650 € wird alles verkauft
 SPRUNG = 2.0                        # so gerechnet, als ginge am Stopp das Doppelte verloren (Kurssprung)
 KI_PRO_TAG = 12                     # inklusive Rückblick
+KI_VORMITTAG = 3                    # bis 15:30 Uhr höchstens so viele Runden, damit für die US-Börse genug übrig bleibt
 RUNDEN_ABSTAND = 20 * 60            # frühestens so schnell eine neue Runde, wenn es neue Meldungen gibt
 PRUEF_ABSTAND = 60 * 60             # offene Positionen auch ohne neue Meldung so oft überdenken
 VERFALL = 35 * 60                   # Xetra-Kurse kommen bei Yahoo rund 15 Minuten verspätet, deshalb so lange warten
@@ -428,6 +429,8 @@ So entscheidest du:
 - Das Ziel ist sehr hoch. Suche kräftige Bewegungen mit klarem Auslöser und setze dort groß, wo du überzeugt bist. Hebel ist erlaubt, lohnt sich aber nur mit engem Stopp.
 - Es ist Spielgeld zum Lernen: Wer nie handelt, erreicht das Ziel sicher nicht und lernt nichts. Spricht bei einer Meldung mehr dafür als dagegen,
   nimm die beste Idee der Runde, bei Zweifeln mit kleiner Größe. Perfekte Gewissheit gibt es an der Börse nicht. Eine Idee zu erzwingen ist aber genauso falsch.
+- Mehrere Trades am Tag sind ausdrücklich erwünscht. Eine Obergrenze pro Tag gibt es nicht, nur höchstens {MAX_POS} gleichzeitig. Die zwei Trades aus deinem Plan sind der Start, nicht das Tageslimit.
+  Ist nach einem Verkauf oder neben offenen Positionen Platz, such in jeder Runde die nächste gute Idee. Ist keine dabei, kaufst du in dieser Runde nichts.
 - Trotzdem zählt jeder Trade für sich: Du musst sagen können, warum der Kurs sich von hier aus weiter bewegen sollte. Sonst "lassen".
 - Feste Untergrenze: Das Depot darf nie unter {BODEN:.0f} € fallen. Der Code begrenzt deshalb jeden Betrag und verkauft bei {NOTBREMSE:.0f} € alles. Teile dir das Risiko so ein, dass du bis zum letzten Tag handeln kannst.
 - Nie aus Zeitdruck oder nach Verlusten den Einsatz erhöhen. Wer das Depot verspielt, kann das Ziel nicht mehr erreichen.
@@ -564,7 +567,7 @@ def durchgang(st, live, jetzt, kurse=yahoo, frage=frage_claude, tageskerzen=tech
         st["tag"] = {"datum": tag, "ki": 0}
     T = st["tag"]
     seit_runde = (jetzt - datetime.fromisoformat(st["runde"])).total_seconds() if st.get("runde") else 1e9
-    darf = T["ki"] < KI_PRO_TAG - 1 and tag <= st["ende"]
+    darf = T["ki"] < (KI_PRO_TAG - 1 if minute >= 15 * 60 + 30 else KI_VORMITTAG) and tag <= st["ende"]
     kand = kandidaten(st, live, jetzt) if darf and seit_runde >= RUNDEN_ABSTAND else []
     Q = kurse(set(st["pos"]) | {o["s"] for o in st["orders"]} | {m["s"] for m in kand} | {e["s"] for e in faellig(st, jetzt)})
     if not Q.get("EURUSD=X") or not Q.get("^GSPC"):
