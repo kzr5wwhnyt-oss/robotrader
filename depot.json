@@ -37,16 +37,16 @@
    "kurs": 737.92,
    "auf": "2026-12-28T14:38:00+00:00",
    "bar": 1798468680,
-   "geprueft": 1798485720,
+   "geprueft": 1798486020,
    "hebel": 0.5,
    "stopp": 765.9019,
    "ziel": 684.8931,
    "spx": 7390.3701171875,
    "jetzt": {
-    "kurs": 744.239990234375,
-    "z": "2026-12-28T19:23:00+00:00",
-    "eur": -15.88,
-    "wert": 1515.88
+    "kurs": 744.0599975585938,
+    "z": "2026-12-28T19:28:00+00:00",
+    "eur": -15.67,
+    "wert": 1515.67
    },
    "weg": [
     [
@@ -282,8 +282,12 @@
      744.2750244140625
     ],
     [
-     1798485780,
-     744.239990234375
+     1798485840,
+     744.6599731445312
+    ],
+    [
+     1798486080,
+     744.0599975585938
     ]
    ]
   },
@@ -319,16 +323,16 @@
    "kurs": 7.28,
    "auf": "2026-12-28T14:59:00+00:00",
    "bar": 1798469940,
-   "geprueft": 1798485720,
+   "geprueft": 1798486020,
    "hebel": 0.4,
    "stopp": 6.9298,
    "ziel": 7.9511,
    "spx": 7392.259765625,
    "jetzt": {
-    "kurs": 7.164999961853027,
-    "z": "2026-12-28T19:23:00+00:00",
-    "eur": -21.94,
-    "wert": 1178.06
+    "kurs": 7.199999809265137,
+    "z": "2026-12-28T19:28:00+00:00",
+    "eur": -16.06,
+    "wert": 1183.94
    },
    "weg": [
     [
@@ -537,7 +541,7 @@
     ],
     [
      1798485000,
-     7.114999771118164
+     7.119999885559082
     ],
     [
      1798485300,
@@ -548,8 +552,12 @@
      7.179999828338623
     ],
     [
-     1798485780,
-     7.164999961853027
+     1798485900,
+     7.184999942779541
+    ],
+    [
+     1798486080,
+     7.199999809265137
     ]
    ]
   }
@@ -1165,6 +1173,20 @@
    "grund": "Einziger erkennbarer Anlass ist ein Seeking-Alpha-Artikel vom Vortag, also eine Meinung und keine neue Firmennachricht. Mit +15,4 % ist die Aktie schon das 2,6-Fache eines normalen Tages gelaufen und tritt am 20-Tage-Hoch auf der Stelle, für einen Short fehlt aber ebenso ein Auslöser.",
    "trade": null,
    "k": 6.159999847412109
+  },
+  {
+   "z": "2026-12-28T19:28:38+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "USAR",
+   "name": "USA Rare Earth",
+   "typ": "bewegung",
+   "titel": "USA Rare Earth +16,0 %",
+   "url": "https://247wallst.com/investing/etf/2026/12/28/usa-rare-earth-surges-30-in-five-trading-sessions-as-china-weighs-export-restrictions-the-rare-earths-ex-china-etf-gains-12/",
+   "grund": "Die Schlagzeile beschreibt nur den schon gelaufenen Anstieg (+16 % heute, rund 30 % in fünf Tagen) und bringt keinen neuen Auslöser; die normale Tagesschwankung von 13,9 % ist bereits ausgeschöpft. Bis zum Verkauf um 21:45 bleiben nur gut 75 Minuten, ein passender Stopp läge bei rund 7 %, und mit Energy Fuels halte ich fast dieselbe Wette, die gerade im Minus ist.",
+   "trade": null,
+   "k": 7.079999923706055
   }
  ],
  "lektionen": [],
@@ -1558,6 +1580,16 @@
    "2026-12-28T19:17:27+00:00",
    2924.52,
    2994.53
+  ],
+  [
+   "2026-12-28T19:26:32+00:00",
+   2931.82,
+   2996.12
+  ],
+  [
+   "2026-12-28T19:28:33+00:00",
+   2934.37,
+   2995.87
   ]
  ],
  "gesehen": {
@@ -1590,18 +1622,19 @@
   "2026-12-24-AGLT-f-plan3": "2026-12-28T16:46:49+00:00",
   "2026-12-24-IONQ-1-plan3": "2026-12-28T16:46:49+00:00",
   "2026-12-23-MP-f-plan3": "2026-12-28T16:46:49+00:00",
-  "2026-12-28-NLST-1": "2026-12-28T17:07:04+00:00"
+  "2026-12-28-NLST-1": "2026-12-28T17:07:04+00:00",
+  "2026-12-28-USAR-1": "2026-12-28T19:28:38+00:00"
  },
  "tag": {
   "datum": "2026-12-28",
-  "ki": 10,
+  "ki": 11,
   "wert": 3000.0
  },
  "nr": 3,
  "spx_start": 6959.423757860113,
- "stand": "2026-12-28T19:23:30+00:00",
- "wert": 2928.28,
- "brutto": 2693.94,
+ "stand": "2026-12-28T19:28:33+00:00",
+ "wert": 2934.37,
+ "brutto": 2699.61,
  "hoch": 3005.8,
  "tief": 2912.55,
  "gemeldet": {
@@ -1614,10 +1647,10 @@
   "T3:zuan": "2026-12-28T15:59:10+00:00",
   "T3:zu": "2026-12-28T16:01:14+00:00"
  },
- "runde": "2026-12-28T19:08:15+00:00",
+ "runde": "2026-12-28T19:28:33+00:00",
  "gedanke": {
-  "z": "2026-12-28T19:08:22+00:00",
-  "text": "Keine neue Meldung, also kein neuer Trade. Energy Fuels hält sich über der Planmarke von 7,01 $ und Micron bleibt unter dem Tageshoch von 747 $, deshalb laufen beide mit unveränderten Stopps weiter (zusammen rund 75 € Restrisiko); die Ziele sind bis 21:45 Uhr aber kaum noch erreichbar, dann wird verkauft."
+  "z": "2026-12-28T19:28:38+00:00",
+  "text": "Seltene Erden bleiben stark, aber USA Rare Earth am Tageshoch zu kaufen hieße, der Bewegung kurz vor Schluss hinterherzulaufen. Micron und Energy Fuels liegen nur leicht im Minus und ihre Thesen gelten noch, deshalb halte ich beide mit unveränderten Stopps bis zum Verkauf vor Börsenschluss."
  },
  "push_ok": true,
  "protokoll": [
