@@ -3,27 +3,20 @@
  "ende": "2027-01-04",
  "startgeld": 3000.0,
  "zielgeld": 5000.0,
- "cash": 3000.0,
- "pos": {},
- "orders": [
-  {
-   "art": "auf",
+ "cash": 4499.000261007537,
+ "pos": {
+  "MU": {
    "id": "T1",
-   "s": "MU",
    "name": "Micron Technology",
    "seite": "short",
-   "betrag": 1500.0,
-   "stopp_pct": 4.0,
-   "ziel_pct": 7.0,
-   "z": "2026-12-28T14:37:30+00:00",
-   "raus": "2026-12-28T14:37:31+00:00",
-   "commit": "4c7d03c97c10b4f530a6102b7b827eb8d9e0a75d",
-   "grund": "Die Planbedingung ist mit 734,93 $ knapp erfüllt (unter 735 $, über 695 $): Auslöser ist das Exportgesetz aus meiner Recherche, nicht der Reddit-Hype, und Micron fällt mit -3,3 % stärker als Nvidia. Der Stopp liegt bei rund 764 $ über dem letzten Schluss von 760,19 $; ich starte wenige Minuten vor der geplanten Zeit, und weil der Kurs nahe am Tageshoch steht, bleibt es bei der geplanten Größe.",
    "typ": "buzz",
    "titel": "Micron (MU): Reddit-Ansturm ohne neue Firmennachricht",
    "url": "https://www.reddit.com/search/?q=%24MU&sort=new",
    "news": "2026-12-28T14:00+00:00",
-   "kurs_vorher": 734.9299926757812,
+   "grund": "Die Planbedingung ist mit 734,93 $ knapp erfüllt (unter 735 $, über 695 $): Auslöser ist das Exportgesetz aus meiner Recherche, nicht der Reddit-Hype, und Micron fällt mit -3,3 % stärker als Nvidia. Der Stopp liegt bei rund 764 $ über dem letzten Schluss von 760,19 $; ich starte wenige Minuten vor der geplanten Zeit, und weil der Kurs nahe am Tageshoch steht, bleibt es bei der geplanten Größe.",
+   "commit": "4c7d03c97c10b4f530a6102b7b827eb8d9e0a75d",
+   "stopp_pct": 4.0,
+   "ziel_pct": 7.0,
    "technik": {
     "tagesschwankung_pct": 7.7,
     "rsi_14": 50,
@@ -37,9 +30,33 @@
     "heute_hoch": 737.66,
     "heute_tief": 725.3201,
     "heute_schon_gelaufen_mal_normal": 0.2
-   }
+   },
+   "angekuendigt": "2026-12-28T14:37:31+00:00",
+   "n": -2.174458,
+   "ek": 689.827194,
+   "kurs": 737.92,
+   "auf": "2026-12-28T14:38:00+00:00",
+   "bar": 1798468680,
+   "geprueft": 1798468679,
+   "hebel": 0.5,
+   "stopp": 765.9019,
+   "ziel": 684.8931,
+   "spx": 7390.3701171875,
+   "jetzt": {
+    "kurs": 737.9199829101562,
+    "z": "2026-12-28T14:38:00+00:00",
+    "eur": -3.01,
+    "wert": 1503.01
+   },
+   "weg": [
+    [
+     1798468680,
+     737.92
+    ]
+   ]
   }
- ],
+ },
+ "orders": [],
  "geschlossen": [],
  "entscheidungen": [
   {
@@ -309,6 +326,11 @@
    "2026-12-28T14:37:16+00:00",
    3000.0,
    2982.49
+  ],
+  [
+   "2026-12-28T14:38:33+00:00",
+   2995.99,
+   2984.11
   ]
  ],
  "gesehen": {
@@ -325,15 +347,26 @@
  },
  "nr": 1,
  "spx_start": 6959.423757860113,
- "stand": "2026-12-28T14:37:16+00:00",
- "wert": 3000.0,
- "brutto": 0,
+ "stand": "2026-12-28T14:38:33+00:00",
+ "wert": 2995.99,
+ "brutto": 1503.01,
  "hoch": 3000.0,
- "tief": 3000.0,
- "gemeldet": {},
+ "tief": 2995.99,
+ "gemeldet": {
+  "T1:an": "2026-12-28T14:37:32+00:00"
+ },
  "runde": "2026-12-28T14:37:16+00:00",
  "gedanke": {
   "z": "2026-12-28T14:37:30+00:00",
   "text": "Der Markt startet nervös (VIX +13,8 %, S&P 500 -0,4 %), das passt zum geplanten Micron-Short, der am Stopp rund 60 € plus Kosten riskiert. Die Übernahmen wirken eingepreist, und für AGLT, MP und die übrigen Planideen fehlen in dieser Runde Kurse, deshalb bleibt der Rest in bar."
- }
+ },
+ "push_ok": true,
+ "protokoll": [
+  {
+   "z": "2026-12-28T14:37:31+00:00",
+   "raus": "2026-12-28T14:37:32+00:00",
+   "titel": "Ich setze gleich auf fallend: Micron Technology",
+   "text": "15:37 Uhr · Trade 1 · Für bis zu 1.500 € Spielgeld, letzter Kurs 734,93 $. Stopp 4,0 %, Ziel 7,0 %. Die Planbedingung ist mit 734,93 $ knapp erfüllt (unter 735 $, über 695 $): Auslöser ist das Exportgesetz aus meiner Recherche, nicht der Reddit-Hype, und Micron fällt mit -3,3 % stärker als Nvidia. D"
+  }
+ ]
 }
