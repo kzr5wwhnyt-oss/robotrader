@@ -37,16 +37,16 @@
    "kurs": 737.92,
    "auf": "2026-12-28T14:38:00+00:00",
    "bar": 1798468680,
-   "geprueft": 1798477200,
+   "geprueft": 1798477500,
    "hebel": 0.5,
    "stopp": 765.9019,
    "ziel": 684.8931,
    "spx": 7390.3701171875,
    "jetzt": {
-    "kurs": 740.0700073242188,
-    "z": "2026-12-28T17:01:00+00:00",
-    "eur": -7.87,
-    "wert": 1507.87
+    "kurs": 739.77001953125,
+    "z": "2026-12-28T17:06:00+00:00",
+    "eur": -7.58,
+    "wert": 1507.58
    },
    "weg": [
     [
@@ -246,8 +246,16 @@
      740.27001953125
     ],
     [
-     1798477260,
-     740.0700073242188
+     1798477380,
+     740.6699829101562
+    ],
+    [
+     1798477560,
+     739.77001953125
+    ],
+    [
+     1798477560,
+     739.77001953125
     ]
    ]
   },
@@ -283,16 +291,16 @@
    "kurs": 7.28,
    "auf": "2026-12-28T14:59:00+00:00",
    "bar": 1798469940,
-   "geprueft": 1798477200,
+   "geprueft": 1798477500,
    "hebel": 0.4,
    "stopp": 6.9298,
    "ziel": 7.9511,
    "spx": 7392.259765625,
    "jetzt": {
-    "kurs": 7.0802001953125,
-    "z": "2026-12-28T17:01:00+00:00",
-    "eur": -35.51,
-    "wert": 1164.49
+    "kurs": 7.045000076293945,
+    "z": "2026-12-28T17:06:00+00:00",
+    "eur": -41.05,
+    "wert": 1158.95
    },
    "weg": [
     [
@@ -464,8 +472,16 @@
      7.085000038146973
     ],
     [
-     1798477260,
-     7.0802001953125
+     1798477380,
+     7.050000190734863
+    ],
+    [
+     1798477560,
+     7.045000076293945
+    ],
+    [
+     1798477560,
+     7.045000076293945
     ]
    ]
   }
@@ -1067,6 +1083,20 @@
    "grund": "Der Kurs liegt mit 41,82 $ nur knapp über der Planmarke von 41,56 $ und ist vom Tageshoch bei 43,73 $ deutlich zurückgekommen. Energy Fuels ist fast dieselbe Wette und liegt im Minus, deshalb stocke ich das Thema laut Plan nicht auf.",
    "trade": null,
    "k": 41.81999969482422
+  },
+  {
+   "z": "2026-12-28T17:07:04+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "NLST",
+   "name": "Netlist",
+   "typ": "bewegung",
+   "titel": "Netlist +16,2 %",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNRzhfMWJmTVpHRTU0X1htLW5nVG9sbl9XeHF4MEV6TmxfcEZjcFRWM0x5NGd2dFhwR0k0ZUZ0Q2JnVlZSMDc3ZkhkWFFQb1dOYWh1c1U3a0JSR0x4a3F0RWpqelZ3OW9PLXpGYXVHemVYUm9uVmxqRGJ1SWo5ZmNjYndKS1VENG1zQzFudVg0V2V5SXRPMFNZMFE5aVRqcjBO?oc=5",
+   "grund": "Einziger erkennbarer Anlass ist ein Seeking-Alpha-Artikel vom Vortag, also eine Meinung und keine neue Firmennachricht. Mit +15,4 % ist die Aktie schon das 2,6-Fache eines normalen Tages gelaufen und tritt am 20-Tage-Hoch auf der Stelle, für einen Short fehlt aber ebenso ein Auslöser.",
+   "trade": null,
+   "k": 6.159999847412109
   }
  ],
  "lektionen": [],
@@ -1375,6 +1405,16 @@
    "2026-12-28T16:55:54+00:00",
    2924.15,
    2990.6
+  ],
+  [
+   "2026-12-28T17:04:59+00:00",
+   2916.41,
+   2991.15
+  ],
+  [
+   "2026-12-28T17:06:59+00:00",
+   2917.47,
+   2991.56
   ]
  ],
  "gesehen": {
@@ -1406,20 +1446,21 @@
   "2026-12-28-RXRX-0": "2026-12-28T16:26:29+00:00",
   "2026-12-24-AGLT-f-plan3": "2026-12-28T16:46:49+00:00",
   "2026-12-24-IONQ-1-plan3": "2026-12-28T16:46:49+00:00",
-  "2026-12-23-MP-f-plan3": "2026-12-28T16:46:49+00:00"
+  "2026-12-23-MP-f-plan3": "2026-12-28T16:46:49+00:00",
+  "2026-12-28-NLST-1": "2026-12-28T17:07:04+00:00"
  },
  "tag": {
   "datum": "2026-12-28",
-  "ki": 7,
+  "ki": 8,
   "wert": 3000.0
  },
  "nr": 3,
  "spx_start": 6959.423757860113,
- "stand": "2026-12-28T17:01:57+00:00",
- "wert": 2922.73,
- "brutto": 2672.36,
+ "stand": "2026-12-28T17:06:59+00:00",
+ "wert": 2917.47,
+ "brutto": 2666.52,
  "hoch": 3005.8,
- "tief": 2920.07,
+ "tief": 2915.98,
  "gemeldet": {
   "T1:an": "2026-12-28T14:37:32+00:00",
   "T1:auf": "2026-12-28T14:38:34+00:00",
@@ -1430,10 +1471,10 @@
   "T3:zuan": "2026-12-28T15:59:10+00:00",
   "T3:zu": "2026-12-28T16:01:14+00:00"
  },
- "runde": "2026-12-28T16:46:39+00:00",
+ "runde": "2026-12-28T17:06:59+00:00",
  "gedanke": {
-  "z": "2026-12-28T16:46:49+00:00",
-  "text": "Der Markt gibt leicht nach und der VIX steigt, das passt zum Micron-Short, während der Schwung bei Seltenen Erden nachlässt. Energy Fuels hält sich noch über 7,01 $ und bleibt mit dem engen Stopp im Depot; neue Trades kommen erst dazu, wenn eine der beiden Positionen ins Plus dreht oder eine starke neue Meldung kommt."
+  "z": "2026-12-28T17:07:04+00:00",
+  "text": "Micron läuft seitwärts und die Short-These gilt bei schwachem Gesamtmarkt und steigendem VIX weiter; Energy Fuels steht nahe am Stopp, hält sich aber über dem gestrigen Schluss und dem Tagestief, deshalb lasse ich den geplanten Stopp arbeiten. Da noch keine Position im Plus ist, erhöhe ich das Risiko nicht und warte auf eine Meldung mit belastbarem Auslöser."
  },
  "push_ok": true,
  "protokoll": [
