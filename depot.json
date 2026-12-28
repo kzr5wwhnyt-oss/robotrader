@@ -37,16 +37,16 @@
    "kurs": 737.92,
    "auf": "2026-12-28T14:38:00+00:00",
    "bar": 1798468680,
-   "geprueft": 1798484520,
+   "geprueft": 1798484820,
    "hebel": 0.5,
    "stopp": 765.9019,
    "ziel": 684.8931,
    "spx": 7390.3701171875,
    "jetzt": {
-    "kurs": 742.875,
-    "z": "2026-12-28T19:03:00+00:00",
-    "eur": -13.74,
-    "wert": 1513.74
+    "kurs": 742.0900268554688,
+    "z": "2026-12-28T19:08:00+00:00",
+    "eur": -11.98,
+    "wert": 1511.98
    },
    "weg": [
     [
@@ -266,8 +266,12 @@
      743.1829833984375
     ],
     [
-     1798484580,
-     742.875
+     1798484640,
+     742.9550170898438
+    ],
+    [
+     1798484880,
+     742.0900268554688
     ]
    ]
   },
@@ -303,16 +307,16 @@
    "kurs": 7.28,
    "auf": "2026-12-28T14:59:00+00:00",
    "bar": 1798469940,
-   "geprueft": 1798484520,
+   "geprueft": 1798484820,
    "hebel": 0.4,
    "stopp": 6.9298,
    "ziel": 7.9511,
    "spx": 7392.259765625,
    "jetzt": {
     "kurs": 7.09499979019165,
-    "z": "2026-12-28T19:03:00+00:00",
-    "eur": -32.95,
-    "wert": 1167.05
+    "z": "2026-12-28T19:08:00+00:00",
+    "eur": -33.08,
+    "wert": 1166.92
    },
    "weg": [
     [
@@ -516,7 +520,11 @@
      7.09499979019165
     ],
     [
-     1798484580,
+     1798484700,
+     7.110000133514404
+    ],
+    [
+     1798484880,
      7.09499979019165
     ]
    ]
@@ -1516,6 +1524,11 @@
    "2026-12-28T19:02:12+00:00",
    2923.79,
    2993.47
+  ],
+  [
+   "2026-12-28T19:08:15+00:00",
+   2921.04,
+   2993.09
   ]
  ],
  "gesehen": {
@@ -1552,14 +1565,14 @@
  },
  "tag": {
   "datum": "2026-12-28",
-  "ki": 9,
+  "ki": 10,
   "wert": 3000.0
  },
  "nr": 3,
  "spx_start": 6959.423757860113,
- "stand": "2026-12-28T19:03:12+00:00",
- "wert": 2919.41,
- "brutto": 2680.79,
+ "stand": "2026-12-28T19:08:15+00:00",
+ "wert": 2921.04,
+ "brutto": 2678.91,
  "hoch": 3005.8,
  "tief": 2912.55,
  "gemeldet": {
@@ -1572,10 +1585,10 @@
   "T3:zuan": "2026-12-28T15:59:10+00:00",
   "T3:zu": "2026-12-28T16:01:14+00:00"
  },
- "runde": "2026-12-28T18:07:37+00:00",
+ "runde": "2026-12-28T19:08:15+00:00",
  "gedanke": {
-  "z": "2026-12-28T18:07:42+00:00",
-  "text": "Es gibt keine neue Meldung, und für AGLT, MP und IonQ fehlen mir aktuelle Kurse, deshalb kaufe ich in dieser Runde nichts. Beide Positionen halte ich mit unveränderten Stopps: Micron liegt mit -2,7 % weiter klar schwächer als der Markt, und Energy Fuels notiert mit rund 7,11 $ noch über der Marke von 7,01 $; spätestens um 21:45 Uhr wird alles verkauft."
+  "z": "2026-12-28T19:08:22+00:00",
+  "text": "Keine neue Meldung, also kein neuer Trade. Energy Fuels hält sich über der Planmarke von 7,01 $ und Micron bleibt unter dem Tageshoch von 747 $, deshalb laufen beide mit unveränderten Stopps weiter (zusammen rund 75 € Restrisiko); die Ziele sind bis 21:45 Uhr aber kaum noch erreichbar, dann wird verkauft."
  },
  "push_ok": true,
  "protokoll": [
