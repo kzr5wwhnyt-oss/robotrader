@@ -37,16 +37,16 @@
    "kurs": 737.92,
    "auf": "2026-12-28T14:38:00+00:00",
    "bar": 1798468680,
-   "geprueft": 1798470840,
+   "geprueft": 1798471020,
    "hebel": 0.5,
    "stopp": 765.9019,
    "ziel": 684.8931,
    "spx": 7390.3701171875,
    "jetzt": {
-    "kurs": 746.1300048828125,
-    "z": "2026-12-28T15:15:00+00:00",
-    "eur": -20.05,
-    "wert": 1520.05
+    "kurs": 745.4000244140625,
+    "z": "2026-12-28T15:18:00+00:00",
+    "eur": -18.57,
+    "wert": 1518.57
    },
    "weg": [
     [
@@ -199,11 +199,23 @@
     ],
     [
      1798470900,
-     746.1300048828125
+     746.0850219726562
     ],
     [
-     1798470900,
-     746.1300048828125
+     1798470960,
+     744.72998046875
+    ],
+    [
+     1798471020,
+     744.1749877929688
+    ],
+    [
+     1798471080,
+     745.4000244140625
+    ],
+    [
+     1798471080,
+     745.4000244140625
     ]
    ]
   },
@@ -239,16 +251,16 @@
    "kurs": 7.28,
    "auf": "2026-12-28T14:59:00+00:00",
    "bar": 1798469940,
-   "geprueft": 1798470840,
+   "geprueft": 1798471020,
    "hebel": 0.4,
    "stopp": 6.9298,
    "ziel": 7.9511,
    "spx": 7392.259765625,
    "jetzt": {
-    "kurs": 7.239999771118164,
-    "z": "2026-12-28T15:15:00+00:00",
-    "eur": -9.36,
-    "wert": 1190.64
+    "kurs": 7.210000038146973,
+    "z": "2026-12-28T15:18:00+00:00",
+    "eur": -14.29,
+    "wert": 1185.71
    },
    "weg": [
     [
@@ -317,11 +329,23 @@
     ],
     [
      1798470900,
-     7.239999771118164
+     7.255000114440918
     ],
     [
-     1798470900,
-     7.239999771118164
+     1798470960,
+     7.244999885559082
+    ],
+    [
+     1798471020,
+     7.199999809265137
+    ],
+    [
+     1798471080,
+     7.210000038146973
+    ],
+    [
+     1798471080,
+     7.210000038146973
     ]
    ]
   },
@@ -357,16 +381,16 @@
    "kurs": 298.77,
    "auf": "2026-12-28T14:59:00+00:00",
    "bar": 1798469940,
-   "geprueft": 1798470840,
+   "geprueft": 1798471020,
    "hebel": 0.5,
    "stopp": 305.6268,
    "ziel": 286.2456,
    "spx": 7391.39013671875,
    "jetzt": {
-    "kurs": 299.6951904296875,
-    "z": "2026-12-28T15:14:00+00:00",
-    "eur": -7.5,
-    "wert": 1507.5
+    "kurs": 299.625,
+    "z": "2026-12-28T15:18:00+00:00",
+    "eur": -7.15,
+    "wert": 1507.15
    },
    "weg": [
     [
@@ -434,8 +458,24 @@
      299.6951904296875
     ],
     [
-     1798470840,
-     299.6951904296875
+     1798470900,
+     300.2850036621094
+    ],
+    [
+     1798470960,
+     300.04998779296875
+    ],
+    [
+     1798471020,
+     299.9100036621094
+    ],
+    [
+     1798471080,
+     299.625
+    ],
+    [
+     1798471080,
+     299.625
     ]
    ]
   }
@@ -666,6 +706,34 @@
    "grund": "Die Planbedingung ist mit 41,41 $ knapp nicht erfüllt (über 41,56 $ nötig), und der Kurs ist vom Tageshoch 43,73 $ deutlich zurückgekommen. Die Wette auf Seltene Erden läuft über die stärkere Energy Fuels.",
    "trade": null,
    "k": 41.40999984741211
+  },
+  {
+   "z": "2026-12-28T15:18:25+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "ZIM",
+   "name": "ZIM Integrated Shipping Services",
+   "typ": "deal",
+   "titel": "ZIM: Revidierte 4,2-Mrd.-$-Übernahme, Ex-General dafür",
+   "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPNk5ublVJMTcwUmFLR0hDMU0ycmdNNlI5ci1LZU5ibDc2LU1Yd2pEY2hpbVpEYnFrMjZEMW5YNTh3eDVSc2c2T1YyWHdZaEZvc3hBVGtmMDdUOWNjRVNfUVhMOWdneFh2VFhQd0RNVEIwbk9kLXpRSzhYMkYtczljZnFDRWpjajhKWFp5NU42Vk1JNkpRbXl5NGNCX05ZWTZveGtFLWc2Tld0QVNPVW1KNGxwdlJMSEFzZ1hxcDBQeEtBblpEdDNwcV9ISlF0TXpxb1NCTEJsaWc2SnNjVjdoam16NTNfUHJvVUlNYy1RNlVwcG9mRHR5ZUVTczI0YmRzOHc?oc=5",
+   "grund": "Eine Unterstützerstimme eines Ex-Generals ist kein neues Angebot, Preis je Aktie und Board-Reaktion fehlen. Der Kurs reagiert mit -0,06 % seit der Meldung gar nicht, für einen Daytrade fehlt damit der Antrieb.",
+   "trade": null,
+   "k": 33.18000030517578
+  },
+  {
+   "z": "2026-12-28T15:18:25+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "IONQ",
+   "name": "IonQ, Inc.",
+   "typ": "unser",
+   "titel": "IonQ fällt: Grund noch unklar",
+   "url": "https://www.trefis.com/stock/ionq/articles/638920/how-much-could-you-lose-in-ionq-stock-now/2026-12-28",
+   "grund": "Die Kursbedingung (unter 30,53 $) ist mit 29,35 $ zwar erfüllt, aber mein Plan erlaubt IonQ neben Micron nur, wenn Micron im Plus ist, und der Short liegt 1,24 % hinten. Dazu fehlt ein konkreter Auslöser, und der Kurs hat sich vom Tagestief bei 29,01 $ schon etwas erholt.",
+   "trade": null,
+   "k": 29.350000381469727
   }
  ],
  "lektionen": [],
@@ -899,6 +967,11 @@
    "2026-12-28T15:09:14+00:00",
    2956.07,
    2986.07
+  ],
+  [
+   "2026-12-28T15:18:19+00:00",
+   2957.0,
+   2991.07
   ]
  ],
  "gesehen": {
@@ -917,18 +990,20 @@
   "2026-12-26-deal-NVDA": "2026-12-28T14:58:04+00:00",
   "2026-12-24-AGLT-f-plan1": "2026-12-28T14:58:04+00:00",
   "2026-12-24-IONQ-1-plan1": "2026-12-28T14:58:04+00:00",
-  "2026-12-23-MP-f-plan1": "2026-12-28T14:58:04+00:00"
+  "2026-12-23-MP-f-plan1": "2026-12-28T14:58:04+00:00",
+  "2026-12-28-deal-ZIM": "2026-12-28T15:18:25+00:00",
+  "2026-12-28-IONQ-0": "2026-12-28T15:18:25+00:00"
  },
  "tag": {
   "datum": "2026-12-28",
-  "ki": 2,
+  "ki": 3,
   "wert": 3000.0
  },
  "nr": 3,
  "spx_start": 6959.423757860113,
- "stand": "2026-12-28T15:15:17+00:00",
- "wert": 2960.09,
- "brutto": 4218.2,
+ "stand": "2026-12-28T15:18:19+00:00",
+ "wert": 2957.0,
+ "brutto": 4211.42,
  "hoch": 3005.8,
  "tief": 2947.33,
  "gemeldet": {
@@ -939,10 +1014,10 @@
   "T2:auf": "2026-12-28T14:59:08+00:00",
   "T3:auf": "2026-12-28T15:00:10+00:00"
  },
- "runde": "2026-12-28T14:57:42+00:00",
+ "runde": "2026-12-28T15:18:19+00:00",
  "gedanke": {
-  "z": "2026-12-28T14:58:04+00:00",
-  "text": "Der Markt ist leicht schwach und der VIX steigt, deshalb setze ich zwei erfüllte Planideen in geplanter Größe um und halte den Micron-Short unverändert. Treffen alle drei Stopps, kostet das rund 160 € plus Gebühren, damit bleibt genug Spielraum für die restlichen Tage."
+  "z": "2026-12-28T15:18:25+00:00",
+  "text": "Alle drei Positionen liegen leicht im Minus, aber innerhalb der normalen Schwankung und ohne Nachricht gegen die Thesen, deshalb bleiben sie mit unveränderten Stopps offen. Der schwache S&P 500 und der steigende VIX stützen die beiden Shorts; den vierten Platz halte ich für eine Meldung mit klarem Auslöser frei."
  },
  "push_ok": true,
  "protokoll": [
