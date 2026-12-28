@@ -1,0 +1,25 @@
+name: Testmitteilung
+# Startet nur, wenn sich testmitteilung.txt ändert. Prüft alle Zugänge und schickt eine Test-Mitteilung. Handelt nicht, rührt das Depot nicht an.
+on:
+  push:
+    branches: [main]
+    paths: [testmitteilung.txt]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q yfinance pywebpush && npm install -g @anthropic-ai/claude-code
+      - name: Testen
+        env:
+          TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          PUSH_ABO: ${{ secrets.PUSH_ABO }}
+        run: |
+          export CLAUDE_CODE_OAUTH_TOKEN="$(printf %s "$TOKEN" | tr -d '[:space:]')"; unset TOKEN
+          python selbsttest.py
