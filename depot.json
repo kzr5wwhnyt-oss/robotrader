@@ -37,16 +37,16 @@
    "kurs": 737.92,
    "auf": "2026-12-28T14:38:00+00:00",
    "bar": 1798468680,
-   "geprueft": 1798469520,
+   "geprueft": 1798469760,
    "hebel": 0.5,
    "stopp": 765.9019,
    "ziel": 684.8931,
    "spx": 7390.3701171875,
    "jetzt": {
-    "kurs": 738.6400756835938,
-    "z": "2026-12-28T14:53:00+00:00",
-    "eur": -4.95,
-    "wert": 1504.95
+    "kurs": 737.5800170898438,
+    "z": "2026-12-28T14:57:00+00:00",
+    "eur": -2.79,
+    "wert": 1502.8
    },
    "weg": [
     [
@@ -111,16 +111,99 @@
     ],
     [
      1798469580,
-     738.6400756835938
+     739.9000244140625
     ],
     [
-     1798469580,
-     738.6400756835938
+     1798469640,
+     740.0
+    ],
+    [
+     1798469700,
+     738.5700073242188
+    ],
+    [
+     1798469760,
+     738.4749755859375
+    ],
+    [
+     1798469820,
+     737.5800170898438
+    ],
+    [
+     1798469820,
+     737.5800170898438
     ]
    ]
   }
  },
- "orders": [],
+ "orders": [
+  {
+   "art": "auf",
+   "id": "T2",
+   "s": "UUUU",
+   "name": "Energy Fuels",
+   "seite": "long",
+   "betrag": 1200.0,
+   "stopp_pct": 5.0,
+   "ziel_pct": 9.0,
+   "z": "2026-12-28T14:58:04+00:00",
+   "raus": null,
+   "commit": null,
+   "grund": "Die Planbedingung ist mit 7,22 $ erfüllt (über 7,01 $, unter 7,70 $), und die Aktie steigt seit der Meldung weiter, während MP schwächelt. Auslöser ist der Chipstreit mit China; weil es nur Sektor-Rückenwind ist und die Aktie vier Tage in Folge stieg, bleibt es bei der geplanten kleinen Größe.",
+   "typ": "frueh",
+   "titel": "Frühsignal: Energy Fuels +5,2 %: nur Sektor-Rückenwind",
+   "url": "https://stocktwits.com/news-articles/markets/equity/usar-mp-uuuu-stocks-nvidia-micron-sandisk-broadcom-retail-trump-china-export-bill/cNdM9EuRaB6",
+   "news": "2026-12-28T14:42+00:00",
+   "kurs_vorher": 7.21999979019165,
+   "technik": {
+    "tagesschwankung_pct": 9.1,
+    "rsi_14": 60,
+    "gestern_schluss": 6.75,
+    "seit_gestern_pct": 7.0,
+    "abstand_20_tage_linie_pct": 23.8,
+    "abstand_50_tage_linie_pct": 10.6,
+    "widerstand_20_tage_hoch": 7.01,
+    "unterstuetzung_20_tage_tief": 4.99,
+    "umsatz_gestern_mal_normal": 1.1,
+    "heute_hoch": 7.28,
+    "heute_tief": 6.93,
+    "heute_schon_gelaufen_mal_normal": 0.6
+   }
+  },
+  {
+   "art": "auf",
+   "id": "T3",
+   "s": "RCL",
+   "name": "Royal Caribbean",
+   "seite": "short",
+   "betrag": 1500.0,
+   "stopp_pct": 2.5,
+   "ziel_pct": 4.0,
+   "z": "2026-12-28T14:58:04+00:00",
+   "raus": null,
+   "commit": null,
+   "grund": "Die Planbedingung ist mit 299,80 $ knapp erfüllt (unter 300 $), und der schwache Gesamtmarkt mit steigendem VIX passt dazu. Der Kuba-Zusammenhang ist nur vermutet und der Kurs hat sich vom Tief etwas erholt, deshalb bleibt es bei geplanter Größe und engem Stopp bei rund 307 $.",
+   "typ": "idee",
+   "titel": "Kreuzfahrt-Aktien fallen nach dem US-Angriff auf Kuba",
+   "url": "https://www.cnbc.com/2026/12/28/oil-futures-stabilize-after-spike-following-us-strike-on-cuba.html",
+   "news": "2026-12-28T14:00:00+00:00",
+   "kurs_vorher": 299.79998779296875,
+   "technik": {
+    "tagesschwankung_pct": 3.3,
+    "rsi_14": 46,
+    "gestern_schluss": 309.44,
+    "seit_gestern_pct": -3.1,
+    "abstand_20_tage_linie_pct": -6.6,
+    "abstand_50_tage_linie_pct": -4.2,
+    "widerstand_20_tage_hoch": 345.81,
+    "unterstuetzung_20_tage_tief": 302.01,
+    "umsatz_gestern_mal_normal": 0.3,
+    "heute_hoch": 302.44,
+    "heute_tief": 296.27,
+    "heute_schon_gelaufen_mal_normal": 0.6
+   }
+  }
+ ],
  "geschlossen": [],
  "entscheidungen": [
   {
@@ -192,6 +275,160 @@
    "grund": "Der Markt reagiert mit -0,02 % praktisch nicht auf den Zukauf. Ohne erkennbare Richtung und bei nur 2,7 % normaler Tagesschwankung fehlt der Grund für einen Trade.",
    "trade": null,
    "k": 397.25
+  },
+  {
+   "z": "2026-12-28T14:58:04+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "NWCL",
+   "name": "newcleo",
+   "typ": "frueh",
+   "titel": "Frühsignal: newcleo +16 %: Auslöser unklar",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBaUnJoQzVjQUV6TkNpQTYzcE5YZjMtREdpNlh3cS1yUWJFd0huclBfUG8xSnVrNFE1T2tJX3JRbkFQYVB6M2gwcUQwelVLMnctbF9XeHZneXp4TGE0c3lBUkJFYlczcmpxWDJzbFpCN3dTWmM?oc=5",
+   "grund": "Kein Auslöser erkennbar, die einzige Quelle ist eine allgemeine Aktienanalyse, und seit der Meldung fällt der Kurs schon um 6,5 %. Bei 22 % normaler Tagesschwankung wäre das reines Glücksspiel.",
+   "trade": null,
+   "k": 3.440000057220459
+  },
+  {
+   "z": "2026-12-28T14:58:04+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "CDLR",
+   "name": "Cadeler",
+   "typ": "frueh",
+   "titel": "Frühsignal: Cadeler +5 %: Windfundament-Auftrag über 200–300 Mio. €",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/cadeler-stock-rises-winning-200-140309914.html",
+   "grund": "Der Auftrag ist ein echter Auslöser, aber mit +4,9 % ist schon mehr als eine normale Tagesschwankung (4,0 %) gelaufen. Seit der Meldung kommt kein Anschlusskauf, für heute sehe ich zu wenig Restpotenzial.",
+   "trade": null,
+   "k": 5.695000171661377
+  },
+  {
+   "z": "2026-12-28T14:58:04+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "BOOT",
+   "name": "Boot Barn",
+   "typ": "frueh",
+   "titel": "Frühsignal: Boot Barn +5,5 %: Auslöser unklar",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOb3NaRFhqZkExZUdxcm55NnNSTExFQWtXRjNtS2xBUXAyalVYM3cwQU5MU2JScDJkMzVWeERoLU95cWhxSW11UGg2dzhCa1JkMlRnZk5BTFN5N0tTRHhPcWFEQnFDelViR3dYQ1VvdlNOc2w5LW0yU0VJV2ZhY0ZDQkdPM0tVMl8tdVZhbUJBX0JtSzNGTzVxZEx2S2VtVk9lWWc?oc=5",
+   "grund": "Die Schlagzeilen haben nichts mit der Firma zu tun, es gibt also keinen Auslöser. Der Kurs bröckelt seit der Meldung bereits ab.",
+   "trade": null,
+   "k": 132.07000732421875
+  },
+  {
+   "z": "2026-12-28T14:58:04+00:00",
+   "aktion": "kaufen",
+   "ok": true,
+   "hinweis": null,
+   "s": "UUUU",
+   "name": "Energy Fuels",
+   "typ": "frueh",
+   "titel": "Frühsignal: Energy Fuels +5,2 %: nur Sektor-Rückenwind",
+   "url": "https://stocktwits.com/news-articles/markets/equity/usar-mp-uuuu-stocks-nvidia-micron-sandisk-broadcom-retail-trump-china-export-bill/cNdM9EuRaB6",
+   "grund": "Die Planbedingung ist mit 7,22 $ erfüllt (über 7,01 $, unter 7,70 $), und die Aktie steigt seit der Meldung weiter, während MP schwächelt. Auslöser ist der Chipstreit mit China; weil es nur Sektor-Rückenwind ist und die Aktie vier Tage in Folge stieg, bleibt es bei der geplanten kleinen Größe.",
+   "trade": "T2",
+   "k": 7.21999979019165
+  },
+  {
+   "z": "2026-12-28T14:58:04+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "KSS",
+   "name": "Kohl's",
+   "typ": "frueh",
+   "titel": "Frühsignal: Kohl's Upgrade auf „Speculative Buy“, Momentum",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQMnppTUVxQW9sdE8yaGNISTBwRHdRZFIySDNXVG1kRlJYQkY1eDZLVEVsSW9iSm5DcFRLa0tPMllwTG00YWRkS3lqMU4zZ0ltdG9oUTlGV0YwcVdRWFRMV1BWeGUxYnIweEE4U055Vi0zMWFVRkh5V25rOGFiSm1DTUl3MUh1WERtWG4zQzI5U0QzN1Y0eENaRUI4UFkzVXRLUWJQLXJaOHJ2OWtMVjFwVlJ5aXhJWXhvVmtvRw?oc=5",
+   "grund": "Die Hochstufung durch einen einzelnen Autor ist ein schwacher Auslöser und in den Schlagzeilen nicht einmal belegt. Mit +6,9 % ist die normale Tagesschwankung schon ausgereizt.",
+   "trade": null,
+   "k": 23.5
+  },
+  {
+   "z": "2026-12-28T14:58:04+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "DRTS",
+   "name": "Alpha Tau Medical",
+   "typ": "frueh",
+   "titel": "Frühsignal: Alpha Tau Medical mit Israel-Zulassung für Alpha DaRT",
+   "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOMFF1UUhxbXNpYnZfTl9VNWpxX3dpNDJ5TWMyTW50ZEp6ZnM4ZnNOYjJIVnNQRXpEbzJjNDZtZ1AyNTlSbzlOSmw5dmFPNldiWTZIYlFlbnVxNjRzQy1SUzZibk91X3ZFRkFxRjVSbkNoTi1JaEZ3RTlaZnc3dGNmN1VqVEx3ZDZQcFRSblRsNU5wekFaN3dwWWFlV2MyZ3dsVGNoMGFWMTN6TWZZYzY5NlpHSHQxZmpXb2pVSVhJMXZBQmhxamJ2V1dWdk9FVk1vbjB2LWNvamh1WjFydVo0TndPcDRsS0FhQWJnY29jbERSVzFNVkFwbmVhckNMckNqVUw4MmFzNi0tZS1rVGREY1lZVWs5dTTSAZwCQVVfeXFMTjlfY2RETVJTUkZfTVlwZ0xFc2VqQzhjZ0Q5SmFZWk5SMUN4Qk80MVdDbnUyRDlSUUZfYUlzaldjY0E3bzB5TVUtN2tHaHNiU2JXbzZDdGwtY0RlcDR4YUZDNWlWWmZhbDZWOGF4M0hLUFdoVEV1THlBVGYycGtfLUtiS0JfbDgtS1JIWHJEMloxQkdZTkdfdzItVVNVWENJTDFodGVBXzJUU0UzMERVZURpQ2hYdlk1UDB6UGczelhNSGk3SGNJM1o5bTZnSlFRSWxrbHB6V2hreUYwNmZOLS1neDc2OFdkUXZaZWdmb2dfemYxalg4SFVYM2RtQms3MFc2YWpROHZSMmlCNkgyTEh6SmJSbjRLdzVfamM?oc=5",
+   "grund": "Die Zulassung ist belastbar, gilt aber nur für den kleinen Markt Israel. Die Aktie ist heute schon das 1,8-Fache eines normalen Tages gelaufen und notiert unter dem Tageshoch, da käme ich zu spät.",
+   "trade": null,
+   "k": 13.729999542236328
+  },
+  {
+   "z": "2026-12-28T14:58:04+00:00",
+   "aktion": "short",
+   "ok": true,
+   "hinweis": null,
+   "s": "RCL",
+   "name": "Royal Caribbean",
+   "typ": "idee",
+   "titel": "Kreuzfahrt-Aktien fallen nach dem US-Angriff auf Kuba",
+   "url": "https://www.cnbc.com/2026/12/28/oil-futures-stabilize-after-spike-following-us-strike-on-cuba.html",
+   "grund": "Die Planbedingung ist mit 299,80 $ knapp erfüllt (unter 300 $), und der schwache Gesamtmarkt mit steigendem VIX passt dazu. Der Kuba-Zusammenhang ist nur vermutet und der Kurs hat sich vom Tief etwas erholt, deshalb bleibt es bei geplanter Größe und engem Stopp bei rund 307 $.",
+   "trade": "T3",
+   "k": 299.79998779296875
+  },
+  {
+   "z": "2026-12-28T14:58:04+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "NVDA",
+   "name": "NVIDIA",
+   "typ": "deal",
+   "titel": "NVIDIA kauft Hugging Face für 12,93 Mrd. $",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPWllHT0N5M244UU1lbjVyQ1laNWZXamJKV180eVRmUllKS3pwS2Z6Skk1RkExbXVyM2czcDZNWTBPYUs3djU1V204VEwzcFdhUnZ4MnpNcDBXaWx6cjZkU2JUTTlHamVMLTEyeEhYVEpabnFlZG5Sd1pISGp5WDlXU3BHNHAtOXJWQUw3ZXVYUTRyaEhvYlc3R3RWbmNYQzBwQWx4TGVzTFZxQ282TlVIdVpmcHk0OHZ6UTNV?oc=5",
+   "grund": "Der Zukauf ist für NVIDIA klein, die Meldung zwei Tage alt und die Quelle dünn. Die Chip-Schwäche spiele ich bereits über den Micron-Short.",
+   "trade": null,
+   "k": 139.0800018310547
+  },
+  {
+   "z": "2026-12-28T14:58:04+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "AGLT",
+   "name": "Agility Robotics",
+   "typ": "frueh",
+   "titel": "Frühsignal: Agility Robotics +10 %: Digit geht in den Kundeneinsatz",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/agility-robotics-aglt-moves-digit-051120928.html",
+   "grund": "Die Planbedingung ist nicht erfüllt: 16,82 $ liegt klar unter 17,86 $. Die Aktie notiert nahe am Tagestief, die befürchteten Gewinnmitnahmen laufen offenbar.",
+   "trade": null,
+   "k": 16.81999969482422
+  },
+  {
+   "z": "2026-12-28T14:58:04+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "IONQ",
+   "name": "IonQ, Inc.",
+   "typ": "unser",
+   "titel": "IonQ: Quanten-Ausverkauf trifft die Aktie hart",
+   "url": "https://www.marketbeat.com/articles/d-waves-15-million-quantum-breakthrough-still-leaves-one-big-question/?utm_source=yahoofinance&utm_medium=yahoofinance",
+   "grund": "Der Kurs erfüllt die Bedingung zwar (29,17 $ unter 30,53 $), aber IonQ ist fast dieselbe Wette wie Micron. Laut Plan kommt die zweite Idee erst dazu, wenn die erste im Plus ist, und Micron liegt noch leicht im Minus.",
+   "trade": null,
+   "k": 29.170000076293945
+  },
+  {
+   "z": "2026-12-28T14:58:04+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "MP",
+   "name": "MP Materials",
+   "typ": "frueh",
+   "titel": "Frühsignal: MP Materials, China droht mit Exportstopp",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-mp-shares-jump-180934432.html",
+   "grund": "Die Planbedingung ist mit 41,41 $ knapp nicht erfüllt (über 41,56 $ nötig), und der Kurs ist vom Tageshoch 43,73 $ deutlich zurückgekommen. Die Wette auf Seltene Erden läuft über die stärkere Energy Fuels.",
+   "trade": null,
+   "k": 41.40999984741211
   }
  ],
  "lektionen": [],
@@ -400,6 +637,16 @@
    "2026-12-28T14:47:37+00:00",
    3003.27,
    2981.88
+  ],
+  [
+   "2026-12-28T14:56:42+00:00",
+   2995.51,
+   2984.41
+  ],
+  [
+   "2026-12-28T14:57:42+00:00",
+   2996.21,
+   2985.1
   ]
  ],
  "gesehen": {
@@ -407,28 +654,39 @@
   "2026-12-28-buzz-MU-30493c": "2026-12-28T14:37:30+00:00",
   "2026-12-28-buzz-NVDA-1c885b": "2026-12-28T14:37:30+00:00",
   "2026-12-26-deal-CRTO": "2026-12-28T14:37:30+00:00",
-  "2026-12-26-deal-TT": "2026-12-28T14:37:30+00:00"
+  "2026-12-26-deal-TT": "2026-12-28T14:37:30+00:00",
+  "2026-12-28-NWCL-f": "2026-12-28T14:58:04+00:00",
+  "2026-12-28-CDLR-f": "2026-12-28T14:58:04+00:00",
+  "2026-12-28-BOOT-f": "2026-12-28T14:58:04+00:00",
+  "2026-12-28-UUUU-f": "2026-12-28T14:58:04+00:00",
+  "2026-12-28-KSS-f": "2026-12-28T14:58:04+00:00",
+  "2026-12-28-DRTS-f": "2026-12-28T14:58:04+00:00",
+  "2026-12-28-RCL-idee-plan1": "2026-12-28T14:58:04+00:00",
+  "2026-12-26-deal-NVDA": "2026-12-28T14:58:04+00:00",
+  "2026-12-24-AGLT-f-plan1": "2026-12-28T14:58:04+00:00",
+  "2026-12-24-IONQ-1-plan1": "2026-12-28T14:58:04+00:00",
+  "2026-12-23-MP-f-plan1": "2026-12-28T14:58:04+00:00"
  },
  "tag": {
   "datum": "2026-12-28",
-  "ki": 1,
+  "ki": 2,
   "wert": 3000.0
  },
- "nr": 1,
+ "nr": 3,
  "spx_start": 6959.423757860113,
- "stand": "2026-12-28T14:53:40+00:00",
- "wert": 2994.05,
- "brutto": 1504.95,
+ "stand": "2026-12-28T14:57:42+00:00",
+ "wert": 2996.21,
+ "brutto": 1502.8,
  "hoch": 3005.8,
- "tief": 2994.05,
+ "tief": 2990.46,
  "gemeldet": {
   "T1:an": "2026-12-28T14:37:32+00:00",
   "T1:auf": "2026-12-28T14:38:34+00:00"
  },
- "runde": "2026-12-28T14:37:16+00:00",
+ "runde": "2026-12-28T14:57:42+00:00",
  "gedanke": {
-  "z": "2026-12-28T14:37:30+00:00",
-  "text": "Der Markt startet nervös (VIX +13,8 %, S&P 500 -0,4 %), das passt zum geplanten Micron-Short, der am Stopp rund 60 € plus Kosten riskiert. Die Übernahmen wirken eingepreist, und für AGLT, MP und die übrigen Planideen fehlen in dieser Runde Kurse, deshalb bleibt der Rest in bar."
+  "z": "2026-12-28T14:58:04+00:00",
+  "text": "Der Markt ist leicht schwach und der VIX steigt, deshalb setze ich zwei erfüllte Planideen in geplanter Größe um und halte den Micron-Short unverändert. Treffen alle drei Stopps, kostet das rund 160 € plus Gebühren, damit bleibt genug Spielraum für die restlichen Tage."
  },
  "push_ok": true,
  "protokoll": [
