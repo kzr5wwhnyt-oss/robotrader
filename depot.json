@@ -742,7 +742,10 @@
    "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOcDliOS1fVkRFVEJMclJQXzJ0MlVLdGdrRWluTG13d2poQUJFSmVuLV83WUtlQV94S0ZTMVpHUHNKMVFSMTYzSnNHSzItYW1OM1ppRGhxOGpMT1lKQXkwcXk0anJEWWRBbmNIQUItVVRqYnNCSlBvVGFZT3NoblRMcTF0ZjZZQ3dwVGJYNDVvTGd3MkZUZFBpdDZFQTM0VlI5Mk9BdXJPSTF6Yjh4NTJUQmczSVJyWklrUmVaUXRVa2RMWmJzUUNFYjhUVEZ0QzlpNnRlcjJRc0hDNFBNaXZySWlPTQ?oc=5",
    "grund": "Nach +95,64 % klebt der Kurs bei 10,78 $ (heute nur 10,77 bis 10,80 $), der Deal scheint also weitgehend eingepreist. Ohne Angebotspreis je Aktie ist der Restabstand nicht berechenbar, und bei einem Scheitern wäre der Verlust sehr groß.",
    "trade": null,
-   "k": 10.78499984741211
+   "k": 10.78499984741211,
+   "folge": -0.51,
+   "ref": "A261228-XIFR",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T14:37:30+00:00",
@@ -770,7 +773,10 @@
    "url": "https://www.reddit.com/search/?q=%24NVDA&sort=new",
    "grund": "Reiner Reddit-Hype ohne belegten Auslöser, und die Aktie fällt trotz bullisher Stimmung um 2,6 %. Ein Short wäre fast dieselbe Wette wie Micron, das die schwächere Aktie ist.",
    "trade": null,
-   "k": 138.14010620117188
+   "k": 138.14010620117188,
+   "folge": 2.7,
+   "ref": "A261228-NVDA",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T14:37:30+00:00",
@@ -784,7 +790,10 @@
    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOLTVRcFFVZkg0TnNlb3IzQ1lHYnJwVWtaMTk4b3hFOGpLbktieGRRaDg2eWozb3pMTGF3SG1zNDBiLTZ3Q0x0OGgwTFNtR2FxemkyRjdRYlZiQnBYcnpaYU1yZ3ZicWFhMGpKa1dTa1l3bjVjQ1VZUlJ4cXVOT29UQ2JjX3ljRTNnOGRVd01id0o2dUU?oc=5",
    "grund": "Der Kurs bewegt sich heute nur zwischen 26,58 und 26,63 $, das Gebot scheint also eingepreist. Ohne Preis je Aktie ist für einen Daytrade kein Restpotenzial erkennbar, ein Scheitern würde aber stark schaden.",
    "trade": null,
-   "k": 26.59000015258789
+   "k": 26.59000015258789,
+   "folge": -0.23,
+   "ref": "A261228-CRTO",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T14:37:30+00:00",
@@ -798,7 +807,10 @@
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQbFdubzlxWW1CZnNRMW50eW54WFNFRzYyaXVnVl9lTDhEbldySWtMclZ6YkhKWUpLcldjamtuQVNldVFkdzFmUm1pakRlM01mRzRvdDZpOHAwSVc2d3I3WG9HeWZMOTVoZmhIN2ZuUlY0TXA3VE42bFlPUmpUUzRJblFmZm4zZGl4QS1ZaWVYQWVmelZjaWVZRWxmLUNwVkx0ajJjTFpwZnQ4TUJiOXc?oc=5",
    "grund": "Der Markt reagiert mit -0,02 % praktisch nicht auf den Zukauf. Ohne erkennbare Richtung und bei nur 2,7 % normaler Tagesschwankung fehlt der Grund für einen Trade.",
    "trade": null,
-   "k": 397.25
+   "k": 397.25,
+   "folge": -0.87,
+   "ref": "A261228-TT",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T14:58:04+00:00",
@@ -812,7 +824,10 @@
    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBaUnJoQzVjQUV6TkNpQTYzcE5YZjMtREdpNlh3cS1yUWJFd0huclBfUG8xSnVrNFE1T2tJX3JRbkFQYVB6M2gwcUQwelVLMnctbF9XeHZneXp4TGE0c3lBUkJFYlczcmpxWDJzbFpCN3dTWmM?oc=5",
    "grund": "Kein Auslöser erkennbar, die einzige Quelle ist eine allgemeine Aktienanalyse, und seit der Meldung fällt der Kurs schon um 6,5 %. Bei 22 % normaler Tagesschwankung wäre das reines Glücksspiel.",
    "trade": null,
-   "k": 3.440000057220459
+   "k": 3.440000057220459,
+   "folge": -2.18,
+   "ref": "A261228-NWCL",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T14:58:04+00:00",
@@ -826,7 +841,10 @@
    "url": "https://finance.yahoo.com/markets/stocks/articles/cadeler-stock-rises-winning-200-140309914.html",
    "grund": "Der Auftrag ist ein echter Auslöser, aber mit +4,9 % ist schon mehr als eine normale Tagesschwankung (4,0 %) gelaufen. Seit der Meldung kommt kein Anschlusskauf, für heute sehe ich zu wenig Restpotenzial.",
    "trade": null,
-   "k": 5.695000171661377
+   "k": 5.695000171661377,
+   "folge": -0.79,
+   "ref": "A261228-CDLR",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T14:58:04+00:00",
@@ -840,7 +858,10 @@
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOb3NaRFhqZkExZUdxcm55NnNSTExFQWtXRjNtS2xBUXAyalVYM3cwQU5MU2JScDJkMzVWeERoLU95cWhxSW11UGg2dzhCa1JkMlRnZk5BTFN5N0tTRHhPcWFEQnFDelViR3dYQ1VvdlNOc2w5LW0yU0VJV2ZhY0ZDQkdPM0tVMl8tdVZhbUJBX0JtSzNGTzVxZEx2S2VtVk9lWWc?oc=5",
    "grund": "Die Schlagzeilen haben nichts mit der Firma zu tun, es gibt also keinen Auslöser. Der Kurs bröckelt seit der Meldung bereits ab.",
    "trade": null,
-   "k": 132.07000732421875
+   "k": 132.07000732421875,
+   "folge": 1.29,
+   "ref": "A261228-BOOT",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T14:58:04+00:00",
@@ -868,7 +889,10 @@
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQMnppTUVxQW9sdE8yaGNISTBwRHdRZFIySDNXVG1kRlJYQkY1eDZLVEVsSW9iSm5DcFRLa0tPMllwTG00YWRkS3lqMU4zZ0ltdG9oUTlGV0YwcVdRWFRMV1BWeGUxYnIweEE4U055Vi0zMWFVRkh5V25rOGFiSm1DTUl3MUh1WERtWG4zQzI5U0QzN1Y0eENaRUI4UFkzVXRLUWJQLXJaOHJ2OWtMVjFwVlJ5aXhJWXhvVmtvRw?oc=5",
    "grund": "Die Hochstufung durch einen einzelnen Autor ist ein schwacher Auslöser und in den Schlagzeilen nicht einmal belegt. Mit +6,9 % ist die normale Tagesschwankung schon ausgereizt.",
    "trade": null,
-   "k": 23.5
+   "k": 23.5,
+   "folge": -3.73,
+   "ref": "A261228-KSS",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T14:58:04+00:00",
@@ -882,7 +906,10 @@
    "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOMFF1UUhxbXNpYnZfTl9VNWpxX3dpNDJ5TWMyTW50ZEp6ZnM4ZnNOYjJIVnNQRXpEbzJjNDZtZ1AyNTlSbzlOSmw5dmFPNldiWTZIYlFlbnVxNjRzQy1SUzZibk91X3ZFRkFxRjVSbkNoTi1JaEZ3RTlaZnc3dGNmN1VqVEx3ZDZQcFRSblRsNU5wekFaN3dwWWFlV2MyZ3dsVGNoMGFWMTN6TWZZYzY5NlpHSHQxZmpXb2pVSVhJMXZBQmhxamJ2V1dWdk9FVk1vbjB2LWNvamh1WjFydVo0TndPcDRsS0FhQWJnY29jbERSVzFNVkFwbmVhckNMckNqVUw4MmFzNi0tZS1rVGREY1lZVWs5dTTSAZwCQVVfeXFMTjlfY2RETVJTUkZfTVlwZ0xFc2VqQzhjZ0Q5SmFZWk5SMUN4Qk80MVdDbnUyRDlSUUZfYUlzaldjY0E3bzB5TVUtN2tHaHNiU2JXbzZDdGwtY0RlcDR4YUZDNWlWWmZhbDZWOGF4M0hLUFdoVEV1THlBVGYycGtfLUtiS0JfbDgtS1JIWHJEMloxQkdZTkdfdzItVVNVWENJTDFodGVBXzJUU0UzMERVZURpQ2hYdlk1UDB6UGczelhNSGk3SGNJM1o5bTZnSlFRSWxrbHB6V2hreUYwNmZOLS1neDc2OFdkUXZaZWdmb2dfemYxalg4SFVYM2RtQms3MFc2YWpROHZSMmlCNkgyTEh6SmJSbjRLdzVfamM?oc=5",
    "grund": "Die Zulassung ist belastbar, gilt aber nur für den kleinen Markt Israel. Die Aktie ist heute schon das 1,8-Fache eines normalen Tages gelaufen und notiert unter dem Tageshoch, da käme ich zu spät.",
    "trade": null,
-   "k": 13.729999542236328
+   "k": 13.729999542236328,
+   "folge": -3.42,
+   "ref": "A261228-DRTS",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T14:58:04+00:00",
@@ -910,7 +937,10 @@
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPWllHT0N5M244UU1lbjVyQ1laNWZXamJKV180eVRmUllKS3pwS2Z6Skk1RkExbXVyM2czcDZNWTBPYUs3djU1V204VEwzcFdhUnZ4MnpNcDBXaWx6cjZkU2JUTTlHamVMLTEyeEhYVEpabnFlZG5Sd1pISGp5WDlXU3BHNHAtOXJWQUw3ZXVYUTRyaEhvYlc3R3RWbmNYQzBwQWx4TGVzTFZxQ282TlVIdVpmcHk0OHZ6UTNV?oc=5",
    "grund": "Der Zukauf ist für NVIDIA klein, die Meldung zwei Tage alt und die Quelle dünn. Die Chip-Schwäche spiele ich bereits über den Micron-Short.",
    "trade": null,
-   "k": 139.0800018310547
+   "k": 139.0800018310547,
+   "folge": 2.01,
+   "ref": "A261228-NVDA",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T14:58:04+00:00",
@@ -924,7 +954,10 @@
    "url": "https://finance.yahoo.com/markets/stocks/articles/agility-robotics-aglt-moves-digit-051120928.html",
    "grund": "Die Planbedingung ist nicht erfüllt: 16,82 $ liegt klar unter 17,86 $. Die Aktie notiert nahe am Tagestief, die befürchteten Gewinnmitnahmen laufen offenbar.",
    "trade": null,
-   "k": 16.81999969482422
+   "k": 16.81999969482422,
+   "folge": -5.71,
+   "ref": "A261228-AGLT",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T14:58:04+00:00",
@@ -938,7 +971,10 @@
    "url": "https://www.marketbeat.com/articles/d-waves-15-million-quantum-breakthrough-still-leaves-one-big-question/?utm_source=yahoofinance&utm_medium=yahoofinance",
    "grund": "Der Kurs erfüllt die Bedingung zwar (29,17 $ unter 30,53 $), aber IonQ ist fast dieselbe Wette wie Micron. Laut Plan kommt die zweite Idee erst dazu, wenn die erste im Plus ist, und Micron liegt noch leicht im Minus.",
    "trade": null,
-   "k": 29.170000076293945
+   "k": 29.170000076293945,
+   "folge": 1.3,
+   "ref": "A261228-IONQ",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T14:58:04+00:00",
@@ -952,7 +988,10 @@
    "url": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-mp-shares-jump-180934432.html",
    "grund": "Die Planbedingung ist mit 41,41 $ knapp nicht erfüllt (über 41,56 $ nötig), und der Kurs ist vom Tageshoch 43,73 $ deutlich zurückgekommen. Die Wette auf Seltene Erden läuft über die stärkere Energy Fuels.",
    "trade": null,
-   "k": 41.40999984741211
+   "k": 41.40999984741211,
+   "folge": 1.67,
+   "ref": "A261228-MP",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T15:18:25+00:00",
@@ -966,7 +1005,10 @@
    "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPNk5ublVJMTcwUmFLR0hDMU0ycmdNNlI5ci1LZU5ibDc2LU1Yd2pEY2hpbVpEYnFrMjZEMW5YNTh3eDVSc2c2T1YyWHdZaEZvc3hBVGtmMDdUOWNjRVNfUVhMOWdneFh2VFhQd0RNVEIwbk9kLXpRSzhYMkYtczljZnFDRWpjajhKWFp5NU42Vk1JNkpRbXl5NGNCX05ZWTZveGtFLWc2Tld0QVNPVW1KNGxwdlJMSEFzZ1hxcDBQeEtBblpEdDNwcV9ISlF0TXpxb1NCTEJsaWc2SnNjVjdoam16NTNfUHJvVUlNYy1RNlVwcG9mRHR5ZUVTczI0YmRzOHc?oc=5",
    "grund": "Eine Unterstützerstimme eines Ex-Generals ist kein neues Angebot, Preis je Aktie und Board-Reaktion fehlen. Der Kurs reagiert mit -0,06 % seit der Meldung gar nicht, für einen Daytrade fehlt damit der Antrieb.",
    "trade": null,
-   "k": 33.18000030517578
+   "k": 33.18000030517578,
+   "folge": 1.24,
+   "ref": "A261228-ZIM",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T15:18:25+00:00",
@@ -980,7 +1022,10 @@
    "url": "https://www.trefis.com/stock/ionq/articles/638920/how-much-could-you-lose-in-ionq-stock-now/2026-12-28",
    "grund": "Die Kursbedingung (unter 30,53 $) ist mit 29,35 $ zwar erfüllt, aber mein Plan erlaubt IonQ neben Micron nur, wenn Micron im Plus ist, und der Short liegt 1,24 % hinten. Dazu fehlt ein konkreter Auslöser, und der Kurs hat sich vom Tagestief bei 29,01 $ schon etwas erholt.",
    "trade": null,
-   "k": 29.350000381469727
+   "k": 29.350000381469727,
+   "folge": 0.68,
+   "ref": "A261228-IONQ",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T15:38:47+00:00",
@@ -994,7 +1039,10 @@
    "url": null,
    "grund": "Für den Rutsch von rund 14 % ist kein Auslöser bekannt, und die Aktie schwankt normal schon 14,6 % am Tag. Ohne Nachricht kann ich weder eine Erholung noch weitere Verluste begründen.",
    "trade": null,
-   "k": 20.93000030517578
+   "k": 20.93000030517578,
+   "folge": -1.72,
+   "ref": "A261228-MAAS",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T15:38:47+00:00",
@@ -1008,7 +1056,10 @@
    "url": "https://finance.yahoo.com/markets/stocks/articles/agility-robotics-aglt-moves-digit-051120928.html",
    "grund": "Die Planbedingung ist nicht erfüllt: 16,86 $ liegen klar unter 17,86 $, und der Kurs steht nahe am Tagestief. Das sieht eher nach den befürchteten Gewinnmitnahmen aus als nach neuem Schwung.",
    "trade": null,
-   "k": 16.860000610351562
+   "k": 16.860000610351562,
+   "folge": -5.93,
+   "ref": "A261228-AGLT",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T15:38:47+00:00",
@@ -1022,7 +1073,10 @@
    "url": "https://www.marketbeat.com/articles/d-waves-15-million-quantum-breakthrough-still-leaves-one-big-question/?utm_source=yahoofinance&utm_medium=yahoofinance",
    "grund": "Die Kursbedingung ist mit 29,27 $ erfüllt, aber laut Plan kommt IonQ neben Micron nur dazu, wenn Micron im Plus ist, und Micron liegt 0,96 % hinten. Dreht Micron ins Plus und bleibt IonQ unter 30,53 $, prüfe ich den Short erneut.",
    "trade": null,
-   "k": 29.270200729370117
+   "k": 29.270200729370117,
+   "folge": 0.96,
+   "ref": "A261228-IONQ",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T15:38:47+00:00",
@@ -1036,7 +1090,10 @@
    "url": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-mp-shares-jump-180934432.html",
    "grund": "Der Kurs liegt mit 42,10 $ zwar über 41,56 $, aber MP ist fast dieselbe Wette wie Energy Fuels, und die ist noch 0,86 % im Minus. Außerdem läuft MP heute mit +1,3 % deutlich schwächer als Energy Fuels mit +7,2 %.",
    "trade": null,
-   "k": 42.099998474121094
+   "k": 42.099998474121094,
+   "folge": -0.0,
+   "ref": "A261228-MP",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T15:59:07+00:00",
@@ -1063,7 +1120,10 @@
    "url": "https://www.fool.com/investing/2026/12/27/if-youd-invested-10000-in-each-of-these-5-space-stocks-at-the-start-of-2026-heres-how-much-youd-have-today/",
    "grund": "Für das Minus von rund 6 % ist kein Auslöser bekannt, die Schlagzeilen sind nur allgemeine Raumfahrt-Artikel. Seit der Meldung bewegt sich der Kurs kaum (+0,5 %), also spricht nichts klar für eine Richtung.",
    "trade": null,
-   "k": 9.494999885559082
+   "k": 9.494999885559082,
+   "folge": 0.42,
+   "ref": "A261228-LUNR",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T15:59:07+00:00",
@@ -1077,7 +1137,10 @@
    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOdjJkN21MLWgyVTRGNGVUQ2hLczgyV213dXJITk9mZWo3SWg3ZHFsYTg1WHZqQ1RSWnVwcWNzTUtaZ1E1Nk9VNTJhX291UFdaX1dMWHQ2UE54Tm1yd1Eyd3JCR1QzQy0zYXh4OFNiVjI0WXlUSEpnZGh2RmsxOXMySUFNOEgyVHU3SVhaUU84Q28tTlk?oc=5",
    "grund": "Die Schwäche ist deutlich, aber ohne neuen Auslöser, und Cash-Burn und Konkurrenz sind bekannt. Ein Short bei 2,48 $ direkt am Tagestief von 2,47 $ käme spät, dazu wird über einen Short Squeeze spekuliert.",
    "trade": null,
-   "k": 2.479300022125244
+   "k": 2.479300022125244,
+   "folge": 2.85,
+   "ref": "A261228-SOUN",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T15:59:07+00:00",
@@ -1091,7 +1154,10 @@
    "url": "https://247wallst.com/investing/2026/12/28/rocket-lab-stock-is-62-off-its-high-with-3-6-billion-of-backlog-time-to-buy/",
    "grund": "Der FCC-Vorschlag ist positiv, trotzdem fällt die Aktie und liegt unter der Spanne der ersten 30 Minuten. Solange der Grund für den Rückgang unbekannt ist und nur eine Erholung von 0,7 % zu sehen ist, wäre ein Long geraten.",
    "trade": null,
-   "k": 26.31999969482422
+   "k": 26.31999969482422,
+   "folge": 0.72,
+   "ref": "A261228-ASTS",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T16:26:29+00:00",
@@ -1105,7 +1171,10 @@
    "url": null,
    "grund": "Für das Minus von 6 % gibt es keine Schlagzeile und damit keinen Auslöser, auf den ich setzen könnte. Der Kurs klebt am Tagestief, seit der Meldung bewegt er sich kaum (+0,2 %), und ein normaler Tagesweg ist schon zu 60 % gelaufen.",
    "trade": null,
-   "k": 2.765000104904175
+   "k": 2.765000104904175,
+   "folge": 3.62,
+   "ref": "A261228-RXRX",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T16:46:49+00:00",
@@ -1119,7 +1188,10 @@
    "url": "https://finance.yahoo.com/markets/stocks/articles/agility-robotics-aglt-moves-digit-051120928.html",
    "grund": "Die Planbedingung ist nicht erfüllt: Der Kurs steht mit 16,68 $ klar unter 17,86 $ und unter der Spanne der ersten 30 Minuten. Nach dem starken Anstieg sieht das nach Gewinnmitnahmen aus, und die Meldung nennt keine konkreten Auftragszahlen.",
    "trade": null,
-   "k": 16.68000030517578
+   "k": 16.68000030517578,
+   "folge": -4.92,
+   "ref": "A261228-AGLT",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T16:46:49+00:00",
@@ -1133,7 +1205,10 @@
    "url": "https://www.marketbeat.com/articles/d-waves-15-million-quantum-breakthrough-still-leaves-one-big-question/?utm_source=yahoofinance&utm_medium=yahoofinance",
    "grund": "Die Kursbedingung (unter 30,53 $) ist erfüllt und AGLT fällt aus, aber laut Plan kommt IonQ neben Micron nur dazu, wenn Micron im Plus ist, und das liegt bei -0,24 %. Außerdem ist die Aktie heute schon 6,2 % gefallen und steht knapp über dem Tagestief, ein Short käme jetzt spät.",
    "trade": null,
-   "k": 29.110000610351562
+   "k": 29.110000610351562,
+   "folge": 1.51,
+   "ref": "A261228-IONQ",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T16:46:49+00:00",
@@ -1147,7 +1222,10 @@
    "url": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-mp-shares-jump-180934432.html",
    "grund": "Der Kurs liegt mit 41,82 $ nur knapp über der Planmarke von 41,56 $ und ist vom Tageshoch bei 43,73 $ deutlich zurückgekommen. Energy Fuels ist fast dieselbe Wette und liegt im Minus, deshalb stocke ich das Thema laut Plan nicht auf.",
    "trade": null,
-   "k": 41.81999969482422
+   "k": 41.81999969482422,
+   "folge": 0.67,
+   "ref": "A261228-MP",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T17:07:04+00:00",
@@ -1161,7 +1239,10 @@
    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNRzhfMWJmTVpHRTU0X1htLW5nVG9sbl9XeHF4MEV6TmxfcEZjcFRWM0x5NGd2dFhwR0k0ZUZ0Q2JnVlZSMDc3ZkhkWFFQb1dOYWh1c1U3a0JSR0x4a3F0RWpqelZ3OW9PLXpGYXVHemVYUm9uVmxqRGJ1SWo5ZmNjYndKS1VENG1zQzFudVg0V2V5SXRPMFNZMFE5aVRqcjBO?oc=5",
    "grund": "Einziger erkennbarer Anlass ist ein Seeking-Alpha-Artikel vom Vortag, also eine Meinung und keine neue Firmennachricht. Mit +15,4 % ist die Aktie schon das 2,6-Fache eines normalen Tages gelaufen und tritt am 20-Tage-Hoch auf der Stelle, für einen Short fehlt aber ebenso ein Auslöser.",
    "trade": null,
-   "k": 6.159999847412109
+   "k": 6.159999847412109,
+   "folge": 1.14,
+   "ref": "A261228-NLST",
+   "gelernt": true
   },
   {
    "z": "2026-12-28T19:28:38+00:00",
@@ -1175,10 +1256,100 @@
    "url": "https://247wallst.com/investing/etf/2026/12/28/usa-rare-earth-surges-30-in-five-trading-sessions-as-china-weighs-export-restrictions-the-rare-earths-ex-china-etf-gains-12/",
    "grund": "Die Schlagzeile beschreibt nur den schon gelaufenen Anstieg (+16 % heute, rund 30 % in fünf Tagen) und bringt keinen neuen Auslöser; die normale Tagesschwankung von 13,9 % ist bereits ausgeschöpft. Bis zum Verkauf um 21:45 bleiben nur gut 75 Minuten, ein passender Stopp läge bei rund 7 %, und mit Energy Fuels halte ich fast dieselbe Wette, die gerade im Minus ist.",
    "trade": null,
-   "k": 7.079999923706055
+   "k": 7.079999923706055,
+   "folge": -2.61,
+   "ref": "A261228-USAR",
+   "gelernt": true
   }
  ],
- "lektionen": [],
+ "lektionen": [
+  {
+   "text": "Vor dem Absenden prüfe ich die Planbedingung am aktuellen Kurs erneut und verlange mindestens 0,5 % Abstand zur Marke: Micron war mit 734,93 $ nur knapp unter 735 $ und wurde bei 737,92 $ ausgeführt, also schon außerhalb der Bedingung, und auch Royal…",
+   "belege": [
+    "T1",
+    "T3"
+   ],
+   "z": "2026-12-28T21:08:03+00:00"
+  },
+  {
+   "text": "Ich shorte keine Aktie, die schon rund 3 % im Minus ist und sich gerade vom Tagestief erholt, sondern warte auf ein neues Tagestief: Beide Shorts verloren, obwohl der Markt mit +0,01 % und +0,30 % kaum Gegenwind gab.",
+   "belege": [
+    "T1",
+    "T3"
+   ],
+   "z": "2026-12-28T21:08:03+00:00"
+  },
+  {
+   "text": "Einen nur vermuteten Zusammenhang zwischen Nachricht und Kurs behandle ich als fehlenden Auslöser und handle ihn nicht, auch nicht mit engem Stopp: Der Kuba-Bezug bei Royal Caribbean war unbelegt und trug keine Stunde lang.",
+   "belege": [
+    "T3"
+   ],
+   "z": "2026-12-28T21:08:03+00:00"
+  },
+  {
+   "text": "Ist die Planbedingung klar gebrochen, steige ich vor dem Stopp aus; bei Royal Caribbean geschah das bei 303,67 $ statt am Stopp bei 305,63 $, ob das auf Dauer hilft, müssen weitere Fälle zeigen.",
+   "belege": [
+    "T3"
+   ],
+   "z": "2026-12-28T21:08:03+00:00"
+  },
+  {
+   "text": "Bei reinem Sektor-Rückenwind kaufe ich nicht am Tageshoch, wenn die Aktie schon mehrere Tage gestiegen ist und über 20 % über der 20-Tage-Linie liegt: Energy Fuels fiel nach dem Kauf bei 7,28 $ auf 7,125 $, während der Markt 0,28 % zulegte.",
+   "belege": [
+    "T2"
+   ],
+   "z": "2026-12-28T21:08:03+00:00"
+  },
+  {
+   "text": "Frühsignalen mit bereits gelaufenem Anstieg und schwachem, unklarem oder schon eingepreistem Auslöser laufe ich nicht hinterher: Fünf von sechs solchen ausgelassenen Aktien fielen danach bis Tagesende, nur Boot Barn stieg.",
+   "belege": [
+    "A261228-AGLT",
+    "A261228-BOOT",
+    "A261228-CDLR",
+    "A261228-DRTS",
+    "A261228-KSS",
+    "A261228-NWCL"
+   ],
+   "z": "2026-12-28T21:08:03+00:00"
+  },
+  {
+   "text": "Ist eine Kursmarke für den Einstieg klar verfehlt, bleibe ich auch bei wiederholter Meldung draußen: Agility Robotics lag dreimal unter 17,86 $ und verlor danach jeweils 4,9 bis 5,9 %.",
+   "belege": [
+    "A261228-AGLT"
+   ],
+   "z": "2026-12-28T21:08:03+00:00"
+  },
+  {
+   "text": "Aktien, die ohne bekannten neuen Auslöser schon rund 6 % gefallen sind, shorte ich nicht spät am Tag: IonQ, Intuitive Machines, SoundHound und Recursion stiegen danach alle um 0,4 bis 3,6 %.",
+   "belege": [
+    "A261228-IONQ",
+    "A261228-LUNR",
+    "A261228-RXRX",
+    "A261228-SOUN"
+   ],
+   "z": "2026-12-28T21:08:03+00:00"
+  },
+  {
+   "text": "Eine zweite, fast gleiche Wette kommt nur dazu, wenn die erste im Plus ist: Das ersparte Verluste bei IonQ (Short) und USA Rare Earth (Long) und kostete bei MP Materials höchstens 0,7 %.",
+   "belege": [
+    "A261228-IONQ",
+    "A261228-MP",
+    "A261228-USAR",
+    "T1",
+    "T2"
+   ],
+   "z": "2026-12-28T21:08:03+00:00"
+  },
+  {
+   "text": "Übernahmemeldungen ohne Angebotspreis je Aktie und ohne Kursreaktion lasse ich beim Daytrading aus: XPLR, Criteo und ZIM bewegten sich danach nur um -0,5 bis +1,2 %, wovon nach rund 0,5 % Handelskosten wenig bliebe.",
+   "belege": [
+    "A261228-CRTO",
+    "A261228-XIFR",
+    "A261228-ZIM"
+   ],
+   "z": "2026-12-28T21:08:03+00:00"
+  }
+ ],
  "verlauf": [
   [
    "2026-12-28T08:02:17+00:00",
@@ -1629,6 +1800,16 @@
    "2026-12-28T20:55:59+00:00",
    2916.01,
    2996.4
+  ],
+  [
+   "2026-12-28T21:05:02+00:00",
+   2916.01,
+   2997.36
+  ],
+  [
+   "2026-12-28T21:08:03+00:00",
+   2916.01,
+   2997.36
   ]
  ],
  "gesehen": {
@@ -1666,12 +1847,13 @@
  },
  "tag": {
   "datum": "2026-12-28",
-  "ki": 11,
-  "wert": 3000.0
+  "ki": 12,
+  "wert": 3000.0,
+  "rueckblick": true
  },
  "nr": 3,
  "spx_start": 6959.423757860113,
- "stand": "2026-12-28T21:02:00+00:00",
+ "stand": "2026-12-28T21:08:03+00:00",
  "wert": 2916.01,
  "brutto": 0,
  "hoch": 3005.8,
@@ -1755,5 +1937,13 @@
    "titel": "Verkauft: Energy Fuels −32,49 €",
    "text": "21:45 Uhr · Trade 2 · Tagesende, Kurs 7,12 $. Eröffnet um 15:59 Uhr. Depot jetzt 2.916 €."
   }
- ]
+ ],
+ "fazit": {
+  "z": "2026-12-28T21:08:03+00:00",
+  "text": "Alle drei Trades verloren, zusammen 83,99 €, davon 22,84 € Kosten; der Markt lag leicht im Plus und erklärt das kaum, schuld waren eher knappe Einstiege gegen die laufende Kursbewegung und beim Kuba-Short eine nur vermutete Begründung. Gut waren die begrenzten Verluste, der frühe Ausstieg bei Royal Caribbean und das Auslassen der meisten Frühsignale, wobei ein einzelner Tag noch kein Können…"
+ },
+ "tagesfazit": {
+  "2026-12-28": "Alle drei Trades verloren, zusammen 83,99 €, davon 22,84 € Kosten; der Markt lag leicht im Plus und erklärt das kaum, schuld waren eher knappe Einstiege gegen die laufende Kursbewegung und beim Kuba-Short eine nur vermutete Begründung. Gut waren die begrenzten Verluste, der frühe Ausstieg bei Royal Caribbean und das Auslassen der meisten Frühsignale, wobei ein einzelner Tag noch kein Können…"
+ },
+ "rueckblick": "2026-12-28T21:08:03+00:00"
 }
