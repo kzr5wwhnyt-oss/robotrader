@@ -83,6 +83,7 @@ details { border-top: 1px solid var(--linie); margin-top: 34px; } summary { padd
     <ul>
       <li>Claude startet mit 3.000 € Spielgeld und will daraus in 5 Handelstagen 5.000 € machen. Es fließt kein echtes Geld.</li>
       <li>Entschieden wird nach den Nachrichten von Kursfalke, am ersten Tag zusätzlich nach dem vorab veröffentlichten Plan. Anthropic-Aktien sind tabu, weil Anthropic Claude entwickelt hat. Jede Entscheidung steht mit Begründung im Tagebuch, auch die ausgelassenen.</li>
+      <li><b>Technische Analyse</b> hilft dabei: Aus echten Kursen sieht Claude, wie stark eine Aktie normalerweise am Tag schwankt, dazu Hochs, Tiefs, Trend und RSI. Damit werden vor allem Stopp und Betrag passend gewählt. Der Auslöser bleibt immer eine Nachricht.</li>
       <li><b>Nichts im Nachhinein:</b> Jeder Kauf wird zuerst mit Betrag, Stopp und Ziel auf GitHub veröffentlicht. Ausgeführt wird er erst danach, zum ersten echten Minutenkurs nach der Ankündigung. Der Beleg hängt an jedem Trade.</li>
       <li>Vor jedem Kauf bekommst du eine Mitteilung: was, für wie viel und warum. <b>Ohne zugestellte Mitteilung wird nicht gekauft.</b> Auch Kauf, Verkauf, geänderte Stopps und die Tagesbilanz werden gemeldet.</li>
       <li>Nur Daytrades: Xetra-Werte werden spätestens um 17:15 Uhr verkauft, US-Aktien um 21:45 Uhr. Nichts bleibt über Nacht.</li>
@@ -157,6 +158,8 @@ function mini(t, s) {  // echte Minutenkurse vom Einstieg bis zum Ausstieg bzw. 
 const anfang = (t, s, kauf) => [schritt(uhr(t.news), "Meldung bei Kursfalke: ", news(t)),
   schritt(uhr(t.angekuendigt || t.raus || t.z), beleg(t.commit, "Öffentlich angekündigt"), `: ${t.seite === "short" ? "Short" : "Kauf"}, Stopp ${nf(t.stopp_pct, 1)}\u00a0%, Ziel ${nf(t.ziel_pct, 1)}\u00a0%`),
   (D.gemeldet || {})[t.id + ":an"] ? schritt(uhr(D.gemeldet[t.id + ":an"]), "Mitteilung an dein Handy geschickt") : null, kauf].filter(Boolean);
+const technik = (t) => { const w = t.technik; if (!w || !(w.tagesschwankung_pct > 0)) return null; const x = t.stopp_pct / w.tagesschwankung_pct;
+  return h("p", { class: "leise" }, `Schwankt normal ${nf(w.tagesschwankung_pct, 1)}\u00a0% am Tag, der Stopp liegt beim ${nf(x, 1)}-Fachen davon${w.rsi_14 != null ? ` · RSI ${w.rsi_14}` : ""}`); };
 const gemeldet = (t, k) => { const z = (D.gemeldet || {})[`${t.id}:${k}`]; return z ? ` (Mitteilung ${uhr(z)})` : ""; };
 const einstieg = (t, s) => schritt(uhr(t.auf), `${t.seite === "short" ? "Leerverkauft" : "Gekauft"}: ${nf(t.n, Math.abs(t.n) < 100 ? 2 : 0)} Stück zu ${preis(s, t.kurs)}, ${faktor(t.hebel)}er Depoteinsatz${gemeldet(t, "auf")}`);
 
@@ -165,18 +168,18 @@ function position([s, p]) {
   return h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, p.name), h("span", { class: "z " + farbe(j.eur) }, mitVz(j.eur, 2, "€"))),
     h("p", { class: "leise" }, `${p.seite === "short" ? "Short, setzt auf fallend" : "Long, setzt auf steigend"} · ${s} · ${eur(j.wert)} groß · ${mitVz(pct, 1, "%")}`),
     h("div", { class: "spanne" }, h("i", { style: `left:${an}%` })), h("div", { class: "enden" }, h("span", {}, `Stopp ${preis(s, p.stopp)}`), h("span", {}, `${uhr(j.z)}: ${preis(s, j.kurs)}`), h("span", {}, `Ziel ${preis(s, p.ziel)}`)),
-    h("p", {}, p.grund), mini(p, s), h("ul", { class: "ablauf" }, anfang(p, s, einstieg(p, s))));
+    h("p", {}, p.grund), technik(p), mini(p, s), h("ul", { class: "ablauf" }, anfang(p, s, einstieg(p, s))));
 }
 const order = (o) => o.art === "zu"
   ? h("div", { class: "eintrag" }, h("b", {}, `${o.name}: Verkauf angekündigt`), h("p", {}, o.grund), h("p", { class: "leise" }, "Wird zum nächsten Minutenkurs verkauft."))
-  : h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, `${o.name}: angekündigt`), h("span", { class: "z" }, eur(o.betrag))), h("p", {}, o.grund), h("ul", { class: "ablauf" }, anfang(o, o.s)), h("p", { class: "leise" }, o.gemeldet ? "Noch nicht gekauft, wartet auf den nächsten Minutenkurs." : "Noch nicht gekauft, erst muss die Mitteilung raus sein."));
+  : h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, `${o.name}: angekündigt`), h("span", { class: "z" }, eur(o.betrag))), h("p", {}, o.grund), technik(o), h("ul", { class: "ablauf" }, anfang(o, o.s)), h("p", { class: "leise" }, o.gemeldet ? "Noch nicht gekauft, wartet auf den nächsten Minutenkurs." : "Noch nicht gekauft, erst muss die Mitteilung raus sein."));
 
 const ANLASS = { stopp: "Stopp erreicht, verkauft", ziel: "Ziel erreicht, verkauft", entscheidung: "Von Claude verkauft", tagesende: "Tagesende, verkauft", zwang: "Zwangsverkauf", boden: "Notbremse für die 1.500-€-Grenze" };
 function eintrag(e) {
   if (e.zu) { const text = ANLASS[e.anlass] || e.anlass;
     return h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, e.name), h("span", { class: "z " + farbe(e.pnl) }, mitVz(e.pnl, 2, "€"))),
       h("p", { class: "leise" }, `${wann(e.auf, { weekday: "short", day: "numeric", month: "numeric" })} · ${e.seite === "short" ? "Short" : "Long"} · ${e.s} · ${eur(e.einsatz)} groß · ${mitVz(e.pct, 1, "%")}${e.markt_pct != null ? ` (S&P 500 ${mitVz(e.markt_pct, 1, "%")})` : ""}`),
-      h("p", {}, e.grund), mini(e, e.s),
+      h("p", {}, e.grund), technik(e), mini(e, e.s),
       h("ul", { class: "ablauf" }, anfang(e, e.s, einstieg(e, e.s)), schritt(uhr(e.zu), beleg(e.commit_zu, e.seite === "short" ? text.replace("verkauft", "zurückgekauft") : text), ` zu ${preis(e.s, e.kurs_zu)}${e.anlass === "entscheidung" ? ". " + e.grund_zu : ""}${gemeldet(e, "zu")}`)),
       h("p", { class: "leise" }, `Kosten ${eur(e.kosten, 2)}, im Ergebnis schon abgezogen.`)); }
   const was = e.aktion === "lassen" ? "ausgelassen" : e.aktion === "anpassen" ? "Stopp nachgezogen" : e.aktion === "verfallen" ? "Order verfallen" : (e.aktion === "short" ? "Short" : "Kauf") + " abgelehnt";

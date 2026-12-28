@@ -21,10 +21,10 @@ def Q(t=MO, zurueck=30, bars=None, **k):
     return out
 def M(s, z=MO, **k): return dict({"id": f"m-{s}", "s": s, "n": s, "z": T.iso(z - timedelta(hours=1)), "typ": "deal", "titel": f"{s} Meldung", "k": 100.0, "quellen": []}, **k)
 def E(s, a="kaufen", **k): return dict({"id": f"m-{s}", "aktion": a, "betrag_eur": 3000, "stopp_pct": 4, "ziel_pct": 6, "grund": "Test"}, **k)
-def lauf(st, ms, antwort, t=MO, q=None):
+def lauf(st, ms, antwort, t=MO, q=None, tk=lambda s, tag: {}):
     rufe = []
     def frage(p): rufe.append(p); return antwort
-    T.durchgang(st, {"meldungen": ms, "q": {}}, t, lambda s: q or Q(t), frage)
+    T.durchgang(st, {"meldungen": ms, "q": {}}, t, lambda s: q or Q(t), frage, tk)
     return rufe
 def raus(st, t):
     for o in st["orders"]: o.update(raus=T.iso(t), commit="abc", gemeldet=T.iso(t))
@@ -93,7 +93,7 @@ ok(a["tagesfazit"] == {"2026-12-28": "x"}, "Tagesfazit wird je Tag aufgehoben")
 ok(T.ende_tag(MO) == "2027-01-04", "5 Handelstage ab 28.12., Neujahr zählt nicht")
 st2 = T.neu(MO)
 def kaputt(p): raise ValueError("x")
-T.durchgang(st2, {"meldungen": [M("AAA")]}, MO, lambda s: Q(), kaputt)
+T.durchgang(st2, {"meldungen": [M("AAA")]}, MO, lambda s: Q(), kaputt, lambda s, tag: {})
 ok(not st2["gesehen"] and st2["tag"]["ki"] == 1, "KI-Ausfall: Meldung kommt später wieder")
 # Plan und Zeitfenster
 T.plan = echt_plan; t = MO.replace(hour=15, minute=46); q = Q(t, AGLT=18., MP=42., IONQ=30.); x = T.neu(t); x["tag"] = {"datum": "2026-12-28", "ki": 0}
@@ -108,6 +108,18 @@ ok(T.kandidaten(T.neu(MO), {"meldungen": [M("ANT")]}, MO) == [], "keine Anthropi
 x = T.neu(MO); lauf(x, [M("AAA")], {"meldungen": [E("AAA")]}); raus(x, MO); x["orders"][0].pop("gemeldet"); lauf(x, [], {}, MO + 5 * MIN); ok(not x["pos"] and len(x["orders"]) == 1, "ohne zugestellte Mitteilung wird nicht gekauft")
 y = copy.deepcopy(x); y["orders"][0]["gemeldet"] = T.iso(MO + 5 * MIN); lauf(y, [], {}, MO + 8 * MIN); ok(y["pos"]["AAA"]["bar"] > (MO + 5 * MIN).timestamp(), "späte Mitteilung: gekauft wird erst danach")
 t = MO + 40 * MIN; lauf(x, [], {}, t); ok(not x["pos"] and not x["orders"] and "Mitteilung" in x["entscheidungen"][-1]["grund"], "bleibt die Mitteilung aus, verfällt der Kauf")
+# Technische Analyse
+import technik as K
+tk = [[(MO - timedelta(days=60 - i)).strftime("%Y-%m-%d"), 102., 98., 100., 1000.] for i in range(60)]
+w = K.werte(tk, Q()["AAA"], "2026-12-28")
+ok(w["tagesschwankung_pct"] == 4.1 and w["abstand_20_tage_linie_pct"] == 0 and w["rsi_14"] == 50 and w["widerstand_20_tage_hoch"] == 102 and w["erste_30_minuten"] == "innerhalb", "Kennzahlen stimmen")
+ok(K.werte(tk + [["2026-12-28", 500., 1., 300., 9e9], ["2026-12-29", 900., 1., 800., 9e9]], Q()["AAA"], "2026-12-28") == w, "heutige und spätere Tageskerzen zählen nie mit")
+ok(K.rsi([float(i) for i in range(1, 40)]) == 100 and K.rsi([float(i) for i in range(40, 1, -1)]) == 0 and K.werte(tk[:3], Q()["AAA"], "2026-12-28") is None and K.werte(tk, [], "2026-12-28") is None, "RSI-Grenzfälle, zu wenig Daten")
+x = T.neu(MO); r = lauf(x, [M("AAA")], {"meldungen": [E("AAA")]}, tk=lambda s, tag: {"AAA": tk}); raus(x, MO + MIN / 2); lauf(x, [], {}, MO + 2 * MIN); p = copy.deepcopy(x["pos"]["AAA"])
+lauf(x, [], {}, MO + 10 * MIN, Q(MO + 10 * MIN, bars={"AAA": {5: (90,) * 4}}))
+ok('"tagesschwankung_pct": 4.1' in r[0] and p["technik"] == w == x["geschlossen"][0]["technik"], "Kennzahlen stehen im Auftrag und am Trade")
+def netz_weg(s, tag): raise OSError("x")
+x = T.neu(MO); lauf(x, [M("AAA")], {"meldungen": [E("AAA")]}, tk=netz_weg); ok(len(x["orders"]) == 1 and x["orders"][0]["technik"] is None, "fehlt die Technik, wird trotzdem entschieden")
 # Untergrenze 1.500 €
 def arm(c, **k): x = T.neu(MO); x["cash"] = float(c); x.update(k); return x
 x = arm(1640); lauf(x, [M("AAA")], {"meldungen": [E("AAA")]}); ok(not x["orders"] and "Untergrenze" in x["entscheidungen"][0]["hinweis"], "unter 1.650 € kein neuer Kauf")
