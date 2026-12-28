@@ -5,9 +5,114 @@
  "zielgeld": 5000.0,
  "cash": 3000.0,
  "pos": {},
- "orders": [],
+ "orders": [
+  {
+   "art": "auf",
+   "id": "T1",
+   "s": "MU",
+   "name": "Micron Technology",
+   "seite": "short",
+   "betrag": 1500.0,
+   "stopp_pct": 4.0,
+   "ziel_pct": 7.0,
+   "z": "2026-12-28T14:37:30+00:00",
+   "raus": null,
+   "commit": null,
+   "grund": "Die Planbedingung ist mit 734,93 $ knapp erfüllt (unter 735 $, über 695 $): Auslöser ist das Exportgesetz aus meiner Recherche, nicht der Reddit-Hype, und Micron fällt mit -3,3 % stärker als Nvidia. Der Stopp liegt bei rund 764 $ über dem letzten Schluss von 760,19 $; ich starte wenige Minuten vor der geplanten Zeit, und weil der Kurs nahe am Tageshoch steht, bleibt es bei der geplanten Größe.",
+   "typ": "buzz",
+   "titel": "Micron (MU): Reddit-Ansturm ohne neue Firmennachricht",
+   "url": "https://www.reddit.com/search/?q=%24MU&sort=new",
+   "news": "2026-12-28T14:00+00:00",
+   "kurs_vorher": 734.9299926757812,
+   "technik": {
+    "tagesschwankung_pct": 7.7,
+    "rsi_14": 50,
+    "gestern_schluss": 760.19,
+    "seit_gestern_pct": -3.3,
+    "abstand_20_tage_linie_pct": -1.2,
+    "abstand_50_tage_linie_pct": -5.3,
+    "widerstand_20_tage_hoch": 877.0,
+    "unterstuetzung_20_tage_tief": 607.27,
+    "umsatz_gestern_mal_normal": 0.4,
+    "heute_hoch": 737.66,
+    "heute_tief": 725.3201,
+    "heute_schon_gelaufen_mal_normal": 0.2
+   }
+  }
+ ],
  "geschlossen": [],
- "entscheidungen": [],
+ "entscheidungen": [
+  {
+   "z": "2026-12-28T14:37:30+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "XIFR",
+   "name": "XPLR Infrastructure",
+   "typ": "deal",
+   "titel": "XPLR Infrastructure: Ares übernimmt für 12,20 Mrd. $",
+   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOcDliOS1fVkRFVEJMclJQXzJ0MlVLdGdrRWluTG13d2poQUJFSmVuLV83WUtlQV94S0ZTMVpHUHNKMVFSMTYzSnNHSzItYW1OM1ppRGhxOGpMT1lKQXkwcXk0anJEWWRBbmNIQUItVVRqYnNCSlBvVGFZT3NoblRMcTF0ZjZZQ3dwVGJYNDVvTGd3MkZUZFBpdDZFQTM0VlI5Mk9BdXJPSTF6Yjh4NTJUQmczSVJyWklrUmVaUXRVa2RMWmJzUUNFYjhUVEZ0QzlpNnRlcjJRc0hDNFBNaXZySWlPTQ?oc=5",
+   "grund": "Nach +95,64 % klebt der Kurs bei 10,78 $ (heute nur 10,77 bis 10,80 $), der Deal scheint also weitgehend eingepreist. Ohne Angebotspreis je Aktie ist der Restabstand nicht berechenbar, und bei einem Scheitern wäre der Verlust sehr groß.",
+   "trade": null,
+   "k": 10.78499984741211
+  },
+  {
+   "z": "2026-12-28T14:37:30+00:00",
+   "aktion": "short",
+   "ok": true,
+   "hinweis": null,
+   "s": "MU",
+   "name": "Micron Technology",
+   "typ": "buzz",
+   "titel": "Micron (MU): Reddit-Ansturm ohne neue Firmennachricht",
+   "url": "https://www.reddit.com/search/?q=%24MU&sort=new",
+   "grund": "Die Planbedingung ist mit 734,93 $ knapp erfüllt (unter 735 $, über 695 $): Auslöser ist das Exportgesetz aus meiner Recherche, nicht der Reddit-Hype, und Micron fällt mit -3,3 % stärker als Nvidia. Der Stopp liegt bei rund 764 $ über dem letzten Schluss von 760,19 $; ich starte wenige Minuten vor der geplanten Zeit, und weil der Kurs nahe am Tageshoch steht, bleibt es bei der geplanten Größe.",
+   "trade": "T1",
+   "k": 734.9299926757812
+  },
+  {
+   "z": "2026-12-28T14:37:30+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "NVDA",
+   "name": "NVIDIA",
+   "typ": "buzz",
+   "titel": "NVIDIA: Reddit-Ansturm ohne klaren Grund, wohl eher Hype",
+   "url": "https://www.reddit.com/search/?q=%24NVDA&sort=new",
+   "grund": "Reiner Reddit-Hype ohne belegten Auslöser, und die Aktie fällt trotz bullisher Stimmung um 2,6 %. Ein Short wäre fast dieselbe Wette wie Micron, das die schwächere Aktie ist.",
+   "trade": null,
+   "k": 138.14010620117188
+  },
+  {
+   "z": "2026-12-28T14:37:30+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "CRTO",
+   "name": "Criteo",
+   "typ": "deal",
+   "titel": "Criteo: AppLovin bietet 1,5 Mrd. $ für den Adtech-Konkurrenten",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOLTVRcFFVZkg0TnNlb3IzQ1lHYnJwVWtaMTk4b3hFOGpLbktieGRRaDg2eWozb3pMTGF3SG1zNDBiLTZ3Q0x0OGgwTFNtR2FxemkyRjdRYlZiQnBYcnpaYU1yZ3ZicWFhMGpKa1dTa1l3bjVjQ1VZUlJ4cXVOT29UQ2JjX3ljRTNnOGRVd01id0o2dUU?oc=5",
+   "grund": "Der Kurs bewegt sich heute nur zwischen 26,58 und 26,63 $, das Gebot scheint also eingepreist. Ohne Preis je Aktie ist für einen Daytrade kein Restpotenzial erkennbar, ein Scheitern würde aber stark schaden.",
+   "trade": null,
+   "k": 26.59000015258789
+  },
+  {
+   "z": "2026-12-28T14:37:30+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "TT",
+   "name": "Trane Technologies",
+   "typ": "deal",
+   "titel": "Trane Technologies kauft Baltimore Aircoil für 6,75 Mrd. $",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQbFdubzlxWW1CZnNRMW50eW54WFNFRzYyaXVnVl9lTDhEbldySWtMclZ6YkhKWUpLcldjamtuQVNldVFkdzFmUm1pakRlM01mRzRvdDZpOHAwSVc2d3I3WG9HeWZMOTVoZmhIN2ZuUlY0TXA3VE42bFlPUmpUUzRJblFmZm4zZGl4QS1ZaWVYQWVmelZjaWVZRWxmLUNwVkx0ajJjTFpwZnQ4TUJiOXc?oc=5",
+   "grund": "Der Markt reagiert mit -0,02 % praktisch nicht auf den Zukauf. Ohne erkennbare Richtung und bei nur 2,7 % normaler Tagesschwankung fehlt der Grund für einen Trade.",
+   "trade": null,
+   "k": 397.25
+  }
+ ],
  "lektionen": [],
  "verlauf": [
   [
@@ -194,20 +299,41 @@
    "2026-12-28T14:19:14+00:00",
    3000.0,
    3000.64
+  ],
+  [
+   "2026-12-28T14:28:16+00:00",
+   3000.0,
+   3001.92
+  ],
+  [
+   "2026-12-28T14:37:16+00:00",
+   3000.0,
+   2982.49
   ]
  ],
- "gesehen": {},
+ "gesehen": {
+  "2026-12-28-deal-XIFR": "2026-12-28T14:37:30+00:00",
+  "2026-12-28-buzz-MU-30493c": "2026-12-28T14:37:30+00:00",
+  "2026-12-28-buzz-NVDA-1c885b": "2026-12-28T14:37:30+00:00",
+  "2026-12-26-deal-CRTO": "2026-12-28T14:37:30+00:00",
+  "2026-12-26-deal-TT": "2026-12-28T14:37:30+00:00"
+ },
  "tag": {
   "datum": "2026-12-28",
-  "ki": 0,
+  "ki": 1,
   "wert": 3000.0
  },
- "nr": 0,
+ "nr": 1,
  "spx_start": 6959.423757860113,
- "stand": "2026-12-28T14:25:14+00:00",
+ "stand": "2026-12-28T14:37:16+00:00",
  "wert": 3000.0,
  "brutto": 0,
  "hoch": 3000.0,
  "tief": 3000.0,
- "gemeldet": {}
+ "gemeldet": {},
+ "runde": "2026-12-28T14:37:16+00:00",
+ "gedanke": {
+  "z": "2026-12-28T14:37:30+00:00",
+  "text": "Der Markt startet nervös (VIX +13,8 %, S&P 500 -0,4 %), das passt zum geplanten Micron-Short, der am Stopp rund 60 € plus Kosten riskiert. Die Übernahmen wirken eingepreist, und für AGLT, MP und die übrigen Planideen fehlen in dieser Runde Kurse, deshalb bleibt der Rest in bar."
+ }
 }
