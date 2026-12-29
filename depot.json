@@ -3,27 +3,20 @@
  "ende": "2027-01-29",
  "startgeld": 3000.0,
  "zielgeld": 4000.0,
- "cash": 2916.007063725644,
- "pos": {},
- "orders": [
-  {
-   "art": "auf",
+ "cash": 2015.007067917606,
+ "pos": {
+  "IONQ": {
    "id": "T4",
-   "s": "IONQ",
    "name": "IonQ, Inc.",
    "seite": "long",
-   "betrag": 900.0,
-   "stopp_pct": 6.5,
-   "ziel_pct": 8.0,
-   "z": "2026-12-29T14:36:59+00:00",
-   "raus": "2026-12-29T14:37:00+00:00",
-   "commit": "b603b8dfb491d585308fcc9c518fa4871ba164ed",
-   "grund": "Die Aufnahme in den S&P MidCap 400 ist ein klarer Auslöser, weil Indexfonds kaufen müssen, und der Kurs hält sich seit der Meldung mit +2,15 % nahe am Tageshoch. Da schon 14,8 % gelaufen sind und der Effekt verpuffen kann, nur kleine Größe (rund 2 % Depotrisiko), mit Stopp unter dem Tagestief von 31,87 $ und Ziel unter dem 20-Tage-Hoch von 38,19 $.",
    "typ": "unser",
    "titel": "IonQ: Aufnahme in den S&P MidCap 400 treibt die Aktie",
    "url": "https://finance.yahoo.com/markets/stocks/articles/ionq-jumps-under-armour-gains-130936812.html",
    "news": "2026-12-29T14:31+00:00",
-   "kurs_vorher": 33.9546012878418,
+   "grund": "Die Aufnahme in den S&P MidCap 400 ist ein klarer Auslöser, weil Indexfonds kaufen müssen, und der Kurs hält sich seit der Meldung mit +2,15 % nahe am Tageshoch. Da schon 14,8 % gelaufen sind und der Effekt verpuffen kann, nur kleine Größe (rund 2 % Depotrisiko), mit Stopp unter dem Tagestief von 31,87 $ und Ziel unter dem 20-Tage-Hoch von 38,19 $.",
+   "commit": "b603b8dfb491d585308fcc9c518fa4871ba164ed",
+   "stopp_pct": 6.5,
+   "ziel_pct": 8.0,
    "technik": {
     "tagesschwankung_pct": 8.6,
     "rsi_14": 47,
@@ -37,9 +30,33 @@
     "heute_hoch": 34.15,
     "heute_tief": 31.87,
     "heute_schon_gelaufen_mal_normal": 0.8
-   }
+   },
+   "angekuendigt": "2026-12-29T14:37:00+00:00",
+   "n": 28.641074,
+   "ek": 31.423402,
+   "kurs": 33.505,
+   "auf": "2026-12-29T14:38:00+00:00",
+   "bar": 1798555080,
+   "geprueft": 1798555079,
+   "hebel": 0.31,
+   "stopp": 31.3898,
+   "ziel": 36.2578,
+   "spx": 7413.72021484375,
+   "jetzt": {
+    "kurs": 33.505001068115234,
+    "z": "2026-12-29T14:38:00+00:00",
+    "eur": -1.8,
+    "wert": 898.2
+   },
+   "weg": [
+    [
+     1798555080,
+     33.505
+    ]
+   ]
   }
- ],
+ },
+ "orders": [],
  "geschlossen": [
   {
    "id": "T3",
@@ -2107,6 +2124,11 @@
    "2026-12-29T14:36:46+00:00",
    2916.01,
    2991.13
+  ],
+  [
+   "2026-12-29T14:38:02+00:00",
+   2913.21,
+   2991.3
   ]
  ],
  "gesehen": {
@@ -2151,9 +2173,9 @@
  },
  "nr": 4,
  "spx_start": 6959.423757860113,
- "stand": "2026-12-29T14:36:46+00:00",
- "wert": 2916.01,
- "brutto": 0,
+ "stand": "2026-12-29T14:38:02+00:00",
+ "wert": 2913.21,
+ "brutto": 898.2,
  "hoch": 3005.8,
  "tief": 2912.55,
  "gemeldet": {
@@ -2167,7 +2189,8 @@
   "T3:zu": "2026-12-28T16:01:14+00:00",
   "T1:zu": "2026-12-28T20:46:58+00:00",
   "T2:zu": "2026-12-28T20:46:58+00:00",
-  "tag:2026-12-28": "2026-12-28T21:08:27+00:00"
+  "tag:2026-12-28": "2026-12-28T21:08:27+00:00",
+  "T4:an": "2026-12-29T14:37:02+00:00"
  },
  "runde": "2026-12-29T14:36:46+00:00",
  "gedanke": {
@@ -2241,6 +2264,12 @@
    "raus": "2026-12-28T21:08:27+00:00",
    "titel": "Tagesbilanz: −83,99 €",
    "text": "22:08 Uhr · Depot 2.916 €. 3 Trades, 0 mit Gewinn."
+  },
+  {
+   "z": "2026-12-29T14:37:00+00:00",
+   "raus": "2026-12-29T14:37:02+00:00",
+   "titel": "Ich kaufe gleich: IonQ, Inc.",
+   "text": "15:37 Uhr · Trade 4 · Für bis zu 900 € Spielgeld, letzter Kurs 33,95 $. Stopp 6,5 %, Ziel 8,0 %. Die Aufnahme in den S&P MidCap 400 ist ein klarer Auslöser, weil Indexfonds kaufen müssen, und der Kurs hält sich seit der Meldung mit +2,15 % nahe am Tageshoch. Da schon 14,8 % gelaufen sind und der Eff"
   }
  ],
  "fazit": {
