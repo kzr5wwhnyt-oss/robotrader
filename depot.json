@@ -37,16 +37,16 @@
    "kurs": 33.505,
    "auf": "2026-12-29T14:38:00+00:00",
    "bar": 1798555080,
-   "geprueft": 1798555920,
+   "geprueft": 1798556160,
    "hebel": 0.31,
    "stopp": 31.3898,
    "ziel": 36.2578,
    "spx": 7413.72021484375,
    "jetzt": {
-    "kurs": 33.85499954223633,
-    "z": "2026-12-29T14:53:00+00:00",
-    "eur": 8.46,
-    "wert": 908.46
+    "kurs": 33.838600158691406,
+    "z": "2026-12-29T14:57:00+00:00",
+    "eur": 7.73,
+    "wert": 907.73
    },
    "weg": [
     [
@@ -111,11 +111,27 @@
     ],
     [
      1798555980,
-     33.85499954223633
+     33.931800842285156
     ],
     [
-     1798555980,
-     33.85499954223633
+     1798556040,
+     33.73350143432617
+    ],
+    [
+     1798556100,
+     33.720001220703125
+    ],
+    [
+     1798556160,
+     33.744998931884766
+    ],
+    [
+     1798556220,
+     33.838600158691406
+    ],
+    [
+     1798556220,
+     33.838600158691406
     ]
    ]
   }
@@ -1403,6 +1419,118 @@
    "grund": "Es gibt nur Gespräche, keinen Angebotspreis je Aktie und mit +0,6 % kaum eine Kursreaktion. Laut meiner Lektion bleibt bei solchen Meldungen am selben Tag nach Kosten kaum etwas übrig, und bei einem Dementi droht ein Rückschlag.",
    "trade": null,
    "k": 27.700000762939453
+  },
+  {
+   "z": "2026-12-29T14:57:32+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "RXRX",
+   "name": "Recursion Pharmaceuticals, Inc.",
+   "typ": "unser",
+   "titel": "Recursion Pharma: KI-Wirkstoffdaten, Aktie wirkt teuer",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/recursion-pharmaceuticals-rxrx-stock-still-010535512.html",
+   "grund": "Die Schlagzeile ist nur eine Bewertungsanalyse ohne neue Daten, der Auslöser des Anstiegs ist unklar. Eine hohe Bewertung allein ist kein Grund, warum der Kurs heute noch fallen sollte.",
+   "trade": null,
+   "k": 3.0000998973846436
+  },
+  {
+   "z": "2026-12-29T14:57:32+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "MAAS",
+   "name": "Maase",
+   "typ": "bewegung",
+   "titel": "Maase: Kauf von Oriental Grove für 62,4 Mio. $, Kurs bricht ein",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBQVE5HMDZkQWhqVGVvY0J1eEhGTzZ3SWZLTF93TmZDM1V5S3dRMjBONWJibzVlVjJFMmVtU29rNTJEb2doQ2NGd3R2Y0FYYmhkaHAyQ241ZUdTRFhYblo0Smdn?oc=5",
+   "grund": "Der Kurs liegt nahe am Tagestief, was für Schwäche spricht, aber der Grund für den Einbruch von 33,6 % ist unbekannt. Nach dem 3,2-Fachen einer normalen Tagesschwankung ist ein später Short durch eine heftige Gegenbewegung gefährdet.",
+   "trade": null,
+   "k": 13.5
+  },
+  {
+   "z": "2026-12-29T14:57:32+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "QNT",
+   "name": "Quantinuum",
+   "typ": "frueh",
+   "titel": "Frühsignal: Quantinuum +8,7 %: Auslöser unklar",
+   "url": "https://finance.yahoo.com/markets/article/uncle-sams-intel-roller-coaster-52b--36b-with-a-china-chip-showdown-up-next--chart-of-the-day-132651408.html",
+   "grund": "Es gibt keinen eigenen Auslöser, und der Kurs hat seit der Meldung schon 2,4 % abgegeben. Den Quantum-Sektor decke ich mit IonQ ab, dort ist der Auslöser belegt.",
+   "trade": null,
+   "k": 62.97999954223633
+  },
+  {
+   "z": "2026-12-29T14:57:32+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "ASTS",
+   "name": "AST SpaceMobile, Inc.",
+   "typ": "frueh",
+   "titel": "Frühsignal: AST SpaceMobile +5,8 %: kein klarer Auslöser",
+   "url": "https://www.tikr.com/blog/hennessy-sees-ast-spacemobiles-government-business-alone-at-2-4-billion-to-4-4-billion-a-year-time-to-buy?ref=yahoofinance&tlnk=yf-261228-vmggr934",
+   "grund": "Der Kurs hält sich zwar nahe am Tageshoch, aber es gibt nur Analystenschätzungen und keinen neuen Auftrag. Nach -14,7 % in fünf Tagen sieht das eher nach einem Gegenzug aus, dem ich nicht hinterherlaufe.",
+   "trade": null,
+   "k": 28.030000686645508
+  },
+  {
+   "z": "2026-12-29T14:57:32+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "RGTI",
+   "name": "Rigetti Computing",
+   "typ": "frueh",
+   "titel": "Frühsignal: Rigetti +9,9 %: Mitzug mit Quantum-Sektor?",
+   "url": "https://247wallst.com/investing/2026/12/29/ionq-climbs-7-as-sp-adds-the-quantum-stock-to-the-midcap-400-after-a-29-slide-this-year-heres-what-forced-index-buying-could-mean/",
+   "grund": "Die Index-Aufnahme betrifft nur IonQ, bei Rigetti müssen keine Indexfonds kaufen. Es wäre fast dieselbe Wette wie meine offene Position, die mit 0,86 % erst knapp im Plus liegt, nur mit schwächerem Auslöser.",
+   "trade": null,
+   "k": 11.1899995803833
+  },
+  {
+   "z": "2026-12-29T14:57:32+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "IREN",
+   "name": "IREN Limited",
+   "typ": "frueh",
+   "titel": "Frühsignal: IREN +8,5 %: Übernahme-Spekulation, kein Auslöser",
+   "url": "https://www.fool.com/investing/2026/12/28/will-iren-ever-return-to-its-all-time-high/",
+   "grund": "Die Übernahmen sind reine Analystenspekulation, und die Aktie steigt schon den vierten Tag in Folge. Seit der Meldung fiel sie um 3,17 %, der Schwung lässt also nach.",
+   "trade": null,
+   "k": 14.680000305175781
+  },
+  {
+   "z": "2026-12-29T14:57:32+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "XPEV",
+   "name": "XPeng",
+   "typ": "frueh",
+   "titel": "Frühsignal: XPeng +6,3 %: Chip-Deal gegen schwachen EV-Sektor",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/sector-consumer-stocks-decline-pre-140618434.html",
+   "grund": "Der Chip-Deal ist ein echter Auslöser, aber die Details sind unklar und der Kurs steht mit 9,55 $ genau am Tagestief. Erst wenn er sich fängt und wieder Richtung 9,78 $ läuft, wäre ein Long begründbar.",
+   "trade": null,
+   "k": 9.550000190734863
+  },
+  {
+   "z": "2026-12-29T14:57:32+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "QBTS",
+   "name": "D-Wave Quantum",
+   "typ": "frueh",
+   "titel": "Frühsignal: D-Wave +7,9 %: Sektor-Schwung ohne eigenen Auslöser",
+   "url": "https://www.trefis.com/stock/ionq/articles/638920/how-much-could-you-lose-in-ionq-stock-now/2026-12-28",
+   "grund": "D-Wave steigt ohne eigene Nachricht nur mit dem Sektor, und 0,8 einer normalen Tagesschwankung sind schon gelaufen. Neben IonQ würde das nur das gleiche Risiko verdoppeln.",
+   "trade": null,
+   "k": 9.379899978637695
   }
  ],
  "lektionen": [
@@ -2198,6 +2326,16 @@
    "2026-12-29T14:47:09+00:00",
    2911.51,
    2992.53
+  ],
+  [
+   "2026-12-29T14:56:15+00:00",
+   2921.53,
+   2992.48
+  ],
+  [
+   "2026-12-29T14:57:16+00:00",
+   2922.74,
+   2993.12
   ]
  ],
  "gesehen": {
@@ -2233,18 +2371,26 @@
   "2026-12-28-NLST-1": "2026-12-28T17:07:04+00:00",
   "2026-12-28-USAR-1": "2026-12-28T19:28:38+00:00",
   "2026-12-29-IONQ-1": "2026-12-29T14:36:59+00:00",
-  "2026-12-29-deal-SGRY": "2026-12-29T14:36:59+00:00"
+  "2026-12-29-deal-SGRY": "2026-12-29T14:36:59+00:00",
+  "2026-12-29-RXRX-0": "2026-12-29T14:57:32+00:00",
+  "2026-12-29-MAAS-2": "2026-12-29T14:57:32+00:00",
+  "2026-12-29-QNT-f": "2026-12-29T14:57:32+00:00",
+  "2026-12-29-ASTS-f": "2026-12-29T14:57:32+00:00",
+  "2026-12-29-RGTI-f": "2026-12-29T14:57:32+00:00",
+  "2026-12-29-IREN-f": "2026-12-29T14:57:32+00:00",
+  "2026-12-29-XPEV-f": "2026-12-29T14:57:32+00:00",
+  "2026-12-29-QBTS-f": "2026-12-29T14:57:32+00:00"
  },
  "tag": {
   "datum": "2026-12-29",
-  "ki": 1,
+  "ki": 2,
   "wert": 2916.01
  },
  "nr": 4,
  "spx_start": 6959.423757860113,
- "stand": "2026-12-29T14:53:12+00:00",
- "wert": 2923.47,
- "brutto": 908.46,
+ "stand": "2026-12-29T14:57:16+00:00",
+ "wert": 2922.74,
+ "brutto": 907.73,
  "hoch": 3005.8,
  "tief": 2899.71,
  "gemeldet": {
@@ -2262,10 +2408,10 @@
   "T4:an": "2026-12-29T14:37:02+00:00",
   "T4:auf": "2026-12-29T14:38:04+00:00"
  },
- "runde": "2026-12-29T14:36:46+00:00",
+ "runde": "2026-12-29T14:57:16+00:00",
  "gedanke": {
-  "z": "2026-12-29T14:36:59+00:00",
-  "text": "Der Markt ist ruhig, und ich liege in dieser Woche 84 € zurück, hole das aber nicht mit größeren Einsätzen auf. IonQ ist die einzige Idee mit klarem Auslöser und kräftiger Bewegung, wegen des bereits großen Sprungs aber nur klein."
+  "z": "2026-12-29T14:57:32+00:00",
+  "text": "Viele Kursgewinne heute haben keinen belegten eigenen Auslöser, und fast alle Werte geben seit der Meldung leicht nach, deshalb kaufe ich in dieser Runde nichts dazu. IonQ bleibt unverändert offen, weil die These der Index-Aufnahme weiter gilt; den Wochenrückstand hole ich nicht mit erzwungenen Trades auf."
  },
  "push_ok": true,
  "protokoll": [
