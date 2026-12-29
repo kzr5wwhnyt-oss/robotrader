@@ -5,7 +5,41 @@
  "zielgeld": 4000.0,
  "cash": 2916.007063725644,
  "pos": {},
- "orders": [],
+ "orders": [
+  {
+   "art": "auf",
+   "id": "T4",
+   "s": "IONQ",
+   "name": "IonQ, Inc.",
+   "seite": "long",
+   "betrag": 900.0,
+   "stopp_pct": 6.5,
+   "ziel_pct": 8.0,
+   "z": "2026-12-29T14:36:59+00:00",
+   "raus": null,
+   "commit": null,
+   "grund": "Die Aufnahme in den S&P MidCap 400 ist ein klarer Auslöser, weil Indexfonds kaufen müssen, und der Kurs hält sich seit der Meldung mit +2,15 % nahe am Tageshoch. Da schon 14,8 % gelaufen sind und der Effekt verpuffen kann, nur kleine Größe (rund 2 % Depotrisiko), mit Stopp unter dem Tagestief von 31,87 $ und Ziel unter dem 20-Tage-Hoch von 38,19 $.",
+   "typ": "unser",
+   "titel": "IonQ: Aufnahme in den S&P MidCap 400 treibt die Aktie",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/ionq-jumps-under-armour-gains-130936812.html",
+   "news": "2026-12-29T14:31+00:00",
+   "kurs_vorher": 33.9546012878418,
+   "technik": {
+    "tagesschwankung_pct": 8.6,
+    "rsi_14": 47,
+    "gestern_schluss": 29.57,
+    "seit_gestern_pct": 14.8,
+    "abstand_20_tage_linie_pct": 9.4,
+    "abstand_50_tage_linie_pct": 13.9,
+    "widerstand_20_tage_hoch": 38.19,
+    "unterstuetzung_20_tage_tief": 25.09,
+    "umsatz_gestern_mal_normal": 0.7,
+    "heute_hoch": 34.15,
+    "heute_tief": 31.87,
+    "heute_schon_gelaufen_mal_normal": 0.8
+   }
+  }
+ ],
  "geschlossen": [
   {
    "id": "T3",
@@ -1260,6 +1294,34 @@
    "folge": -2.61,
    "ref": "A261228-USAR",
    "gelernt": true
+  },
+  {
+   "z": "2026-12-29T14:36:59+00:00",
+   "aktion": "kaufen",
+   "ok": true,
+   "hinweis": null,
+   "s": "IONQ",
+   "name": "IonQ, Inc.",
+   "typ": "unser",
+   "titel": "IonQ: Aufnahme in den S&P MidCap 400 treibt die Aktie",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/ionq-jumps-under-armour-gains-130936812.html",
+   "grund": "Die Aufnahme in den S&P MidCap 400 ist ein klarer Auslöser, weil Indexfonds kaufen müssen, und der Kurs hält sich seit der Meldung mit +2,15 % nahe am Tageshoch. Da schon 14,8 % gelaufen sind und der Effekt verpuffen kann, nur kleine Größe (rund 2 % Depotrisiko), mit Stopp unter dem Tagestief von 31,87 $ und Ziel unter dem 20-Tage-Hoch von 38,19 $.",
+   "trade": "T4",
+   "k": 33.9546012878418
+  },
+  {
+   "z": "2026-12-29T14:36:59+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "SGRY",
+   "name": "Surgery Partners",
+   "typ": "deal",
+   "titel": "Surgery Partners: Gespräche über 6-Mrd.-$-Übernahme mit UnitedHealth",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPdHRsMWJFeGlyME8wWlNjYzBaNVVpYUVLQnpCWUhiOUFLQm1lTVdPVDNZX0tsWTEwT3dsWl9mYmJJcG1takx5RUVoT0RvVWZCZGpFOWp5Ym5teDU2ZnBqOS1kdUhYMnJXYjRkN0Fnb0pST1N2aW9sTm9rTVFQX0s3OGVrS1pERk9WYnJrb1oyWE9ZLUVGQ1BXSGY5S053UnJYaE1LTDRla3dUSExUS053WV9n?oc=5",
+   "grund": "Es gibt nur Gespräche, keinen Angebotspreis je Aktie und mit +0,6 % kaum eine Kursreaktion. Laut meiner Lektion bleibt bei solchen Meldungen am selben Tag nach Kosten kaum etwas übrig, und bei einem Dementi droht ein Rückschlag.",
+   "trade": null,
+   "k": 27.700000762939453
   }
  ],
  "lektionen": [
@@ -2035,6 +2097,16 @@
    "2026-12-29T14:24:42+00:00",
    2916.01,
    2993.84
+  ],
+  [
+   "2026-12-29T14:33:45+00:00",
+   2916.01,
+   2992.61
+  ],
+  [
+   "2026-12-29T14:36:46+00:00",
+   2916.01,
+   2991.13
   ]
  ],
  "gesehen": {
@@ -2068,16 +2140,18 @@
   "2026-12-24-IONQ-1-plan3": "2026-12-28T16:46:49+00:00",
   "2026-12-23-MP-f-plan3": "2026-12-28T16:46:49+00:00",
   "2026-12-28-NLST-1": "2026-12-28T17:07:04+00:00",
-  "2026-12-28-USAR-1": "2026-12-28T19:28:38+00:00"
+  "2026-12-28-USAR-1": "2026-12-28T19:28:38+00:00",
+  "2026-12-29-IONQ-1": "2026-12-29T14:36:59+00:00",
+  "2026-12-29-deal-SGRY": "2026-12-29T14:36:59+00:00"
  },
  "tag": {
   "datum": "2026-12-29",
-  "ki": 0,
+  "ki": 1,
   "wert": 2916.01
  },
- "nr": 3,
+ "nr": 4,
  "spx_start": 6959.423757860113,
- "stand": "2026-12-29T14:24:42+00:00",
+ "stand": "2026-12-29T14:36:46+00:00",
  "wert": 2916.01,
  "brutto": 0,
  "hoch": 3005.8,
@@ -2095,10 +2169,10 @@
   "T2:zu": "2026-12-28T20:46:58+00:00",
   "tag:2026-12-28": "2026-12-28T21:08:27+00:00"
  },
- "runde": "2026-12-28T19:28:33+00:00",
+ "runde": "2026-12-29T14:36:46+00:00",
  "gedanke": {
-  "z": "2026-12-28T19:28:38+00:00",
-  "text": "Seltene Erden bleiben stark, aber USA Rare Earth am Tageshoch zu kaufen hieße, der Bewegung kurz vor Schluss hinterherzulaufen. Micron und Energy Fuels liegen nur leicht im Minus und ihre Thesen gelten noch, deshalb halte ich beide mit unveränderten Stopps bis zum Verkauf vor Börsenschluss."
+  "z": "2026-12-29T14:36:59+00:00",
+  "text": "Der Markt ist ruhig, und ich liege in dieser Woche 84 € zurück, hole das aber nicht mit größeren Einsätzen auf. IonQ ist die einzige Idee mit klarem Auslöser und kräftiger Bewegung, wegen des bereits großen Sprungs aber nur klein."
  },
  "push_ok": true,
  "protokoll": [
