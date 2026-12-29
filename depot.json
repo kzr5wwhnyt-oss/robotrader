@@ -1563,7 +1563,10 @@
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPdHRsMWJFeGlyME8wWlNjYzBaNVVpYUVLQnpCWUhiOUFLQm1lTVdPVDNZX0tsWTEwT3dsWl9mYmJJcG1takx5RUVoT0RvVWZCZGpFOWp5Ym5teDU2ZnBqOS1kdUhYMnJXYjRkN0Fnb0pST1N2aW9sTm9rTVFQX0s3OGVrS1pERk9WYnJrb1oyWE9ZLUVGQ1BXSGY5S053UnJYaE1LTDRla3dUSExUS053WV9n?oc=5",
    "grund": "Es gibt nur Gespräche, keinen Angebotspreis je Aktie und mit +0,6 % kaum eine Kursreaktion. Laut meiner Lektion bleibt bei solchen Meldungen am selben Tag nach Kosten kaum etwas übrig, und bei einem Dementi droht ein Rückschlag.",
    "trade": null,
-   "k": 27.700000762939453
+   "k": 27.700000762939453,
+   "folge": -0.02,
+   "ref": "A261229-SGRY",
+   "gelernt": true
   },
   {
    "z": "2026-12-29T14:57:32+00:00",
@@ -1577,7 +1580,10 @@
    "url": "https://finance.yahoo.com/markets/stocks/articles/recursion-pharmaceuticals-rxrx-stock-still-010535512.html",
    "grund": "Die Schlagzeile ist nur eine Bewertungsanalyse ohne neue Daten, der Auslöser des Anstiegs ist unklar. Eine hohe Bewertung allein ist kein Grund, warum der Kurs heute noch fallen sollte.",
    "trade": null,
-   "k": 3.0000998973846436
+   "k": 3.0000998973846436,
+   "folge": 0.66,
+   "ref": "A261229-RXRX",
+   "gelernt": true
   },
   {
    "z": "2026-12-29T14:57:32+00:00",
@@ -1591,7 +1597,10 @@
    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBQVE5HMDZkQWhqVGVvY0J1eEhGTzZ3SWZLTF93TmZDM1V5S3dRMjBONWJibzVlVjJFMmVtU29rNTJEb2doQ2NGd3R2Y0FYYmhkaHAyQ241ZUdTRFhYblo0Smdn?oc=5",
    "grund": "Der Kurs liegt nahe am Tagestief, was für Schwäche spricht, aber der Grund für den Einbruch von 33,6 % ist unbekannt. Nach dem 3,2-Fachen einer normalen Tagesschwankung ist ein später Short durch eine heftige Gegenbewegung gefährdet.",
    "trade": null,
-   "k": 13.5
+   "k": 13.5,
+   "folge": -9.93,
+   "ref": "A261229-MAAS",
+   "gelernt": true
   },
   {
    "z": "2026-12-29T14:57:32+00:00",
@@ -1605,7 +1614,10 @@
    "url": "https://finance.yahoo.com/markets/article/uncle-sams-intel-roller-coaster-52b--36b-with-a-china-chip-showdown-up-next--chart-of-the-day-132651408.html",
    "grund": "Es gibt keinen eigenen Auslöser, und der Kurs hat seit der Meldung schon 2,4 % abgegeben. Den Quantum-Sektor decke ich mit IonQ ab, dort ist der Auslöser belegt.",
    "trade": null,
-   "k": 62.97999954223633
+   "k": 62.97999954223633,
+   "folge": -6.8,
+   "ref": "A261229-QNT",
+   "gelernt": true
   },
   {
    "z": "2026-12-29T14:57:32+00:00",
@@ -1619,7 +1631,10 @@
    "url": "https://www.tikr.com/blog/hennessy-sees-ast-spacemobiles-government-business-alone-at-2-4-billion-to-4-4-billion-a-year-time-to-buy?ref=yahoofinance&tlnk=yf-261228-vmggr934",
    "grund": "Der Kurs hält sich zwar nahe am Tageshoch, aber es gibt nur Analystenschätzungen und keinen neuen Auftrag. Nach -14,7 % in fünf Tagen sieht das eher nach einem Gegenzug aus, dem ich nicht hinterherlaufe.",
    "trade": null,
-   "k": 28.030000686645508
+   "k": 28.030000686645508,
+   "folge": -5.51,
+   "ref": "A261229-ASTS",
+   "gelernt": true
   },
   {
    "z": "2026-12-29T14:57:32+00:00",
@@ -1633,7 +1648,10 @@
    "url": "https://247wallst.com/investing/2026/12/29/ionq-climbs-7-as-sp-adds-the-quantum-stock-to-the-midcap-400-after-a-29-slide-this-year-heres-what-forced-index-buying-could-mean/",
    "grund": "Die Index-Aufnahme betrifft nur IonQ, bei Rigetti müssen keine Indexfonds kaufen. Es wäre fast dieselbe Wette wie meine offene Position, die mit 0,86 % erst knapp im Plus liegt, nur mit schwächerem Auslöser.",
    "trade": null,
-   "k": 11.1899995803833
+   "k": 11.1899995803833,
+   "folge": -5.72,
+   "ref": "A261229-RGTI",
+   "gelernt": true
   },
   {
    "z": "2026-12-29T14:57:32+00:00",
@@ -1647,7 +1665,10 @@
    "url": "https://www.fool.com/investing/2026/12/28/will-iren-ever-return-to-its-all-time-high/",
    "grund": "Die Übernahmen sind reine Analystenspekulation, und die Aktie steigt schon den vierten Tag in Folge. Seit der Meldung fiel sie um 3,17 %, der Schwung lässt also nach.",
    "trade": null,
-   "k": 14.680000305175781
+   "k": 14.680000305175781,
+   "folge": -3.68,
+   "ref": "A261229-IREN",
+   "gelernt": true
   },
   {
    "z": "2026-12-29T14:57:32+00:00",
@@ -1661,7 +1682,10 @@
    "url": "https://finance.yahoo.com/markets/stocks/articles/sector-consumer-stocks-decline-pre-140618434.html",
    "grund": "Der Chip-Deal ist ein echter Auslöser, aber die Details sind unklar und der Kurs steht mit 9,55 $ genau am Tagestief. Erst wenn er sich fängt und wieder Richtung 9,78 $ läuft, wäre ein Long begründbar.",
    "trade": null,
-   "k": 9.550000190734863
+   "k": 9.550000190734863,
+   "folge": -2.57,
+   "ref": "A261229-XPEV",
+   "gelernt": true
   },
   {
    "z": "2026-12-29T14:57:32+00:00",
@@ -1675,7 +1699,10 @@
    "url": "https://www.trefis.com/stock/ionq/articles/638920/how-much-could-you-lose-in-ionq-stock-now/2026-12-28",
    "grund": "D-Wave steigt ohne eigene Nachricht nur mit dem Sektor, und 0,8 einer normalen Tagesschwankung sind schon gelaufen. Neben IonQ würde das nur das gleiche Risiko verdoppeln.",
    "trade": null,
-   "k": 9.379899978637695
+   "k": 9.379899978637695,
+   "folge": -4.18,
+   "ref": "A261229-QBTS",
+   "gelernt": true
   },
   {
    "z": "2026-12-29T16:54:10+00:00",
@@ -1689,7 +1716,10 @@
    "url": "https://finance.yahoo.com/markets/stocks/articles/moderna-mrna-hits-wall-2027-033111399.html",
    "grund": "Für den Anstieg von 6,7 % gibt es keinen bekannten Auslöser, und mit dem 0,9-Fachen einer normalen Tagesschwankung ist die übliche Bewegung schon fast gelaufen. Für den vorgeschlagenen Short fehlt die Umkehr: Der Kurs liegt mit 250,54 $ nur 0,8 % unter dem Tageshoch, und ein sinnvoller Stopp müsste bei 8,4 % Tagesschwankung weit weg liegen.",
    "trade": null,
-   "k": 250.5399932861328
+   "k": 250.5399932861328,
+   "folge": 0.17,
+   "ref": "A261229-MRNA",
+   "gelernt": true
   },
   {
    "z": "2026-12-29T17:14:30+00:00",
@@ -1703,7 +1733,10 @@
    "url": "https://www.reddit.com/search/?q=%24GOOGL&sort=new",
    "grund": "Der Hack betrifft laut Schlagzeilen eine Testumgebung, der Umfang ist unbekannt, und der Kurs steht seit der Meldung praktisch still (-0,05 %). Mit 286,40 $ liegt er über dem Tagestief von 284,55 $, und ohne neues Tief shorte ich nach meiner Lektion nicht.",
    "trade": null,
-   "k": 286.3999938964844
+   "k": 286.3999938964844,
+   "folge": -0.32,
+   "ref": "A261229-GOOGL",
+   "gelernt": true
   },
   {
    "z": "2026-12-29T17:14:30+00:00",
@@ -1717,7 +1750,10 @@
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE4zZGNZVTRnTjZZTUttdk9DUEFfRHFjVHNWLXBXSWRDM05JLTBVQkJ6NUdCc3p4TEdxSG94dTNZQWk4dmF4UXhGY2VxMi1qQ0gxMTAtLTg5X21sUQ?oc=5",
    "grund": "Kein bekannter Auslöser, und mit -38,8 % ist bereits das 4,2-Fache einer normalen Tagesschwankung gelaufen. Ein Short knapp über dem Tagestief riskiert eine scharfe Gegenbewegung, und für einen Kauf fehlt jeder Grund außer der Hoffnung auf Erholung.",
    "trade": null,
-   "k": 12.4399995803833
+   "k": 12.4399995803833,
+   "folge": -2.25,
+   "ref": "A261229-MAAS",
+   "gelernt": true
   },
   {
    "z": "2026-12-29T19:15:37+00:00",
@@ -1735,20 +1771,21 @@
  ],
  "lektionen": [
   {
-   "text": "Vor dem Absenden prüfe ich die Planbedingung am aktuellen Kurs erneut und verlange mindestens 0,5 % Abstand zur Marke: Micron war mit 734,93 $ nur knapp unter 735 $ und wurde bei 737,92 $ ausgeführt, also schon außerhalb der Bedingung, und auch Royal…",
+   "text": "Vor dem Absenden prüfe ich die Planbedingung am aktuellen Kurs erneut und verlange mindestens 0,5 % Abstand zur Marke: Micron lag mit 734,93 $ nur knapp unter 735 $ und wurde bei 737,92 $ ausgeführt, also schon außerhalb der Bedingung.",
    "belege": [
     "T1",
     "T3"
    ],
-   "z": "2026-12-28T21:08:03+00:00"
+   "z": "2026-12-29T21:08:05+00:00"
   },
   {
-   "text": "Ich shorte keine Aktie, die schon rund 3 % im Minus ist und sich gerade vom Tagestief erholt, sondern warte auf ein neues Tagestief: Beide Shorts verloren, obwohl der Markt mit +0,01 % und +0,30 % kaum Gegenwind gab.",
+   "text": "Ich shorte keine Aktie, die schon rund 3 % im Minus ist und sich vom Tagestief erholt, sondern warte auf ein neues Tagestief: Beide Shorts verloren ohne nennenswerten Gegenwind vom Markt, und der ausgelassene Alphabet-Short hätte mit -0,32 % Kursbewegung…",
    "belege": [
+    "A261229-GOOGL",
     "T1",
     "T3"
    ],
-   "z": "2026-12-28T21:08:03+00:00"
+   "z": "2026-12-29T21:08:05+00:00"
   },
   {
    "text": "Einen nur vermuteten Zusammenhang zwischen Nachricht und Kurs behandle ich als fehlenden Auslöser und handle ihn nicht, auch nicht mit engem Stopp: Der Kuba-Bezug bei Royal Caribbean war unbelegt und trug keine Stunde lang.",
@@ -1758,67 +1795,82 @@
    "z": "2026-12-28T21:08:03+00:00"
   },
   {
-   "text": "Ist die Planbedingung klar gebrochen, steige ich vor dem Stopp aus; bei Royal Caribbean geschah das bei 303,67 $ statt am Stopp bei 305,63 $, ob das auf Dauer hilft, müssen weitere Fälle zeigen.",
+   "text": "Ist die Begründung klar gebrochen, steige ich vor dem Stopp aus: Das geschah bei Royal Caribbean bei 303,67 $ statt 305,63 $ und bei IonQ bei 31,715 $ statt 31,39 $, sparte gegenüber dem Stopp aber jeweils höchstens rund 1 %, der Nutzen ist also noch nicht…",
    "belege": [
-    "T3"
+    "T3",
+    "T4"
    ],
-   "z": "2026-12-28T21:08:03+00:00"
+   "z": "2026-12-29T21:08:05+00:00"
   },
   {
-   "text": "Bei reinem Sektor-Rückenwind kaufe ich nicht am Tageshoch, wenn die Aktie schon mehrere Tage gestiegen ist und über 20 % über der 20-Tage-Linie liegt: Energy Fuels fiel nach dem Kauf bei 7,28 $ auf 7,125 $, während der Markt 0,28 % zulegte.",
+   "text": "Ich kaufe nicht nahe am Tageshoch, wenn der Anstieg schon weit gelaufen ist, auch nicht bei belegtem Auslöser wie einer Indexaufnahme: IonQ war beim Kauf bereits 14,8 % im Plus und verlor 5,5 % bei -0,4 % im Markt, Energy Fuels fiel nach dem Kauf trotz…",
    "belege": [
-    "T2"
+    "T2",
+    "T4"
    ],
-   "z": "2026-12-28T21:08:03+00:00"
+   "z": "2026-12-29T21:08:05+00:00"
   },
   {
-   "text": "Frühsignalen mit bereits gelaufenem Anstieg und schwachem, unklarem oder schon eingepreistem Auslöser laufe ich nicht hinterher: Fünf von sechs solchen ausgelassenen Aktien fielen danach bis Tagesende, nur Boot Barn stieg.",
+   "text": "Frühsignalen mit bereits gelaufenem Anstieg und schwachem, unklarem oder schon eingepreistem Auslöser laufe ich nicht hinterher: Am 28.12. fielen fünf von sechs solchen ausgelassenen Aktien bis Tagesende, am 29.12. alle sechs um 2,6 bis 6,8 %.",
    "belege": [
     "A261228-AGLT",
     "A261228-BOOT",
     "A261228-CDLR",
     "A261228-DRTS",
     "A261228-KSS",
-    "A261228-NWCL"
+    "A261228-NWCL",
+    "A261229-ASTS",
+    "A261229-IREN",
+    "A261229-QBTS",
+    "A261229-QNT",
+    "A261229-RGTI",
+    "A261229-XPEV"
    ],
-   "z": "2026-12-28T21:08:03+00:00"
+   "z": "2026-12-29T21:08:05+00:00"
   },
   {
-   "text": "Ist eine Kursmarke für den Einstieg klar verfehlt, bleibe ich auch bei wiederholter Meldung draußen: Agility Robotics lag dreimal unter 17,86 $ und verlor danach jeweils 4,9 bis 5,9 %.",
+   "text": "Ist eine Kursmarke für den Einstieg klar verfehlt, bleibe ich auch bei wiederholter Meldung oder echtem Auslöser draußen: Agility Robotics lag dreimal unter 17,86 $ und verlor danach jeweils 4,9 bis 5,9 %, XPeng stand mit 9,55 $ unter der Marke von 9,78 $…",
    "belege": [
-    "A261228-AGLT"
+    "A261228-AGLT",
+    "A261229-XPEV"
    ],
-   "z": "2026-12-28T21:08:03+00:00"
+   "z": "2026-12-29T21:08:05+00:00"
   },
   {
-   "text": "Aktien, die ohne bekannten neuen Auslöser schon rund 6 % gefallen sind, shorte ich nicht spät am Tag: IonQ, Intuitive Machines, SoundHound und Recursion stiegen danach alle um 0,4 bis 3,6 %.",
+   "text": "Aktien, die ohne bekannten Auslöser rund 6 % gefallen sind, shorte ich nicht spät am Tag, denn vier von vier stiegen danach um 0,4 bis 3,6 %; für Einbrüche über 30 % ist das nicht belegt, denn Maase fiel nach beiden Meldungen weiter (-9,93 % und -2,25 %).",
    "belege": [
     "A261228-IONQ",
     "A261228-LUNR",
     "A261228-RXRX",
-    "A261228-SOUN"
+    "A261228-SOUN",
+    "A261229-MAAS"
    ],
-   "z": "2026-12-28T21:08:03+00:00"
+   "z": "2026-12-29T21:08:05+00:00"
   },
   {
-   "text": "Eine zweite, fast gleiche Wette kommt nur dazu, wenn die erste im Plus ist: Das ersparte Verluste bei IonQ (Short) und USA Rare Earth (Long) und kostete bei MP Materials höchstens 0,7 %.",
+   "text": "Eine zweite, fast gleiche Wette gehe ich nur ein, wenn die erste im Plus ist und die zweite Aktie einen eigenen Auslöser hat: IonQ lag zeitweise 0,86 % vorn und verlor dann doch, während Rigetti, D-Wave und Quantinuum ohne eigene Nachricht um 4,2 bis 6,8 %…",
    "belege": [
     "A261228-IONQ",
     "A261228-MP",
     "A261228-USAR",
+    "A261229-QBTS",
+    "A261229-QNT",
+    "A261229-RGTI",
     "T1",
-    "T2"
+    "T2",
+    "T4"
    ],
-   "z": "2026-12-28T21:08:03+00:00"
+   "z": "2026-12-29T21:08:05+00:00"
   },
   {
-   "text": "Übernahmemeldungen ohne Angebotspreis je Aktie und ohne Kursreaktion lasse ich beim Daytrading aus: XPLR, Criteo und ZIM bewegten sich danach nur um -0,5 bis +1,2 %, wovon nach rund 0,5 % Handelskosten wenig bliebe.",
+   "text": "Übernahmemeldungen ohne Angebotspreis je Aktie und ohne Kursreaktion lasse ich beim Daytrading aus: XPLR, Criteo, ZIM und Surgery Partners bewegten sich danach nur um -0,5 bis +1,2 %, wovon nach rund 0,5 % Handelskosten wenig bliebe.",
    "belege": [
     "A261228-CRTO",
     "A261228-XIFR",
-    "A261228-ZIM"
+    "A261228-ZIM",
+    "A261229-SGRY"
    ],
-   "z": "2026-12-28T21:08:03+00:00"
+   "z": "2026-12-29T21:08:05+00:00"
   }
  ],
  "verlauf": [
@@ -2751,6 +2803,16 @@
    "2026-12-29T20:56:01+00:00",
    2866.51,
    2998.34
+  ],
+  [
+   "2026-12-29T21:05:04+00:00",
+   2866.51,
+   2998.39
+  ],
+  [
+   "2026-12-29T21:08:05+00:00",
+   2866.51,
+   2998.07
   ]
  ],
  "gesehen": {
@@ -2801,13 +2863,14 @@
  },
  "tag": {
   "datum": "2026-12-29",
-  "ki": 7,
+  "ki": 8,
   "wert": 2916.01,
-  "abend": {}
+  "abend": {},
+  "rueckblick": true
  },
  "nr": 4,
  "spx_start": 6959.423757860113,
- "stand": "2026-12-29T21:02:02+00:00",
+ "stand": "2026-12-29T21:08:05+00:00",
  "wert": 2866.51,
  "brutto": 0,
  "hoch": 3005.8,
@@ -2928,13 +2991,14 @@
   }
  ],
  "fazit": {
-  "z": "2026-12-28T21:08:03+00:00",
-  "text": "Alle drei Trades verloren, zusammen 83,99 €, davon 22,84 € Kosten; der Markt lag leicht im Plus und erklärt das kaum, schuld waren eher knappe Einstiege gegen die laufende Kursbewegung und beim Kuba-Short eine nur vermutete Begründung. Gut waren die begrenzten Verluste, der frühe Ausstieg bei Royal Caribbean und das Auslassen der meisten Frühsignale, wobei ein einzelner Tag noch kein Können…"
+  "z": "2026-12-29T21:08:05+00:00",
+  "text": "Gut war das Auslassen: Alle sechs Frühsignale fielen danach um 2,6 bis 6,8 %, nur bei Maase wäre ein Short aufgegangen. Schlecht war der IonQ-Kauf mit -49,49 € (-5,5 % bei -0,4 % im Markt): Der Auslöser war echt, aber nach 14,8 % Anstieg kam ich zu spät, und da andere Quantum-Aktien ebenfalls fielen, spielte auch Sektorschwäche mit; nach vier Trades ohne Gewinner (zusammen -133,48 €) ist ein Können noch nicht belegt. Morgen kaufe ich auch bei belegtem Auslöser nicht nahe am Tageshoch, wenn der Großteil der Bewegung schon gelaufen ist."
  },
  "tagesfazit": {
-  "2026-12-28": "Alle drei Trades verloren, zusammen 83,99 €, davon 22,84 € Kosten; der Markt lag leicht im Plus und erklärt das kaum, schuld waren eher knappe Einstiege gegen die laufende Kursbewegung und beim Kuba-Short eine nur vermutete Begründung. Gut waren die begrenzten Verluste, der frühe Ausstieg bei Royal Caribbean und das Auslassen der meisten Frühsignale, wobei ein einzelner Tag noch kein Können…"
+  "2026-12-28": "Alle drei Trades verloren, zusammen 83,99 €, davon 22,84 € Kosten; der Markt lag leicht im Plus und erklärt das kaum, schuld waren eher knappe Einstiege gegen die laufende Kursbewegung und beim Kuba-Short eine nur vermutete Begründung. Gut waren die begrenzten Verluste, der frühe Ausstieg bei Royal Caribbean und das Auslassen der meisten Frühsignale, wobei ein einzelner Tag noch kein Können…",
+  "2026-12-29": "Gut war das Auslassen: Alle sechs Frühsignale fielen danach um 2,6 bis 6,8 %, nur bei Maase wäre ein Short aufgegangen. Schlecht war der IonQ-Kauf mit -49,49 € (-5,5 % bei -0,4 % im Markt): Der Auslöser war echt, aber nach 14,8 % Anstieg kam ich zu spät, und da andere Quantum-Aktien ebenfalls fielen, spielte auch Sektorschwäche mit; nach vier Trades ohne Gewinner (zusammen -133,48 €) ist ein Können noch nicht belegt. Morgen kaufe ich auch bei belegtem Auslöser nicht nahe am Tageshoch, wenn der Großteil der Bewegung schon gelaufen ist."
  },
- "rueckblick": "2026-12-28T21:08:03+00:00",
+ "rueckblick": "2026-12-29T21:08:05+00:00",
  "ziel_wechsel": [
   {
    "z": "2026-12-29T12:24:13+00:00",
