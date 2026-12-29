@@ -37,16 +37,16 @@
    "kurs": 33.505,
    "auf": "2026-12-29T14:38:00+00:00",
    "bar": 1798555080,
-   "geprueft": 1798563120,
+   "geprueft": 1798563180,
    "hebel": 0.31,
    "stopp": 31.3898,
    "ziel": 36.2578,
    "spx": 7413.72021484375,
    "jetzt": {
-    "kurs": 32.757198333740234,
-    "z": "2026-12-29T16:53:00+00:00",
-    "eur": -18.56,
-    "wert": 881.44
+    "kurs": 32.815101623535156,
+    "z": "2026-12-29T16:54:00+00:00",
+    "eur": -16.91,
+    "wert": 883.09
    },
    "weg": [
     [
@@ -234,8 +234,12 @@
      32.84000015258789
     ],
     [
-     1798563180,
-     32.757198333740234
+     1798563240,
+     32.815101623535156
+    ],
+    [
+     1798563240,
+     32.815101623535156
     ]
    ]
   }
@@ -1635,6 +1639,20 @@
    "grund": "D-Wave steigt ohne eigene Nachricht nur mit dem Sektor, und 0,8 einer normalen Tagesschwankung sind schon gelaufen. Neben IonQ würde das nur das gleiche Risiko verdoppeln.",
    "trade": null,
    "k": 9.379899978637695
+  },
+  {
+   "z": "2026-12-29T16:54:10+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "MRNA",
+   "name": "Moderna",
+   "typ": "bewegung",
+   "titel": "Moderna steigt weiter: Grund unklar nach 858-Prozent-Lauf",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/moderna-mrna-hits-wall-2027-033111399.html",
+   "grund": "Für den Anstieg von 6,7 % gibt es keinen bekannten Auslöser, und mit dem 0,9-Fachen einer normalen Tagesschwankung ist die übliche Bewegung schon fast gelaufen. Für den vorgeschlagenen Short fehlt die Umkehr: Der Kurs liegt mit 250,54 $ nur 0,8 % unter dem Tageshoch, und ein sinnvoller Stopp müsste bei 8,4 % Tagesschwankung weit weg liegen.",
+   "trade": null,
+   "k": 250.5399932861328
   }
  ],
  "lektionen": [
@@ -2505,6 +2523,11 @@
    "2026-12-29T16:52:02+00:00",
    2898.61,
    2996.45
+  ],
+  [
+   "2026-12-29T16:54:04+00:00",
+   2898.1,
+   2996.25
   ]
  ],
  "gesehen": {
@@ -2548,18 +2571,19 @@
   "2026-12-29-RGTI-f": "2026-12-29T14:57:32+00:00",
   "2026-12-29-IREN-f": "2026-12-29T14:57:32+00:00",
   "2026-12-29-XPEV-f": "2026-12-29T14:57:32+00:00",
-  "2026-12-29-QBTS-f": "2026-12-29T14:57:32+00:00"
+  "2026-12-29-QBTS-f": "2026-12-29T14:57:32+00:00",
+  "2026-12-29-MRNA-0": "2026-12-29T16:54:10+00:00"
  },
  "tag": {
   "datum": "2026-12-29",
-  "ki": 3,
+  "ki": 4,
   "wert": 2916.01
  },
  "nr": 4,
  "spx_start": 6959.423757860113,
- "stand": "2026-12-29T16:53:02+00:00",
- "wert": 2896.45,
- "brutto": 881.44,
+ "stand": "2026-12-29T16:54:04+00:00",
+ "wert": 2898.1,
+ "brutto": 883.09,
  "hoch": 3005.8,
  "tief": 2883.96,
  "gemeldet": {
@@ -2577,10 +2601,10 @@
   "T4:an": "2026-12-29T14:37:02+00:00",
   "T4:auf": "2026-12-29T14:38:04+00:00"
  },
- "runde": "2026-12-29T15:57:16+00:00",
+ "runde": "2026-12-29T16:54:04+00:00",
  "gedanke": {
-  "z": "2026-12-29T15:57:20+00:00",
-  "text": "Keine neuen Meldungen, also kein neuer Kauf: Ohne Auslöser erzwinge ich trotz des Rückstands von 295 € nichts. IonQ halte ich unverändert: Mit +12,1 % seit gestern liegt der Kurs klar über dem Tagestief von 31,65 $, die These der Indexaufnahme gilt noch, und der Stopp darunter lässt Platz für normale Schwankungen; verkauft wird spätestens vor US-Schluss."
+  "z": "2026-12-29T16:54:10+00:00",
+  "text": "IonQ halte ich unverändert: Die Position liegt 1,9 % hinten, aber die Indexaufnahme gilt als Auslöser weiter, der Kurs steht über dem Tagestief von 31,65 $ und der Stopp begrenzt den Verlust. Ich liege in der Woche zurück, hole das aber mit einem klaren Auslöser auf und nicht mit einem Trade ohne erkennbaren Grund."
  },
  "push_ok": true,
  "protokoll": [
