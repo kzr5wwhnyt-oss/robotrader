@@ -37,16 +37,16 @@
    "kurs": 33.505,
    "auf": "2026-12-29T14:38:00+00:00",
    "bar": 1798555080,
-   "geprueft": 1798559520,
+   "geprueft": 1798559760,
    "hebel": 0.31,
    "stopp": 31.3898,
    "ziel": 36.2578,
    "spx": 7413.72021484375,
    "jetzt": {
-    "kurs": 33.099998474121094,
-    "z": "2026-12-29T15:53:00+00:00",
-    "eur": -11.33,
-    "wert": 888.67
+    "kurs": 33.1338005065918,
+    "z": "2026-12-29T15:57:00+00:00",
+    "eur": -10.32,
+    "wert": 889.68
    },
    "weg": [
     [
@@ -203,11 +203,19 @@
     ],
     [
      1798559580,
-     33.099998474121094
+     33.10499954223633
     ],
     [
-     1798559580,
-     33.099998474121094
+     1798559700,
+     33.15010070800781
+    ],
+    [
+     1798559820,
+     33.1338005065918
+    ],
+    [
+     1798559820,
+     33.1338005065918
     ]
    ]
   }
@@ -2442,6 +2450,11 @@
    "2026-12-29T15:52:13+00:00",
    2903.22,
    2989.35
+  ],
+  [
+   "2026-12-29T15:57:16+00:00",
+   2904.68,
+   2989.26
   ]
  ],
  "gesehen": {
@@ -2489,14 +2502,14 @@
  },
  "tag": {
   "datum": "2026-12-29",
-  "ki": 2,
+  "ki": 3,
   "wert": 2916.01
  },
  "nr": 4,
  "spx_start": 6959.423757860113,
- "stand": "2026-12-29T15:53:13+00:00",
- "wert": 2903.68,
- "brutto": 888.67,
+ "stand": "2026-12-29T15:57:16+00:00",
+ "wert": 2904.68,
+ "brutto": 889.68,
  "hoch": 3005.8,
  "tief": 2899.71,
  "gemeldet": {
@@ -2514,10 +2527,10 @@
   "T4:an": "2026-12-29T14:37:02+00:00",
   "T4:auf": "2026-12-29T14:38:04+00:00"
  },
- "runde": "2026-12-29T14:57:16+00:00",
+ "runde": "2026-12-29T15:57:16+00:00",
  "gedanke": {
-  "z": "2026-12-29T14:57:32+00:00",
-  "text": "Viele Kursgewinne heute haben keinen belegten eigenen Auslöser, und fast alle Werte geben seit der Meldung leicht nach, deshalb kaufe ich in dieser Runde nichts dazu. IonQ bleibt unverändert offen, weil die These der Index-Aufnahme weiter gilt; den Wochenrückstand hole ich nicht mit erzwungenen Trades auf."
+  "z": "2026-12-29T15:57:20+00:00",
+  "text": "Keine neuen Meldungen, also kein neuer Kauf: Ohne Auslöser erzwinge ich trotz des Rückstands von 295 € nichts. IonQ halte ich unverändert: Mit +12,1 % seit gestern liegt der Kurs klar über dem Tagestief von 31,65 $, die These der Indexaufnahme gilt noch, und der Stopp darunter lässt Platz für normale Schwankungen; verkauft wird spätestens vor US-Schluss."
  },
  "push_ok": true,
  "protokoll": [
