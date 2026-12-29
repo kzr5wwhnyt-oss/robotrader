@@ -43,5 +43,7 @@ a = copy.deepcopy(st); a["gemeldet"] = {}; n = len(post); N.melden(a, t + timede
 post.clear(); a["orders"] = [{"art": "zu", "id": "T5", "name": "IonQ", "seite": "long", "raus": T.iso(t), "grund": "These hinfällig."}]; a["geschlossen"] = []; a["stand"] = T.iso(t); a["tag"] = {"datum": "2026-12-28", "wert": 2950.0, "rueckblick": True}
 a["entscheidungen"] = [{"aktion": "anpassen", "trade": "T5", "z": T.iso(t), "s": "SA", "name": "IonQ", "alt": 24.0, "neu": 24.5, "grund": "Gewinn sichern."}]; N.melden(a, t)
 ok(sorted(x[1]["title"] for x in post) == ["Ich verkaufe gleich: IonQ", "Stopp nachgezogen: IonQ", "Tagesbilanz: +50,00 €"], "Verkaufsabsicht, Stopp und Tagesbilanz"); ok(all(re.match(r"\d\d:\d\d Uhr · ", x[1]["body"]) for x in post), "auch Verkaufsabsicht, Stopp und Tagesbilanz mit Uhrzeit"); [print("    ", x[1]) for x in post]
+os.environ["PUSH_ABO"] = G; post.clear(); do = datetime(2026, 12, 31, 21, 10, tzinfo=timezone.utc); b = T.neu(t); b.update(wert=3210.0, stand=T.iso(do), tag={"datum": "2026-12-31", "wert": 3100.0, "rueckblick": True}); N.melden(b, do)
+ok([x[1]["title"] for x in post] == ["Tagesbilanz: +110,00 €", "Woche 1 von 5: +210,00 €"] and "geschafft" in post[1][1]["body"], "Wochenbilanz am letzten Handelstag"); [print("    ", x[1]) for x in post]
 os.environ["PUSH_ABO"] = ""; ok(not N.melden(a, t), "ohne Code wird nichts verschickt")
 print("Fehler:", fehl); sys.exit(bool(fehl))

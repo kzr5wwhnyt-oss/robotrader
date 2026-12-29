@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Robotrader</title>
-<meta name="description" content="Claude handelt mit Spielgeld: aus 3.000 € in einer Börsenwoche 5.000 € machen.">
+<meta name="description" content="Claude handelt mit Spielgeld: 5 Wochen lang jede Woche 200 € plus.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; worker-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; img-src 'self' data:">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Robotrader">
@@ -82,7 +82,8 @@ details { border-top: 1px solid var(--linie); margin-top: 34px; } summary { padd
   <details>
     <summary>So läuft die Challenge</summary>
     <ul>
-      <li>Claude startet mit 3.000 € Spielgeld und will daraus in 5 Handelstagen 5.000 € machen. Es fließt kein echtes Geld.</li>
+      <li>Claude startet mit 3.000 € Spielgeld und will 5 Wochen lang jede Woche 200 € Gewinn machen, bis 29. Januar 2027 also 4.000 €. Es fließt kein echtes Geld.</li>
+      <li>Am ersten Tag, dem 28.12., hieß das Ziel noch 5.000 € in 5 Handelstagen. Seit dem 29.12. gilt das neue. Das Depot lief dabei einfach weiter, der Verlust vom ersten Tag zählt mit.</li>
       <li>Entschieden wird nach den Nachrichten von Kursfalke, am ersten Tag zusätzlich nach dem vorab veröffentlichten Plan samt Nachtrag aus eigener Recherche. Anthropic-Aktien sind tabu, weil Anthropic Claude entwickelt hat. Jede Entscheidung steht mit Begründung im Tagebuch, auch die ausgelassenen.</li>
       <li><b>Technische Analyse</b> hilft dabei: Aus echten Kursen sieht Claude, wie stark eine Aktie normalerweise am Tag schwankt, dazu Hochs, Tiefs, Trend und RSI. Damit werden vor allem Stopp und Betrag passend gewählt. Der Auslöser bleibt immer eine Nachricht.</li>
       <li><b>Nichts im Nachhinein:</b> Jeder Kauf wird zuerst mit Betrag, Stopp und Ziel auf GitHub veröffentlicht. Ausgeführt wird er erst danach, zum ersten echten Minutenkurs nach der Ankündigung. Der Beleg hängt an jedem Trade.</li>
@@ -119,25 +120,38 @@ const tag = (d, o = { weekday: "short", day: "numeric", month: "numeric" }) => n
 const TAGFMT = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" });
 const berlinTag = (z) => { if (z instanceof Date) return TAGFMT.format(z); if (!TAG.has(z)) TAG.set(z, TAGFMT.format(new Date(z))); return TAG.get(z); };
 const FREI = ["2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26"];
-function boersentage() { const t = [], d = new Date(berlinTag(D.start) + "T12:00:00Z"); while (t.length < 15) { const s = d.toISOString().slice(0, 10); if (s > D.ende) break; if (d.getUTCDay() % 6 && !FREI.includes(s)) t.push(s); d.setUTCDate(d.getUTCDate() + 1); } return t; }
+function boersentage() { const t = [], d = new Date(berlinTag(D.start) + "T12:00:00Z"); while (t.length < 60) { const s = d.toISOString().slice(0, 10); if (s > D.ende) break; if (d.getUTCDay() % 6 && !FREI.includes(s)) t.push(s); d.setUTCDate(d.getUTCDate() + 1); } return t; }
+
+// Handelswochen mit Startwert und Ergebnis. d == null: noch nicht begonnen
+const wochenziel = () => D.wochenziel || 200;
+function wochen() {
+  const out = new Map();
+  for (const x of tage()) { const d = new Date(x.t + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); const k = d.toISOString().slice(0, 10); if (!out.has(k)) out.set(k, []); out.get(k).push(x); }
+  return [...out.values()].map((l, i) => { const m = l.filter((x) => x.d != null); return { nr: i + 1, l, tage: l.map((x) => x.t), start: l[0].vor, vorM: l[0].vorM, e: m.length ? m[m.length - 1].e : null, d: m.length ? m[m.length - 1].e - l[0].vor : null, jetzt: l.some((x) => x.jetzt) }; });
+}
+const wochenwahl = () => { const W = wochen(), t = gewaehlt(); return W.find((w) => w.tage.includes(t)) || W[0]; };
+const springe = (t) => { tagwahl = t; zeichnen(); };
+const wochenleiste = (aktiv = wochenwahl()) => h("div", { class: "tage" }, wochen().map((w) => h("button", { type: "button", class: [w.d == null ? "" : farbe(w.d), w.jetzt ? "jetzt" : ""].join(" "), disabled: w.d == null ? "" : null, "aria-pressed": String(w.nr === aktiv.nr), on: () => springe(w.l.filter((x) => x.d != null).pop().t) },
+  h("span", {}, "Woche\u00a0" + w.nr), h("b", { class: w.d == null ? "" : farbe(w.d) }, w.d == null ? "–" : mitVz(w.d, 0, "€")))));
 
 function kurve() {
-  const T = boersentage(), W = 390, H = 250, L = 18, R = 18, O = 24, U = 26, S = D.startgeld, Z = D.zielgeld;
+  const w = wochenwahl(), T = w.tage, W = 390, H = 250, L = 18, R = 18, O = 24, U = 26, S = w.start, Z = S + wochenziel();
+  const v0 = w.vorM;  // der S&P-500-Vergleich beginnt jede Woche beim selben Betrag
   const P = D.verlauf.map(([z, w, m]) => { const i = T.indexOf(berlinTag(z)); const [hh, mm] = wann(z, { hour: "2-digit", minute: "2-digit" }).split(":").map(Number);
-    return i < 0 ? null : [i + Math.min(1, Math.max(0, (hh * 60 + mm - 540) / 790)), w, m]; }).filter(Boolean);
-  const alle = P.flatMap((p) => [p[1], p[2]]).concat(S, Z), mn = Math.min(...alle) - 120, mx = Math.max(...alle);
+    return i < 0 ? null : [i + Math.min(1, Math.max(0, (hh * 60 + mm - 540) / 790)), w, m - v0 + S]; }).filter(Boolean);
+  const alle = P.flatMap((p) => [p[1], p[2]]).concat(S, Z), mn = Math.min(...alle) - 30, mx = Math.max(...alle);
   const x = (v) => L + v / T.length * (W - L - R), y = (v) => H - U - (v - mn) / (mx - mn) * (H - O - U);
   const weg = (n) => P.map((p, i) => (i ? "L" : "M") + x(p[0]).toFixed(1) + " " + y(p[n]).toFixed(1)).join("");
   const e = P[P.length - 1], heute = berlinTag(new Date());
   const b = h("div", { class: "kurve" });
   // nur Zahlen und eigene Texte, keine Nachrichtentexte
-  b.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Depotverlauf von ${eur(S)} Richtung ${eur(Z)}, aktuell ${eur(D.wert)}">
+  b.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Depotverlauf von ${eur(S)} Richtung ${eur(Z)}, aktuell ${eur(e ? e[1] : S)}">
     ${T.map((t, i) => `<line x1="${x(i)}" x2="${x(i)}" y1="${O}" y2="${H - U}" stroke="var(--linie)"/><text x="${x(i + .5)}" y="${H - 8}" text-anchor="middle"${t === heute ? ' style="fill:var(--tinte)"' : ""}>${tag(t, { weekday: "short" })}</text>`).join("")}
-    <line x1="${L}" x2="${W - R}" y1="${y(Z)}" y2="${y(Z)}" stroke="var(--plus)" stroke-width="2"/><text x="${L + 5}" y="${y(Z) - 7}" style="fill:var(--plus)">Ziel ${eur(Z)}</text>
+    <line x1="${L}" x2="${W - R}" y1="${y(Z)}" y2="${y(Z)}" stroke="var(--plus)" stroke-width="2"/><text x="${L + 5}" y="${y(Z) - 7}" style="fill:var(--plus)">Wochenziel ${eur(Z)}</text>
     <line x1="${L}" x2="${W - R}" y1="${y(S)}" y2="${y(S)}" stroke="var(--blass)" stroke-dasharray="2 5"/><text x="${W - R - 4}" y="${y(S) + 15}" text-anchor="end">Start ${eur(S)}</text>
-    ${P.length > 1 ? `<path d="${weg(1)}L${x(e[0]).toFixed(1)} ${y(S)}L${x(P[0][0]).toFixed(1)} ${y(S)}Z" fill="${D.wert >= S ? "var(--plus)" : "var(--minus)"}" opacity=".16"/>` : ""}<path d="${weg(2)}" fill="none" stroke="var(--markt)" stroke-width="2"/><path d="${weg(1)}" fill="none" stroke="var(--tinte)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    ${P.length > 1 ? `<path d="${weg(1)}L${x(e[0]).toFixed(1)} ${y(S)}L${x(P[0][0]).toFixed(1)} ${y(S)}Z" fill="${e[1] >= S ? "var(--plus)" : "var(--minus)"}" opacity=".16"/>` : ""}<path d="${weg(2)}" fill="none" stroke="var(--markt)" stroke-width="2"/><path d="${weg(1)}" fill="none" stroke="var(--tinte)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
     ${e ? `<circle cx="${x(e[0])}" cy="${y(e[1])}" r="4.5" fill="var(--tinte)"/>` : ""}</svg>`;
-  return [b, h("div", { class: "legende" }, h("span", {}, h("i", { style: "border-color:var(--tinte)" }), "Claude"), h("span", {}, h("i", { style: "border-color:var(--markt)" }), "3.000 € im S&P 500"))];
+  return [b, h("div", { class: "legende" }, h("span", {}, h("i", { style: "border-color:var(--tinte)" }), "Claude"), h("span", {}, h("i", { style: "border-color:var(--markt)" }), "gleicher Betrag im S&P 500"))];
 }
 
 const uhr = (z) => wann(z, { hour: "2-digit", minute: "2-digit" });
@@ -194,9 +208,9 @@ function eintrag(e) {
 function tage() {
   const heute = berlinTag(new Date()); let vor = D.startgeld, vorM = D.startgeld;
   const V = D.verlauf, l = V[V.length - 1], punkte = D.stand > l[0] ? V.concat([[D.stand, D.wert, l[2]]]) : V;  // der letzte Tag endet immer beim aktuellen Depotwert
-  return boersentage().map((t) => { const w = punkte.filter((x) => berlinTag(x[0]) === t), e = w.length ? w[w.length - 1][1] : null, m = w.length ? w[w.length - 1][2] : null, x = { t, d: e == null ? null : e - vor, vor, e, m: m == null ? null : m - vorM, jetzt: t === heute && !D.fertig }; if (e != null) { vor = e; vorM = m; } return x; });
+  return boersentage().map((t) => { const w = punkte.filter((x) => berlinTag(x[0]) === t), e = w.length ? w[w.length - 1][1] : null, m = w.length ? w[w.length - 1][2] : null, x = { t, d: e == null ? null : e - vor, vor, vorM, e, m: m == null ? null : m - vorM, jetzt: t === heute && !D.fertig }; if (e != null) { vor = e; vorM = m; } return x; });
 }
-const tagleiste = (aktiv = gewaehlt()) => h("div", { class: "tage" }, tage().map((x) => h("button", { type: "button", class: [x.d == null ? "" : farbe(x.d), x.jetzt ? "jetzt" : ""].join(" "), disabled: x.d == null ? "" : null, "aria-pressed": String(x.t === aktiv), on: () => { tagwahl = x.t; zeichnen(); const z = $("#tagesbilanz"); if (z) z.scrollIntoView({ block: "start" }); } }, h("span", {}, tag(x.t, { weekday: "short" }).replace(".", "") + "\u00a0" + parseInt(x.t.slice(8), 10) + "."), h("b", { class: x.d == null ? "" : farbe(x.d) }, x.d == null ? "–" : mitVz(x.d, 0, "€")))));
+const tagleiste = (aktiv = gewaehlt()) => h("div", { class: "tage" }, wochenwahl().l.map((x) => h("button", { type: "button", class: [x.d == null ? "" : farbe(x.d), x.jetzt ? "jetzt" : ""].join(" "), disabled: x.d == null ? "" : null, "aria-pressed": String(x.t === aktiv), on: () => { tagwahl = x.t; zeichnen(); const z = $("#tagesbilanz"); if (z) z.scrollIntoView({ block: "start" }); } }, h("span", {}, tag(x.t, { weekday: "short" }).replace(".", "") + "\u00a0" + parseInt(x.t.slice(8), 10) + "."), h("b", { class: x.d == null ? "" : farbe(x.d) }, x.d == null ? "–" : mitVz(x.d, 0, "€")))));
 
 // ausgewählter Tag, sonst der letzte mit Daten
 function gewaehlt() { const m = tage().filter((x) => x.d != null); return (m.find((x) => x.t === tagwahl) || m[m.length - 1] || {}).t; }
@@ -216,11 +230,11 @@ function tagesbilanz() {
 
 function bilanz() {  // erscheint nach dem letzten Handelstag
   const T = D.geschlossen, S = D.startgeld, g = D.wert - S, markt = D.verlauf[D.verlauf.length - 1][2] - S, sort = T.slice().sort((a, b) => b.pnl - a.pnl), kosten = T.reduce((a, t) => a + t.kosten, 0), gew = T.filter((t) => t.pnl > 0).length;
-  const titel = D.wert >= D.zielgeld ? "Geschafft: Aus 3.000 € wurden 5.000 €." : g > 0 ? "Gewinn gemacht, Ziel verfehlt." : g < 0 ? "Verloren: Das war Lehrgeld." : "Null auf null.";
+  const titel = D.wert >= D.zielgeld ? `Geschafft: Aus ${eur(S)} wurden ${eur(D.wert)}.` : g > 0 ? "Gewinn gemacht, Ziel verfehlt." : g < 0 ? "Verloren: Das war Lehrgeld." : "Null auf null.";
   const zelle = (t, v, c) => h("div", {}, h("b", { class: c || "" }, v), h("span", {}, t)), zeile = (was, t) => h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, `${was}: ${t.name}`), h("span", { class: "z " + farbe(t.pnl) }, mitVz(t.pnl, 2, "€"))), h("p", {}, t.grund));
   return h("section", { class: "bilanz" }, h("h2", {}, titel),
     h("p", {}, `${T.length === 1 ? "Ein Trade" : T.length + " Trades"} in ${boersentage().length} Handelstagen. Im S&P 500 wären es im selben Zeitraum ${mitVz(markt, 0, "€")} gewesen, bei Claude sind es ${mitVz(g, 0, "€")}.`),
-    h("div", { class: "zahlen" }, zelle("Ziel erreicht zu", nf(Math.max(0, Math.min(100, g / (D.zielgeld - S) * 100)), 0) + "\u00a0%"), zelle("Gewinner", T.length ? `${gew} von ${T.length}` : "–"), zelle("Kosten", eur(kosten))),
+    h("div", { class: "zahlen" }, zelle("Wochen mit Ziel", `${wochen().filter((w) => w.d >= wochenziel()).length} von ${wochen().length}`), zelle("Ziel erreicht zu", nf(Math.max(0, Math.min(100, g / (D.zielgeld - S) * 100)), 0) + "\u00a0%"), zelle("Gewinner", T.length ? `${gew} von ${T.length}` : "–"), zelle("Kosten", eur(kosten))),
     D.fazit && D.fazit.text ? h("p", { style: "margin-top:14px" }, `Claudes Fazit: ${D.fazit.text}`) : null,
     sort.length ? zeile("Bester Trade", sort[0]) : null, sort.length > 1 ? zeile("Schlechtester Trade", sort[sort.length - 1]) : null);
 }
@@ -228,8 +242,8 @@ function bilanz() {  // erscheint nach dem letzten Handelstag
 // Auswertung: 3D-Modell, Treppe und Ausstiege. Alles nur aus wirklich abgeschlossenen Trades.
 let tradewahl = null, winkel = -.55;
 function auswertung() {
-  const T = D.geschlossen.slice().sort((a, b) => a.zu.localeCompare(b.zu)), B = boersentage();
-  if (!T.length) return [h("h2", {}, "So gut funktioniert es"), h("p", { class: "leise" }, "Mit dem ersten abgeschlossenen Trade entsteht hier ein 3D-Modell zum Drehen, dazu die Treppe zum Ziel.")];
+  const alle = D.geschlossen.slice().sort((a, b) => a.zu.localeCompare(b.zu)), wo = wochenwahl(), B = wo.tage, T = alle.filter((t) => B.includes(berlinTag(t.zu))), schluss = wo.e == null ? wo.start : wo.e;
+  if (!T.length) return alle.length ? [h("h2", {}, `Woche ${wo.nr} in 3D`), h("p", { class: "leise" }, "In dieser Woche ist noch kein Trade abgeschlossen. Frühere Wochen kannst du oben antippen.")] : [h("h2", {}, "So gut funktioniert es"), h("p", { class: "leise" }, "Mit dem ersten abgeschlossenen Trade entsteht hier ein 3D-Modell zum Drehen, dazu die Treppe zum Ziel.")];
   let i = T.findIndex((t) => t.id === tradewahl); if (i < 0) i = T.length - 1;
   const cv = h("canvas", { role: "img", "aria-label": `3D-Modell: ${T.length} Trades als Säulen, Gewinne nach oben, Verluste nach unten` }), text = h("div", { "aria-live": "polite" }), treppe = h("div", { class: "treppe" });
   const max = Math.max(...T.map((t) => Math.abs(t.pnl)), 1), jeTag = B.map((d) => T.filter((t) => berlinTag(t.zu) === d)), reihen = Math.max(4, ...jeTag.map((l) => l.length)), tief = 4, dz = tief / reihen;
@@ -265,15 +279,15 @@ function auswertung() {
     const q = S3.find((v) => v.n === i); if (q) { const p = P(q.x, Math.max(q.y, 0), q.z); c.font = '700 16px "DIN Alternate", sans-serif'; wort(mitVz(T[i].pnl, 0, "€"), [Math.max(34, Math.min(W - 34, p[0])), p[1] - 12], "#f0f5f1"); }
   }
   function stufen() {  // jeder Trade eine Stufe, vom Startgeld bis heute
-    const W = 390, H = 230, L = 0, R = 78, O = 24, U = 14, Z = D.zielgeld, S = D.startgeld; let w = S; const St = T.map((t) => { const a = w; w += t.pnl; return [a, w]; });
-    const offen = D.wert - w, alle = St.flat().concat(S, Z, D.wert), mn = Math.min(...alle) - 60, mx = Math.max(...alle), y = (v) => H - U - (v - mn) / (mx - mn) * (H - O - U), n = T.length + 1, b = (W - L - R) / n, br = Math.min(24, Math.max(2, b - 2));
+    const W = 390, H = 230, L = 0, R = 78, O = 24, U = 14, S = wo.start, Z = S + wochenziel(); let w = S; const St = T.map((t) => { const a = w; w += t.pnl; return [a, w]; });
+    const offen = schluss - w, werte = St.flat().concat(S, Z, schluss), mn = Math.min(...werte) - 20, mx = Math.max(...werte), y = (v) => H - U - (v - mn) / (mx - mn) * (H - O - U), n = T.length + 1, b = (W - L - R) / n, br = Math.min(24, Math.max(2, b - 2));
     const bal = (k, [a, e], f, a2) => `<rect x="${(L + k * b + (b - br) / 2).toFixed(1)}" y="${Math.min(y(a), y(e)).toFixed(1)}" width="${br.toFixed(1)}" height="${Math.max(2, Math.abs(y(a) - y(e))).toFixed(1)}" rx="1.5" fill="${f}"${a2 || ""}/>`;
-    const ende = y(D.wert) + 5, start = Math.abs(y(S) + 4 - ende) >= 17 ? y(S) + 4 : D.wert <= S ? ende - 17 : ende + 16;
+    const ende = y(schluss) + 5, start = Math.abs(y(S) + 4 - ende) >= 17 ? y(S) + 4 : schluss <= S ? ende - 17 : ende + 16;
     // nur Zahlen und eigene Texte, keine Nachrichtentexte
-    treppe.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Treppe von ${eur(S)} auf ${eur(D.wert)} in ${T.length} Trades"><line x1="0" x2="${W}" y1="${y(Z)}" y2="${y(Z)}" stroke="var(--blass)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="0" y="${y(Z) - 7}">Ziel ${eur(Z)}</text>
+    treppe.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Treppe von ${eur(S)} auf ${eur(schluss)} in ${T.length} Trades"><line x1="0" x2="${W}" y1="${y(Z)}" y2="${y(Z)}" stroke="var(--blass)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="0" y="${y(Z) - 7}">Wochenziel ${eur(Z)}</text>
       <line x1="0" x2="${W - R}" y1="${y(S)}" y2="${y(S)}" stroke="var(--linie)"/><text x="${W}" y="${start}" text-anchor="end">Start ${eur(S)}</text>
       ${St.map((p, k) => bal(k, p, T[k].pnl >= 0 ? "var(--plus)" : "var(--minus)", k === i ? ' stroke="var(--tinte)" stroke-width="2"' : "") + `<line x1="${L + k * b + b / 2}" x2="${L + (k + 1) * b + b / 2}" y1="${y(p[1])}" y2="${y(p[1])}" stroke="var(--blass)" stroke-width="1"/>`).join("")}
-      ${Math.abs(offen) >= .5 ? bal(T.length, [w, D.wert], "var(--markt)") : ""}<circle cx="${L + (n - .5) * b}" cy="${y(D.wert)}" r="4.5" fill="var(--tinte)" stroke="var(--papier)" stroke-width="2"/><text x="${W}" y="${ende}" text-anchor="end" style="fill:var(--tinte);font-size:15px">${eur(D.wert)}</text>
+      ${Math.abs(offen) >= .5 ? bal(T.length, [w, schluss], "var(--markt)") : ""}<circle cx="${L + (n - .5) * b}" cy="${y(schluss)}" r="4.5" fill="var(--tinte)" stroke="var(--papier)" stroke-width="2"/><text x="${W}" y="${ende}" text-anchor="end" style="fill:var(--tinte);font-size:15px">${eur(schluss)}</text>
       ${St.map((_, k) => `<rect data-i="${k}" x="${L + k * b}" y="0" width="${b}" height="${H}" fill="transparent"/>`).join("")}</svg>${Math.abs(offen) >= .5 ? `<div class="legende"><span><i style="border-color:var(--markt)"></i>noch offene Positionen ${mitVz(offen, 0, "€")}</span></div>` : ""}`;
   }
   function waehle(n) {
@@ -292,12 +306,12 @@ function auswertung() {
     const f = flaechen.slice().reverse().find(([p]) => innen(p)); if (f) return waehle(f[1]);
     let nah = null; for (const [p, n] of flaechen) for (const q of p) { const d = Math.hypot(q[0] - x, q[1] - y); if (d < 24 && (!nah || d < nah[0])) nah = [d, n]; } if (nah) waehle(nah[1]); });
   new ResizeObserver(malen).observe(cv); waehle(i);
-  const G = T.filter((t) => t.pnl > 0), V = T.filter((t) => t.pnl < 0), summe = (l) => l.reduce((a, t) => a + t.pnl, 0), zelle = (t, v, c) => h("div", {}, h("b", { class: c || "" }, v), h("span", {}, t));
-  const A = Object.entries({ ziel: "Ziel erreicht", entscheidung: "Von Claude beendet", tagesende: "Tagesende", stopp: "Stopp erreicht", zwang: "Zwangsverkauf", boden: "Notbremse 1.500 €" }).map(([k, n]) => { const l = T.filter((t) => t.anlass === k); return { n, l: l.length, s: summe(l) }; }).filter((a) => a.l), am = Math.max(...A.map((a) => Math.abs(a.s)), 1);
-  return [h("section", { class: "raum" }, h("h2", {}, "Alle Trades in 3D"), h("p", { class: "leise" }, "Jede Säule ist ein abgeschlossener Trade: nach oben Gewinn, nach unten Verlust. Ziehen dreht, antippen zeigt den Trade."), cv,
+  const G = alle.filter((t) => t.pnl > 0), V = alle.filter((t) => t.pnl < 0), summe = (l) => l.reduce((a, t) => a + t.pnl, 0), zelle = (t, v, c) => h("div", {}, h("b", { class: c || "" }, v), h("span", {}, t));
+  const A = Object.entries({ ziel: "Ziel erreicht", entscheidung: "Von Claude beendet", tagesende: "Tagesende", stopp: "Stopp erreicht", zwang: "Zwangsverkauf", boden: "Notbremse 1.500 €" }).map(([k, n]) => { const l = alle.filter((t) => t.anlass === k); return { n, l: l.length, s: summe(l) }; }).filter((a) => a.l), am = Math.max(...A.map((a) => Math.abs(a.s)), 1);
+  return [h("section", { class: "raum" }, h("h2", {}, `Woche ${wo.nr} in 3D`), h("p", { class: "leise" }, "Jede Säule ist ein abgeschlossener Trade: nach oben Gewinn, nach unten Verlust. Ziehen dreht, antippen zeigt den Trade."), cv,
       h("div", { class: "blatt3" }, h("button", { type: "button", "aria-label": "Vorheriger Trade", on: () => waehle(i - 1) }, "‹"), text, h("button", { type: "button", "aria-label": "Nächster Trade", on: () => waehle(i + 1) }, "›"))),
-    h("h2", {}, "Treppe zum Ziel"), h("p", { class: "leise" }, "Jeder Trade ist eine Stufe, Kosten schon abgezogen."), treppe,
-    h("div", { class: "zahlen" }, zelle("im Schnitt je Gewinner", G.length ? mitVz(summe(G) / G.length, 0, "€") : "–", G.length ? "plus" : ""), zelle("im Schnitt je Verlierer", V.length ? mitVz(summe(V) / V.length, 0, "€") : "–", V.length ? "minus" : ""), zelle("gewonnen je verlorenem Euro", V.length ? eur(summe(G) / -summe(V), 2) : "–")),
+    h("h2", {}, "Treppe zum Wochenziel"), h("p", { class: "leise" }, "Jeder Trade ist eine Stufe, Kosten schon abgezogen."), treppe,
+    h("h2", {}, "Alle Wochen zusammen"), h("div", { class: "zahlen" }, zelle("im Schnitt je Gewinner", G.length ? mitVz(summe(G) / G.length, 0, "€") : "–", G.length ? "plus" : ""), zelle("im Schnitt je Verlierer", V.length ? mitVz(summe(V) / V.length, 0, "€") : "–", V.length ? "minus" : ""), zelle("gewonnen je verlorenem Euro", V.length ? eur(summe(G) / -summe(V), 2) : "–")),
     h("h2", {}, "Wie die Trades endeten"), A.map((a) => h("div", { class: "grund" }, h("div", { class: "kopf" }, h("span", {}, `${a.n} (${a.l})`), h("span", { class: "z" }, mitVz(a.s, 0, "€"))),
       h("div", { class: "balken" }, h("i", { style: `${a.s >= 0 ? "left" : "right"}:50%;width:${Math.abs(a.s) / am * 50}%;background:var(--${a.s >= 0 ? "plus" : "minus"});border-radius:${a.s >= 0 ? "0 4px 4px 0" : "4px 0 0 4px"}` }))))].flat();
 }
@@ -319,24 +333,25 @@ function protokoll() {
 }
 function zeichnen() {
   protokoll();
+  if (D && D.zielgeld === 5000) Object.assign(D, { zielgeld: 4000, ende: "2027-01-29" });  // neues Ziel seit 29.12., bis der Handelslauf es selbst einträgt
   const app = $("#app"), kopf = $("#kopf");
   if (!D || !D.verlauf || !D.verlauf.length) {
-    kopf.replaceChildren(h("div", { class: "wert z" }, "3.000", h("small", {}, "€")), h("p", { class: "seit" }, "Ziel: 5.000 € in 5 Handelstagen"));
+    kopf.replaceChildren(h("div", { class: "wert z" }, "3.000", h("small", {}, "€")), h("p", { class: "seit" }, "Ziel: 5 Wochen lang jede Woche 200 €"));
     app.replaceChildren(h("p", { style: "margin-top:22px" }, "Claude legt am Montag los, sobald die Börse öffnet. Dann siehst du hier jeden Trade mit Uhrzeit, Kurs, Begründung und Beleg."));
     return;
   }
-  const S = D.startgeld, Z = D.zielgeld, g = D.wert - S, T = boersentage(), heute = berlinTag(new Date()), rest = T.filter((t) => t >= heute).length, zu = D.geschlossen, gew = zu.filter((t) => t.pnl > 0).length;
+  const S = D.startgeld, Z = D.zielgeld, g = D.wert - S, T = boersentage(), heute = berlinTag(new Date()), wo = wochen().find((w) => w.jetzt) || wochenwahl(), rest = wo.tage.filter((t) => t >= heute).length, zu = D.geschlossen, gew = zu.filter((t) => t.pnl > 0).length;
   const markt = D.verlauf[D.verlauf.length - 1][2], pos = Object.entries(D.pos);
-  const lage = D.fertig ? (D.wert >= Z ? "Challenge geschafft." : `Challenge vorbei, ${eur(Z - D.wert)} unter dem Ziel.`) : D.wert >= Z ? "Ziel erreicht, die Woche läuft noch." : `Noch ${eur(Z - D.wert)} bis zum Ziel, ${rest === 1 ? "letzter Handelstag" : rest + " Handelstage übrig"}.`;
+  const lage = D.fertig ? (D.wert >= Z ? "Challenge geschafft." : `Challenge vorbei, ${eur(Z - D.wert)} unter dem Ziel.`) : `Woche ${wo.nr} von ${wochen().length}: ${wo.d == null ? "noch kein Ergebnis" : mitVz(wo.d, 0, "€")}, Ziel +${eur(wochenziel())}. ${wo.d >= wochenziel() ? "Wochenziel erreicht." : rest === 0 ? "" : rest === 1 ? "Letzter Handelstag der Woche." : `Noch ${rest} Handelstage.`} Endziel ${eur(Z)} am ${tag(D.ende, { day: "numeric", month: "long" })}.`;
   const zelle = (t, v, c) => h("div", {}, h("b", { class: c || "" }, v), h("span", {}, t));
   kopf.replaceChildren(h("div", { class: "wert z" }, eur(D.wert).replace("\u00a0€", ""), h("small", {}, "€")),
-    h("p", { class: "seit " + farbe(g) }, `${mitVz(g, 0, "€")} (${mitVz(g / S * 100, 1, "%")})`), h("p", { class: "lage" }, lage), ...kurve(), tagleiste());
+    h("p", { class: "seit " + farbe(g) }, `${mitVz(g, 0, "€")} (${mitVz(g / S * 100, 1, "%")})`), h("p", { class: "lage" }, lage), wochenleiste(), ...kurve(), tagleiste());
   app.replaceChildren(...[ D.fertig ? bilanz() : null,
     !D.fertig && D.push_ok === false ? h("div", { class: "gedanke", role: "status" }, h("p", {}, h("b", {}, "Mitteilungen kommen nicht an.")), h("p", {}, "Solange kaufe ich nichts. Schalte sie unten neu ein und trage den neuen Code bei GitHub ein.")) : null,
     !D.fertig && D.gedanke && D.gedanke.text && !(D.fazit && D.fazit.z > D.gedanke.z) ? h("div", { class: "gedanke" }, h("p", {}, D.gedanke.text), h("p", { class: "leise" }, `So sieht Claude die Lage, ${zeit(D.gedanke.z)}`)) : null,
     ...(D.fertig ? [] : [h("h2", {}, "Gerade offen")]), ...(D.fertig ? [] : pos.length || D.orders.length ? D.orders.map(order).concat(pos.map(position)) : [h("p", { class: "leise" }, "Gerade hält Claude nichts.")]),
     tagesbilanz(),
-    D.fertig ? null : h("h2", {}, "Woche bisher"), D.fertig ? null : h("div", { class: "zahlen" }, zelle("Trades", String(zu.length)), zelle("gegen S&P 500", mitVz(D.wert - markt, 0, "€"), farbe(D.wert - markt)), zelle("Gewinner", zu.length ? `${gew} von ${zu.length}` : "–"),
+    D.fertig ? null : h("h2", {}, "Bisher insgesamt"), D.fertig ? null : h("div", { class: "zahlen" }, zelle("Trades", String(zu.length)), zelle("gegen S&P 500", mitVz(D.wert - markt, 0, "€"), farbe(D.wert - markt)), zelle("Gewinner", zu.length ? `${gew} von ${zu.length}` : "–"),
       zelle("Hoch", eur(D.hoch)), zelle("Tief", eur(D.tief)), zelle("investiert", D.wert > 0 ? nf(D.brutto / D.wert * 100, 0) + " %" : "–")),
     ...auswertung(),
     ...tagebuch(),

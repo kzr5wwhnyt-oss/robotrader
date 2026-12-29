@@ -86,11 +86,18 @@ ok(w == alt and a["pos"]["AAA"]["stopp"] == 98 and a["pos"]["AAA"]["geprueft"] >
 st2 = T.neu(MO); st2["tag"] = {"datum": "2026-12-28", "wert": 3000, "ki": 11}; ok(lauf(st2, [M("AAA")], {}) == [], "KI-Grenze: der Rückblick bleibt frei")
 st2 = T.neu(MO); lauf(st2, [M("AAA")], {"meldungen": [E("AAA", "lassen")]}); t = MO.replace(hour=22, minute=8); lauf(st2, [], {}, t, Q(t, AAA=130.))
 ok(st2["entscheidungen"][0]["folge"] == 30.0, "Ausgelassenes wird am Tagesende nachgemessen")
-a = copy.deepcopy(st); t = MO.replace(hour=22, minute=8); a["ende"] = "2026-12-28"
+a = copy.deepcopy(st); t = MO.replace(hour=22, minute=8); T.ENDE = "2026-12-28"
 T.durchgang(a, {}, t, lambda s: Q(t), lambda p: {"lektionen": [{"text": "Echt", "belege": ["T1", "T99"]}, {"text": "Ohne", "belege": ["T77"]}], "fazit": "x"})
-ok([(l["text"], l["belege"]) for l in a["lektionen"]] == [("Echt", ["T1"])] and a.get("fertig"), "Lektionen nur mit echten Belegen, Woche danach abgeschlossen")
+ok([(l["text"], l["belege"]) for l in a["lektionen"]] == [("Echt", ["T1"])] and a.get("fertig"), "Lektionen nur mit echten Belegen, nach dem letzten Tag abgeschlossen"); T.ENDE = "2027-01-29"
 ok(a["tagesfazit"] == {"2026-12-28": "x"}, "Tagesfazit wird je Tag aufgehoben")
-ok(T.ende_tag(MO) == "2027-01-04", "5 Handelstage ab 28.12., Neujahr zählt nicht")
+DI = datetime(2026, 12, 29, 17, 0, tzinfo=T.BERLIN); x = T.neu(MO); x.update(zielgeld=5000.0, ende="2027-01-04", cash=2916.0, verlauf=[[T.iso(MO), 2916.0, 3000.0]], wert=2916.0)
+r = lauf(x, [M("AAA", DI)], {"meldungen": []}, DI, Q(DI))
+ok((x["zielgeld"], x["ende"], x["wert"], len(x["ziel_wechsel"])) == (4000.0, "2027-01-29", 2916.0, 1) and '"bisher_eur": -84.0' in r[0] and '"fehlt_noch_eur": 284' in r[0], "neues Ziel übernommen, Verlust zählt mit, Wechsel festgehalten")
+lauf(x, [], {}, DI + 3 * MIN, Q(DI + 3 * MIN)); ok(len(x["ziel_wechsel"]) == 1, "Wechsel nur einmal")
+w1, w2 = T.woche(x, DI), T.woche(x, datetime(2027, 1, 5, 12, tzinfo=T.BERLIN))
+ok(w1["nr"] == 1 and w1["start"] == 3000 and w1["rest"] == ["2026-12-29", "2026-12-30", "2026-12-31"] and w2["nr"] == 2 and w2["start"] == 2916 and len(w2["rest"]) == 4, "Wochen: Neujahr frei, neue Woche startet beim neuen Depotwert")
+ok(len(T.handelstage(MO, T.ENDE)) == 23 and T.woche(x, datetime(2027, 1, 29, 12, tzinfo=T.BERLIN))["nr"] == 5, "5 Wochen, 23 Handelstage")
+ok(lauf(T.neu(MO), [M("SAP.DE", datetime(2027, 1, 18, 11, tzinfo=T.BERLIN))], {}, datetime(2027, 1, 18, 11, tzinfo=T.BERLIN), Q(datetime(2027, 1, 18, 11, tzinfo=T.BERLIN), SAP_DE=150.)) == [], "an US-Feiertagen keine neuen Trades")
 st2 = T.neu(MO)
 def kaputt(p): raise ValueError("x")
 T.durchgang(st2, {"meldungen": [M("AAA")]}, MO, lambda s: Q(), kaputt, lambda s, tag: {})

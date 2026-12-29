@@ -79,8 +79,12 @@ def ereignisse(st):
     tag = st["tag"]
     if tag.get("rueckblick") and tag.get("wert") and st.get("wert"):
         T_ = [t for t in st["geschlossen"] if datetime.fromisoformat(t["zu"]).astimezone(T.BERLIN).strftime("%Y-%m-%d") == tag["datum"]]
-        plus = st["wert"] - tag["wert"]
-        yield (f"tag:{tag['datum']}", st["stand"], f"Tagesbilanz: {geld(plus)}", f"Depot {z(st['wert'], 0)} €. " + (f"{len(T_)} Trade{'s' if len(T_) != 1 else ''}, {sum(t['pnl'] > 0 for t in T_)} mit Gewinn." if T_ else "Heute kein Trade."))
+        plus, w = st["wert"] - tag["wert"], T.woche(st, datetime.fromisoformat(st["stand"]))
+        yield (f"tag:{tag['datum']}", st["stand"], f"Tagesbilanz: {geld(plus)}", f"Depot {z(st['wert'], 0)} €. " + (f"{len(T_)} Trade{'s' if len(T_) != 1 else ''}, {sum(t['pnl'] > 0 for t in T_)} mit Gewinn." if T_ else "Heute kein Trade.")
+               + f" Woche bisher {geld(w['ergebnis'])}, Ziel +{z(T.WOCHENZIEL, 0)} €.")
+        if w["rest"] == [tag["datum"]]:  # letzter Handelstag der Woche
+            yield (f"woche:{w['nr']}", st["stand"], f"Woche {w['nr']} von {T.WOCHEN}: {geld(w['ergebnis'])}",
+                   ("Wochenziel geschafft." if w["ergebnis"] >= T.WOCHENZIEL else f"Wochenziel verfehlt, es fehlten {z(T.WOCHENZIEL - w['ergebnis'], 0)} €.") + f" Depot {z(st['wert'], 0)} €, Endziel {z(T.ZIEL, 0)} €.")
 
 
 def melden(st, jetzt=None, abos=None):
