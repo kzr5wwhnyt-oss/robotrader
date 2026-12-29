@@ -1,11 +1,11 @@
-"""Robotrader: Claude handelt mit Spielgeld, allein nach den Nachrichten von Kursfalke. Nur Daytrades.
+"""Robotrader: Claude handelt mit Spielgeld, allein nach den Nachrichten von Kursfalke. Meist Daytrades, seit 29.12.2026 auf Wunsch des Nutzers auch länger.
 Die Challenge seit 29.12.2026: 5 Wochen lang jede Woche 200 € plus, aus 3.000 € also 4.000 €. (Am 28.12. galt noch: 5.000 € in 5 Handelstagen.)
 
 Kein Trade im Nachhinein:
 1. Claude entscheidet. Die Order wird mit Betrag, Stopp und Ziel auf GitHub veröffentlicht (eigener Commit).
 2. Erst danach wird sie ausgeführt: zum Eröffnungskurs der ersten Minutenkerze, die NACH der Veröffentlichung beginnt.
 3. Stopp und Ziel stehen damit vorher fest. Geprüft wird jede echte Minutenkerze von Yahoo, im Zweifel zählt der Stopp zuerst.
-4. Vor Börsenschluss wird alles verkauft. Keine Position bleibt über Nacht.
+4. Vor Börsenschluss wird verkauft. Über Nacht bleibt nur, was Claude kurz vorher ausdrücklich und begründet behält, jeden Abend neu und mit engerer Grenze.
 Kursfalke (öffentliche live.json) liefert Nachrichten und Marktlage, dieser Code setzt die Grenzen durch.
 """
 import json, os, re, subprocess, tempfile
@@ -38,6 +38,10 @@ RUNDEN_ABSTAND = 20 * 60            # frühestens so schnell eine neue Runde, we
 PRUEF_ABSTAND = 60 * 60             # offene Positionen auch ohne neue Meldung so oft überdenken
 VERFALL = 35 * 60                   # Xetra-Kurse kommen bei Yahoo rund 15 Minuten verspätet, deshalb so lange warten
 SCHLUSS_DE, SCHLUSS_US = 17 * 60 + 15, 15 * 60 + 45  # Zwangsschluss: Minuten in Berlin bzw. New York
+ABEND_AB, ABEND_BIS = 40, 15        # so viele Minuten vor dem Zwangsschluss wird entschieden: verkaufen oder über Nacht behalten
+NACHT_ANTEIL = 1.0                  # über Nacht zusammen höchstens 1 × Depot, also ohne Hebel
+NACHT_SPRUNG = {"long": 0.30, "short": 0.50}  # nachts greift kein Stopp: Auch wenn alle so weit gegen mich springen, bleiben 1.500 €
+NACHT_ZINS = 0.0002                 # Haltekosten je Kalendernacht (rund 7 % im Jahr)
 TICKER = re.compile(r"^[A-Z][A-Z0-9]{0,5}(-[A-Z])?$|^[A-Z0-9]{1,6}\.DE$")
 
 
@@ -146,7 +150,7 @@ def fx(s, Q):
 def aktuell(s, p, Q):
     """Aktueller Kurs in Euro, ohne neue Daten der Einstand."""
     k = [b for b in Q.get(s) or [] if b[0] >= p["bar"]]
-    return k[-1][4] / fx(s, Q) if k else p["ek"]
+    return k[-1][4] / fx(s, Q) if k else p["jetzt"]["kurs"] / fx(s, Q) if p.get("jetzt") else p["ek"]
 
 
 def wert(st, Q):
@@ -169,6 +173,23 @@ def reserve(st, Q, ohne=None):
 def hoechstens(st, Q, sp, ohne=None):
     """Größter Betrag für einen Trade mit Stopp sp (als Anteil), der den Boden schützt."""
     return max(0.0, (reserve(st, Q, ohne) - 2 * GEBUEHR) / (sp * SPRUNG + 5 * SPREAD))
+
+
+def nacht_pruefen(st, s, Q, jetzt):
+    """Darf diese Position über Nacht bleiben? Rückgabe: None oder der Grund dagegen."""
+    tag, m = boersenzeit(s, jetzt)
+    if not schluss(s) - ABEND_AB <= m < schluss(s):
+        return "Das entscheide ich erst kurz vor Börsenschluss"
+    if tag >= st["ende"]:
+        return "Am letzten Tag der Challenge wird alles verkauft"
+    halten = [x for x, p in st["pos"].items() if x == s or p.get("nacht") == boersenzeit(x, jetzt)[0]]
+    gross = {x: abs(st["pos"][x]["n"]) * aktuell(x, st["pos"][x], Q) for x in halten}
+    eq = wert(st, Q)
+    if sum(gross.values()) > eq * NACHT_ANTEIL:
+        return "Über Nacht ist zusammen höchstens das Einfache des Depots erlaubt"
+    if eq - sum(g * NACHT_SPRUNG[st["pos"][x]["seite"]] for x, g in gross.items()) < BODEN:
+        return "Untergrenze: Ein Kurssprung über Nacht könnte das Depot unter 1.500 € drücken"
+    return None
 
 
 # ---------- Ankündigen ----------
@@ -248,7 +269,7 @@ def ausfuehren(st, Q, jetzt):
             n = round(betrag / eff, 6) * v
             st["cash"] -= n * eff + GEBUEHR
             st["pos"][s] = {**{k: o[k] for k in ("id", "name", "seite", "typ", "titel", "url", "news", "grund", "commit", "stopp_pct", "ziel_pct")}, "technik": o.get("technik"), "angekuendigt": raus, "n": n, "ek": round(eff, 6),
-                            "kurs": round(kerze[1], 4), "auf": zeit_iso(kerze[0]), "bar": kerze[0], "geprueft": kerze[0] - 1, "hebel": round(betrag / eq, 2),
+                            "kurs": round(kerze[1], 4), "auf": zeit_iso(kerze[0]), "tag": boersenzeit(s, kerze[0])[0], "bar": kerze[0], "geprueft": kerze[0] - 1, "hebel": round(betrag / eq, 2),
                             "stopp": round(nat * (1 - v * o["stopp_pct"] / 100), 4), "ziel": round(nat * (1 + v * o["ziel_pct"] / 100), 4), "spx": kurs_um("^GSPC", Q, kerze[0])}
             st["orders"].remove(o)
             was = True
@@ -279,20 +300,30 @@ def schliessen(st, s, kurs, t, Q, anlass, grund, order=None):
     v = 1 if p["n"] > 0 else -1
     eff = kurs * (1 - v * SPREAD) / fx(s, Q)
     st["cash"] += p["n"] * eff - GEBUEHR
-    pnl = (eff - p["ek"]) * p["n"] - 2 * GEBUEHR  # beide Gebühren gehören zum Trade
+    nacht = p.get("nachtkosten", 0)
+    pnl = (eff - p["ek"]) * p["n"] - 2 * GEBUEHR - nacht  # beide Gebühren und die Haltekosten gehören zum Trade
     einsatz, spx = abs(p["n"]) * p["ek"], kurs_um("^GSPC", Q, t)
-    kosten = 2 * GEBUEHR + SPREAD * (einsatz + abs(p["n"]) * eff)
-    weg = [[b[0], b[4]] for b in Q.get(s) or [] if p["bar"] <= b[0] < t]
+    kosten = 2 * GEBUEHR + SPREAD * (einsatz + abs(p["n"]) * eff) + nacht
+    alt = p.get("weg_alt") or []
+    weg = alt[1:] + [[b[0], b[4]] for b in Q.get(s) or [] if max(p["bar"], alt[-1][0] + 1 if alt else 0) <= b[0] < t]
     weg = weg[::max(1, len(weg) // 60 + 1)]
     st["geschlossen"].append({**{k: p[k] for k in ("id", "name", "seite", "typ", "titel", "url", "news", "grund", "commit", "angekuendigt", "auf", "kurs", "hebel", "stopp", "ziel", "stopp_pct", "ziel_pct", "n")}, "technik": p.get("technik"), "s": s,
                               "zu": zeit_iso(t), "kurs_zu": round(kurs, 4), "einsatz": round(einsatz, 2), "pnl": round(pnl, 2), "pct": round(pnl / einsatz * 100, 2), "kosten": round(kosten, 2),
                               "markt_pct": round((spx / p["spx"] - 1) * 100, 2) if spx and p.get("spx") else None, "anlass": anlass, "grund_zu": kurz(grund, 300),
-                              "commit_zu": order["commit"] if order else None, "weg": [[p["bar"], p["kurs"]]] + weg[1:] + [[t, round(kurs, 4)]]})
+                              "commit_zu": order["commit"] if order else None, "weg": [[p["bar"], p["kurs"]]] + weg[0 if alt else 1:] + [[t, round(kurs, 4)]], "naechte": p.get("naechte", 0)})
     log(f"Geschlossen {s} ({anlass}): {pnl:+.2f} €")
 
 
-TEXT = {"stopp": "Der vorher festgelegte Stopp wurde erreicht.", "ziel": "Das vorher festgelegte Ziel wurde erreicht.", "tagesende": "Daytrade: Vor Börsenschluss wird alles verkauft.",
+TEXT = {"stopp": "Der vorher festgelegte Stopp wurde erreicht.", "ziel": "Das vorher festgelegte Ziel wurde erreicht.", "tagesende": "Vor Börsenschluss verkauft, nicht über Nacht behalten.",
         "zwang": "Zwangsverkauf: zu wenig Eigenkapital.", "boden": "Notbremse: Das Depot darf nie unter 1.500 € fallen."}
+
+
+def neuer_tag(st, p, tag):
+    """Die Position hat eine Nacht überstanden: Weg sichern und Haltekosten abziehen."""
+    n = (datetime.fromisoformat(tag) - datetime.fromisoformat(p["tag"])).days
+    k = round(abs(p["n"]) * p["ek"] * NACHT_ZINS * n, 2)
+    st["cash"] -= k
+    p.update(tag=tag, weg_alt=p.get("weg") or [[p["bar"], p["kurs"]]], nachtkosten=round(p.get("nachtkosten", 0) + k, 2), naechte=p.get("naechte", 0) + n)
 
 
 def waechter(st, Q, jetzt, nur=None, bis=None):
@@ -301,12 +332,18 @@ def waechter(st, Q, jetzt, nur=None, bis=None):
     for s, p in list(st["pos"].items()):
         if nur and s != nur:
             continue
-        v, tag = 1 if p["n"] > 0 else -1, boersenzeit(s, p["bar"])[0]
+        v = 1 if p["n"] > 0 else -1
+        p.setdefault("tag", boersenzeit(s, p["bar"])[0])
         for t, o, hoch, tief, c in Q.get(s) or []:
             if t <= p["geprueft"] or t + 60 > jetzt.timestamp() or (bis and t >= bis):
                 continue
             d, m = boersenzeit(s, t)
-            if d > tag or m >= schluss(s):
+            erlaubt = p.get("nacht") == p["tag"]  # Claude hat für den letzten Handelstag „behalten“ entschieden
+            if d > p["tag"]:
+                neuer_tag(st, p, d)
+            else:
+                erlaubt = True
+            if not erlaubt or (m >= schluss(s) and p.get("nacht") != d):
                 schliessen(st, s, o, t, Q, "tagesende", TEXT["tagesende"])
                 break
             schlecht, gut = (tief, hoch) if v > 0 else (hoch, tief)
@@ -319,7 +356,7 @@ def waechter(st, Q, jetzt, nur=None, bis=None):
             p["geprueft"] = t
         else:
             k = [b for b in Q.get(s) or [] if b[0] >= p["bar"]]
-            if k and not bis and boersenzeit(s, jetzt)[1] >= (17 * 60 + 50 if ist_de(s) else 16 * 60 + 5):  # verkürzter Handelstag oder Handelsstopp: letzter echter Kurs
+            if k and not bis and p.get("nacht") != p["tag"] and boersenzeit(s, jetzt)[1] >= (17 * 60 + 50 if ist_de(s) else 16 * 60 + 5):  # verkürzter Handelstag oder Handelsstopp: letzter echter Kurs
                 schliessen(st, s, k[-1][4], k[-1][0], Q, "tagesende", TEXT["tagesende"])
     boden = wert(st, Q) <= NOTBREMSE
     if not nur and st["pos"] and (boden or wert(st, Q) < ZWANG * brutto(st, Q)):
@@ -423,6 +460,16 @@ def meldung_kurz(m, Q, tech=None):
             "anstieg": m.get("serie"), "vermutung_von_kursfalke": {"richtung": m.get("richtung"), "tipp": m.get("tipp")}, "technik": (tech or {}).get(m["s"])}
 
 
+def abends(st, Q, jetzt):
+    """Positionen, bei denen jetzt ansteht: verkaufen oder über Nacht behalten?"""
+    out = []
+    for s, p in st["pos"].items():
+        tag, m = boersenzeit(s, jetzt)
+        if schluss(s) - ABEND_AB <= m < schluss(s) - ABEND_BIS and p.get("nacht") != tag and tag < st["ende"] and frisch(s, Q, jetzt) and not any(o["s"] == s for o in st["orders"]):
+            out.append(s)
+    return out
+
+
 def auftrag(st, kand, live, Q, jetzt, tech=None):
     eq = wert(st, Q)
     pos = []
@@ -430,12 +477,12 @@ def auftrag(st, kand, live, Q, jetzt, tech=None):
         k, v = letzter(s, Q) or p["kurs"], 1 if p["n"] > 0 else -1
         pos.append({"aktie": s, "firma": p["name"], "seite": p["seite"], "groesse_eur": round(abs(p["n"]) * aktuell(s, p, Q)), "ergebnis_eur": round((aktuell(s, p, Q) - p["ek"]) * p["n"], 2),
                     "ergebnis_pct": round((aktuell(s, p, Q) / p["ek"] - 1) * 100 * v, 2), "these": p["grund"], "seit": datetime.fromisoformat(p["auf"]).astimezone(BERLIN).strftime("%H:%M"),
-                    "abstand_stopp_pct": round((k / p["stopp"] - 1) * 100 * v, 1), "abstand_ziel_pct": round((p["ziel"] / k - 1) * 100 * v, 1), "technik": (tech or {}).get(s)})
+                    "abstand_stopp_pct": round((k / p["stopp"] - 1) * 100 * v, 1), "abstand_ziel_pct": round((p["ziel"] / k - 1) * 100 * v, 1), "naechte_gehalten": p.get("naechte", 0), "technik": (tech or {}).get(s)})
     w = woche(st, jetzt, eq)
     daten = {"challenge": {"start_eur": START, "ziel_eur": ZIEL, "bis": st["ende"], "handelstage_uebrig_mit_heute": len(handelstage(jetzt, st["ende"]))},
              "diese_woche": {"nummer": f"{w['nr']} von {WOCHEN}", "ziel_eur": WOCHENZIEL, "bisher_eur": w["ergebnis"], "fehlt_noch_eur": round(max(0.0, WOCHENZIEL - w["ergebnis"])), "handelstage_uebrig_mit_heute": len(w["rest"])},
              "alle_positionen_mal_depot": round(brutto(st, Q) / eq, 2) if eq > 0 else None, "zeit_berlin": jetzt.astimezone(BERLIN).strftime("%A %d.%m.%Y %H:%M"), "depotwert_eur": round(eq, 2), "groesster_betrag_bei_4_prozent_stopp_eur": round(min(hoechstens(st, Q, 0.04), eq * MAX_RISIKO / 0.04)) if eq > NOTBREMSE else 0, "noch_nicht_ausgefuehrte_orders": [o["s"] for o in st["orders"]],
-             "offene_positionen": pos, "marktlage": lage(live), "neue_meldungen": [meldung_kurz(m, Q, tech) for m in kand],
+             "offene_positionen": pos, "jetzt_entscheiden_ob_ueber_nacht": abends(st, Q, jetzt), "marktlage": lage(live), "neue_meldungen": [meldung_kurz(m, Q, tech) for m in kand],
              "dein_plan_fuer_heute": {k: p[k] for k in ("kurz", "ideen", "regeln")} if (p := plan(jetzt)) else None,
              "deine_lektionen": [{"text": l["text"], "belege": len(l["belege"])} for l in st["lektionen"]], "deine_bilanz": bilanz(st),
              "letzte_abschluesse": [{k: t[k] for k in ("id", "s", "seite", "typ", "titel", "pct", "pnl", "hebel", "markt_pct", "anlass")} for t in st["geschlossen"][-12:]]}
@@ -444,7 +491,12 @@ Grundlage sind nur die Daten unten. Die Nachrichten stammen aus der App Kursfalk
 
 So entscheidest du:
 - Beurteile jede neue Meldung: Was ist der Auslöser, wie belastbar ist die Quelle, und was davon steckt schon im Kurs ("seit_meldung_pct", Tagesbewegung)?
-- Du machst nur Daytrades: Alles wird am selben Tag vor Börsenschluss verkauft (Xetra 17:15, US 21:45 Berliner Zeit). Beurteile, was der Kurs noch HEUTE machen kann.
+- Der Normalfall ist ein Daytrade: Vor Börsenschluss wird verkauft (Xetra 17:15, US 21:45 Berliner Zeit). Beurteile zuerst, was der Kurs noch HEUTE machen kann.
+- Du darfst Aktien auch länger behalten, wenn das schlauer ist. Darüber entscheidest du kurz vor Börsenschluss, jeden Abend neu: Steht eine Aktie in "jetzt_entscheiden_ob_ueber_nacht",
+  antworte in "positionen" mit "halten" oder "schliessen". Ohne "halten" wird sie verkauft.
+  Halten lohnt sich nur, wenn der Auslöser belegt ist und voraussichtlich noch Tage nachwirkt. Halte nie, nur um einen Verlust nicht wahrhaben zu wollen. Im Zweifel verkaufen.
+  Nachts greift kein Stopp: Der Kurs kann morgens weit dahinter eröffnen, vor Wochenenden und Feiertagen erst recht. Deshalb erlaubt der Code über Nacht alle zusammen höchstens {NACHT_ANTEIL:.0f} × Depotwert
+  (Leerverkäufe allein weniger). Wer eine Aktie von Anfang an länger halten will, wählt den Betrag passend, sonst muss sie abends weg.
 - Das Wochenziel sind rund 7 % des Depots. Dafür reichen wenige gute Trades: Suche kräftige Bewegungen mit klarem Auslöser. Riskiere am Stopp normalerweise 2 bis 4 % des Depots, mehr nur bei außergewöhnlich starkem Auslöser.
 - Ist das Wochenziel erreicht, sichere es: nur noch sehr gute Ideen, kleiner. Liegst du zurück, bleib dran, aber hol es mit besseren Trades auf, nicht mit größeren Einsätzen. Es kommen weitere Wochen.
 - Es ist Spielgeld zum Lernen: Wer nie handelt, erreicht das Ziel nicht und lernt nichts. Spricht bei einer Meldung mehr dafür als dagegen,
@@ -462,7 +514,7 @@ So entscheidest du:
   setze die Idee mit den geplanten Beträgen um. Weichst du ab, sag im Grund warum. Ist sie nicht erfüllt: "lassen".
 - "technik" sind Kennzahlen aus echten Kursen. Der Auslöser ist immer die Nachricht, nie die Technik allein.
   "tagesschwankung_pct" ist verlässlich: So viel bewegt sich die Aktie an einem normalen Tag. Ein Stopp unter der Hälfte davon wird meist durch normales Zappeln ausgelöst.
-  Setze den Stopp passend dazu, bei wilden Aktien weiter weg und mit kleinerem Betrag, und wähle ein Ziel, das heute noch erreichbar ist ("heute_schon_gelaufen_mal_normal").
+  Setze den Stopp passend dazu, bei wilden Aktien weiter weg und mit kleinerem Betrag, und wähle ein Ziel, das in der geplanten Haltedauer erreichbar ist, bei Daytrades also heute ("heute_schon_gelaufen_mal_normal").
   Hochs, Tiefs und die ersten 30 Minuten helfen, Stopp und Einstieg zu platzieren. RSI und Durchschnittslinien sagten in einem Test über 2 Jahre die Richtung praktisch nicht voraus: nur ein schwacher Hinweis.
   Für Ideen aus deinem Plan bleiben Betrag, Stopp und Ziel wie geplant. Fehlt "technik", entscheide ohne sie.
 - Erfinde keine Fakten. Was nicht in den Daten steht, weißt du nicht.
@@ -474,9 +526,9 @@ Deine Order wird erst öffentlich angekündigt und danach zum nächsten Minutenk
 Daten:
 {json.dumps(daten, ensure_ascii=False)}
 
-Antworte NUR mit JSON, für jede neue Meldung genau ein Eintrag in "meldungen", für offene Positionen nur bei einer Änderung einer in "positionen":
+Antworte NUR mit JSON, für jede neue Meldung genau ein Eintrag in "meldungen", für offene Positionen nur bei einer Änderung oder der Entscheidung über Nacht einer in "positionen":
 {{"meldungen": [{{"id": "...", "aktion": "kaufen|short|lassen", "betrag_eur": 0, "stopp_pct": 0, "ziel_pct": 0, "grund": "1 bis 2 Sätze auf Deutsch"}}],
-"positionen": [{{"aktie": "...", "aktion": "schliessen|anpassen", "stopp_pct": 0, "grund": "1 Satz"}}],
+"positionen": [{{"aktie": "...", "aktion": "schliessen|anpassen|halten", "stopp_pct": 0, "grund": "1 Satz"}}],
 "gedanke": "1 bis 2 Sätze: wie du die Lage gerade siehst"}}
 stopp_pct, ziel_pct: positiver Abstand in Prozent."""
 
@@ -494,6 +546,11 @@ def anwenden(st, antwort, kand, Q, jetzt, tech=None):
         if e.get("aktion") == "schliessen" and not any(o["art"] == "zu" and o["s"] == s for o in st["orders"]):
             st["orders"].append({"art": "zu", "id": p["id"], "s": s, "name": p["name"], "seite": p["seite"], "z": iso(jetzt), "raus": None, "commit": None, "grund": basis["grund"]})
             eintrag(aktion="schliessen", ok=True, hinweis=None, **basis)
+        elif e.get("aktion") == "halten" and p.get("nacht") != boersenzeit(s, jetzt)[0] and not any(o["s"] == s for o in st["orders"]):
+            warum = nacht_pruefen(st, s, Q, jetzt)
+            if not warum:
+                p["nacht"], p["nacht_grund"] = boersenzeit(s, jetzt)[0], basis["grund"]
+            eintrag(aktion="halten", ok=not warum, hinweis=warum, k=letzter(s, Q), **basis)
         elif e.get("aktion") == "anpassen":
             sp, k, v = zahl(e.get("stopp_pct")), letzter(s, Q), 1 if p["n"] > 0 else -1
             if sp and k and sp > 0:
@@ -588,7 +645,8 @@ def durchgang(st, live, jetzt, kurse=yahoo, frage=frage_claude, tageskerzen=tech
     ziel_angleichen(st, jetzt)
     T = st["tag"]
     seit_runde = (jetzt - datetime.fromisoformat(st["runde"])).total_seconds() if st.get("runde") else 1e9
-    darf = T["ki"] < (KI_PRO_TAG - 1 if minute >= 15 * 60 + 30 else KI_VORMITTAG) and tag <= st["ende"] and tag not in FEIERTAGE
+    offen = tag <= st["ende"] and tag not in FEIERTAGE
+    darf = T["ki"] < (KI_PRO_TAG - 2 if minute >= 15 * 60 + 30 else KI_VORMITTAG) and offen  # eine Runde bleibt für den Abend, eine für den Rückblick
     kand = kandidaten(st, live, jetzt) if darf and seit_runde >= RUNDEN_ABSTAND else []
     Q = kurse(set(st["pos"]) | {o["s"] for o in st["orders"]} | {m["s"] for m in kand} | {e["s"] for e in faellig(st, jetzt)})
     if not Q.get("EURUSD=X") or not Q.get("^GSPC"):
@@ -601,13 +659,19 @@ def durchgang(st, live, jetzt, kurse=yahoo, frage=frage_claude, tageskerzen=tech
 
     handelbar = [m for m in kand if frisch(m["s"], Q, jetzt)]
     pruefen = any(frisch(s, Q, jetzt) and not any(o["s"] == s for o in st["orders"]) and boersenzeit(s, jetzt)[1] < schluss(s) - 15 for s in st["pos"])
-    if darf and (handelbar or (pruefen and seit_runde >= PRUEF_ABSTAND)):
+    A = T.setdefault("abend", {})  # Versuche je Aktie; der zweite nur, wenn der erste ausfiel
+    abend = [s for s in abends(st, Q, jetzt) if A.get(s, 0) < 2] if offen and T["ki"] < KI_PRO_TAG - (2 if minute < 20 * 60 else 1) else []
+    if abend or (darf and (handelbar or (pruefen and seit_runde >= PRUEF_ABSTAND))):
         T["ki"] += 1
+        for s in abend:
+            A[s] = A.get(s, 0) + 1
         st["runde"] = iso(jetzt)
         tech = technik_fuer({m["s"] for m in handelbar} | set(st["pos"]), Q, jetzt, tageskerzen)
         try:
             antwort = frage(auftrag(st, handelbar, live, Q, jetzt, tech))
             anwenden(st, antwort, handelbar, Q, datetime.now(timezone.utc) if frage is frage_claude else jetzt, tech)
+            for s in abend:
+                A[s] = 2
             wichtig = True
         except Exception as e:
             log(f"::warning::Entscheidung ausgefallen: {str(e)[:160]}")
@@ -629,10 +693,11 @@ def durchgang(st, live, jetzt, kurse=yahoo, frage=frage_claude, tageskerzen=tech
     st["hoch"], st["tief"] = max(st.get("hoch", START), st["wert"]), min(st.get("tief", START), st["wert"])
     for s, p in st["pos"].items():  # für die App: aktueller Kurs samt Uhrzeit und Weg seit dem Einstieg
         k = [x for x in Q.get(s) or [] if x[0] >= p["bar"]]
-        if k:
-            weg = [[x[0], x[4]] for x in k]
+        if k and boersenzeit(s, k[-1][0])[0] == p["tag"]:
+            alt = p.get("weg_alt") or []
+            weg = [[x[0], x[4]] for x in k if not alt or x[0] > alt[-1][0]]
             p["jetzt"] = {"kurs": k[-1][4], "z": zeit_iso(k[-1][0]), "eur": round((aktuell(s, p, Q) - p["ek"]) * p["n"], 2), "wert": round(abs(p["n"]) * aktuell(s, p, Q), 2)}
-            p["weg"] = [[p["bar"], p["kurs"]]] + weg[1::max(1, len(weg) // 60 + 1)] + ([weg[-1]] if len(weg) > 1 else [])
+            p["weg"] = (alt or [[p["bar"], p["kurs"]]]) + weg[0 if alt else 1::max(1, len(weg) // 60 + 1)] + ([weg[-1]] if len(weg) > 1 else [])
     if not st["pos"] and not st["orders"] and (tag > st["ende"] or (tag == st["ende"] and T.get("rueckblick"))):
         st["fertig"] = True
     grenze = iso(jetzt - timedelta(days=10))

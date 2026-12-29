@@ -54,6 +54,12 @@ def uhr(iso):
     return datetime.fromisoformat(iso).astimezone(T.BERLIN).strftime("%H:%M")
 
 
+def seit(auf, bezug):
+    """Uhrzeit, bei einem anderen Tag mit Datum davor."""
+    a, b = (datetime.fromisoformat(x).astimezone(T.BERLIN) for x in (auf, bezug))
+    return ("" if a.date() == b.date() else f"am {a:%d.%m.} ") + f"um {a:%H:%M} Uhr"
+
+
 def ereignisse(st):
     """(Schlüssel, Zeitpunkt, Titel, Text) für alles, was das Handy erfahren muss."""
     for o in st["orders"]:
@@ -69,10 +75,13 @@ def ereignisse(st):
                f"{z(p['n'], 2 if abs(p['n']) < 100 else 0)} Stück zu {preis(s, p['kurs'])}. Angekündigt um {uhr(p['angekuendigt'])} Uhr. Spielgeld.")
     for t in st["geschlossen"]:
         yield (f"{t['id']}:zu", t["zu"], f"{'Zurückgekauft' if t['seite'] == 'short' else 'Verkauft'}: {t['name']} {geld(t['pnl'])}",
-               f"{ANLASS.get(t['anlass'], t['anlass'])}, Kurs {preis(t['s'], t['kurs_zu'])}. Eröffnet um {uhr(t['auf'])} Uhr." + (f" Depot jetzt {z(st['wert'], 0)} €." if st.get("wert") else ""))
+               f"{ANLASS.get(t['anlass'], t['anlass'])}, Kurs {preis(t['s'], t['kurs_zu'])}. Eröffnet {seit(t['auf'], t['zu'])}." + (f" Depot jetzt {z(st['wert'], 0)} €." if st.get("wert") else ""))
     for e in st["entscheidungen"]:
         if e["aktion"] == "verfallen":
             yield f"{e['trade']}:weg", e["z"], f"Doch nicht gekauft: {e['name']}", e["grund"]
+
+        elif e["aktion"] == "halten" and e["ok"]:
+            yield f"{e['trade']}:nacht:{e['z']}", e["z"], f"Ich behalte über Nacht: {e['name']}", f"Kurs {preis(e['s'], e['k'])}. {e['grund']}"
 
         elif e["aktion"] == "anpassen":
             yield f"{e['trade']}:stopp:{e['z']}", e["z"], f"Stopp nachgezogen: {e['name']}", f"Von {preis(e['s'], e['alt'])} auf {preis(e['s'], e['neu'])}. {e['grund']}"
@@ -80,7 +89,7 @@ def ereignisse(st):
     if tag.get("rueckblick") and tag.get("wert") and st.get("wert"):
         T_ = [t for t in st["geschlossen"] if datetime.fromisoformat(t["zu"]).astimezone(T.BERLIN).strftime("%Y-%m-%d") == tag["datum"]]
         plus, w = st["wert"] - tag["wert"], T.woche(st, datetime.fromisoformat(st["stand"]))
-        yield (f"tag:{tag['datum']}", st["stand"], f"Tagesbilanz: {geld(plus)}", f"Depot {z(st['wert'], 0)} €. " + (f"{len(T_)} Trade{'s' if len(T_) != 1 else ''}, {sum(t['pnl'] > 0 for t in T_)} mit Gewinn." if T_ else "Heute kein Trade.")
+        yield (f"tag:{tag['datum']}", st["stand"], f"Tagesbilanz: {geld(plus)}", f"Depot {z(st['wert'], 0)} €. " + (f"Über Nacht: {', '.join(p['name'] for p in st['pos'].values())}. " if st["pos"] else "") + (f"{len(T_)} Trade{'s' if len(T_) != 1 else ''}, {sum(t['pnl'] > 0 for t in T_)} mit Gewinn." if T_ else "Heute kein Trade verkauft." if st["pos"] else "Heute kein Trade.")
                + f" Woche bisher {geld(w['ergebnis'])}, Ziel +{z(T.WOCHENZIEL, 0)} €.")
         if w["rest"] == [tag["datum"]]:  # letzter Handelstag der Woche
             yield (f"woche:{w['nr']}", st["stand"], f"Woche {w['nr']} von {T.WOCHEN}: {geld(w['ergebnis'])}",

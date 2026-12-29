@@ -136,6 +136,39 @@ lauf(x, [], {}, MO + 10 * MIN, Q(MO + 10 * MIN, bars={"AAA": {5: (90,) * 4}}))
 ok('"tagesschwankung_pct": 4.1' in r[0] and p["technik"] == w == x["geschlossen"][0]["technik"], "Kennzahlen stehen im Auftrag und am Trade")
 def netz_weg(s, tag): raise OSError("x")
 x = T.neu(MO); lauf(x, [M("AAA")], {"meldungen": [E("AAA")]}, tk=netz_weg); ok(len(x["orders"]) == 1 and x["orders"][0]["technik"] is None, "fehlt die Technik, wird trotzdem entschieden")
+# Über Nacht behalten
+AB = MO.replace(hour=21, minute=10); TAG = timedelta(days=1); HALT = {"positionen": [{"aktie": "AAA", "aktion": "halten", "grund": "Wirkt nach."}]}
+def abend(antwort=HALT, a="kaufen", betrag=2000, t=AB, **k):
+    x = offen(a=a, betrag_eur=betrag); x.update(k); r = lauf(x, [], antwort, t); return x, r
+x, r = abend(); ok(len(r) == 1 and '"jetzt_entscheiden_ob_ueber_nacht": ["AAA"]' in r[0] and x["pos"]["AAA"]["nacht"] == "2026-12-28", "kurz vor Schluss wird gefragt, behalten wird vermerkt")
+ok(not lauf(x, [], HALT, AB + 3 * MIN), "nur eine Abendrunde je Aktie")
+lauf(x, [], {}, AB.replace(minute=50)); lauf(x, [], {}, AB.replace(hour=22, minute=6)); ok(x["pos"] and not x["geschlossen"], "mit Entscheidung bleibt die Aktie über Nacht")
+c0 = x["cash"]; frueh = (MO + TAG).replace(hour=9, minute=0); lauf(x, [], {}, frueh, Q(AB.replace(hour=21, minute=59)) | {k: v for k, v in Q(frueh).items() if k in ("EURUSD=X", "^GSPC")})
+ok(x["pos"] and x["cash"] == c0 and x["tag"]["wert"] == x["wert"], "morgens vor der US-Börse passiert nichts")
+auf = (MO + TAG).replace(hour=15, minute=33); y = copy.deepcopy(x); w0 = x["pos"]["AAA"]["weg"]; lauf(y, [], {}, auf, Q(auf, 3, AAA=104.0)); p = y["pos"]["AAA"]
+ok(p["naechte"] == 1 and abs(c0 - y["cash"] - 2000 * .0002) < .011 and p["weg"][:len(w0)] == w0 and [k[0] for k in p["weg"]] == sorted(k[0] for k in p["weg"]), "nächster Tag: Haltekosten, Kursweg läuft lückenlos weiter")
+z = copy.deepcopy(y); t = AB + TAG; z["runde"] = T.iso(t); r = lauf(z, [], {"positionen": []}, t, Q(t, AAA=104.0)); lauf(z, [], {}, t.replace(minute=47), Q(t.replace(minute=47), AAA=104.0)); g = z["geschlossen"][0]
+ok(len(r) == 1 and g["anlass"] == "tagesende" and g["naechte"] == 1 and abs(z["cash"] - 3000 - g["pnl"]) < .03 and [k[0] for k in g["weg"]] == sorted(k[0] for k in g["weg"]), "zweiter Abend ohne neue Entscheidung: verkauft, Rechnung stimmt")
+y = copy.deepcopy(x); lauf(y, [], {}, auf, Q(auf, 3, AAA=80.0)); g = y["geschlossen"][0]; ok(g["anlass"] == "stopp" and g["kurs_zu"] == 80 and abs(y["cash"] - 3000 - g["pnl"]) < .03, "Kurssprung über Nacht: es zählt der echte, schlechtere Kurs")
+y, r = abend({"positionen": []}); lauf(y, [], {}, AB.replace(minute=47)); ok(len(r) == 1 and y["geschlossen"][0]["anlass"] == "tagesende", "ohne Entscheidung wird verkauft")
+y = offen(betrag_eur=2000); y["runde"] = T.iso(AB); T.durchgang(y, {"meldungen": [], "q": {}}, AB, lambda s: Q(AB), lambda p: 1 / 0, lambda s, tag: {}); lauf(y, [], {}, AB.replace(minute=47)); ok(not y["pos"], "Claude fällt aus: es wird verkauft")
+y, r = abend(betrag=6000); ok("nacht" not in y["pos"]["AAA"] and "Einfache" in y["entscheidungen"][-1]["hinweis"], "mit Hebel nicht über Nacht")
+y, r = abend(a="short", betrag=2900, cash=0); y = offen(a="short", betrag_eur=2300); y["cash"] -= 500; lauf(y, [], HALT, AB); ok("nacht" not in y["pos"]["AAA"] and "Untergrenze" in y["entscheidungen"][-1]["hinweis"], "Kurssprung könnte 1.500 € gefährden: nicht über Nacht")
+y, r = abend(t=MO + 62 * MIN); ok("nacht" not in y["pos"]["AAA"], "nachmittags gilt die Entscheidung noch nicht")
+y = offen(betrag_eur=2000); y["ende"] = "2026-12-28"; T.ziel_angleichen, zi = lambda *a: None, T.ziel_angleichen; r = lauf(y, [], HALT, AB); lauf(y, [], {}, AB.replace(minute=47)); T.ziel_angleichen = zi; ok(not y["pos"], "am letzten Tag bleibt nichts liegen")
+y = offen(betrag_eur=2000); y["tag"]["ki"] = 10; r = lauf(y, [M("BBB")], HALT, AB); ok(len(r) == 1 and y["tag"]["ki"] == 11, "für den Abend bleibt immer eine Runde übrig")
+FR = datetime(2026, 12, 31, 17, 0, tzinfo=T.BERLIN); y = copy.deepcopy(x); y["pos"]["AAA"].update(tag="2026-12-31", nacht="2026-12-31"); fe = datetime(2027, 1, 1, 22, 10, tzinfo=T.BERLIN); q = Q(FR.replace(hour=21, minute=59)); r = lauf(y, [], {}, fe, q)
+ok(y["pos"] and not r, "Feiertag: Aktie bleibt liegen, kein Verkauf zu alten Kursen"); mo = datetime(2027, 1, 4, 15, 33, tzinfo=T.BERLIN); lauf(y, [], {}, mo, Q(mo, 3)); ok(y["pos"]["AAA"]["naechte"] == 4, "Wochenende: vier Nächte gezählt")
+tief = 9e9
+for i in range(3000):  # behaltene Positionen springen alle zugleich um das angenommene Maß gegen mich
+    random_ = __import__("random"); random_.seed(i); y = T.neu(MO); y["cash"] = random_.uniform(1700, 4000); q = Q(AB); g0 = 0
+    for s in ("AAA", "BBB"):
+        v = random_.choice([1, -1]); k = T.letzter(s, q) / 1.25; n = random_.uniform(150, 3000) / k * v; y["cash"] -= n * k
+        y["pos"][s] = {"n": n, "ek": k, "bar": q[s][0][0], "seite": "long" if v > 0 else "short", "name": s, "typ": "deal", "titel": "", "url": None, "id": s, "kurs": k, "stopp": 1}
+    T.anwenden(y, {"positionen": [{"aktie": s, "aktion": "halten", "grund": ""} for s in ("AAA", "BBB")]}, [], q, AB)
+    w = T.wert(y, q) - sum(abs(p["n"]) * p["ek"] * T.NACHT_SPRUNG[p["seite"]] for p in y["pos"].values() if p.get("nacht")); 
+    if any(p.get("nacht") for p in y["pos"].values()): tief = min(tief, w)
+ok(1500 <= tief < 1600, f"3.000 Nächte mit Kurssprung gegen alle Positionen: tiefster Stand {tief:.0f} €")
 # Untergrenze 1.500 €
 def arm(c, **k): x = T.neu(MO); x["cash"] = float(c); x.update(k); return x
 x = arm(1640); lauf(x, [M("AAA")], {"meldungen": [E("AAA")]}); ok(not x["orders"] and "Untergrenze" in x["entscheidungen"][0]["hinweis"], "unter 1.650 € kein neuer Kauf")

@@ -89,7 +89,9 @@ details { border-top: 1px solid var(--linie); margin-top: 34px; } summary { padd
       <li><b>Nichts im Nachhinein:</b> Jeder Kauf wird zuerst mit Betrag, Stopp und Ziel auf GitHub veröffentlicht. Ausgeführt wird er erst danach, zum ersten echten Minutenkurs nach der Ankündigung. Der Beleg hängt an jedem Trade.</li>
       <li>Vor jedem Kauf bekommst du eine Mitteilung: was, für wie viel und warum. <b>Ohne zugestellte Mitteilung wird nicht gekauft.</b> Auch Kauf, Verkauf, geänderte Stopps und die Tagesbilanz werden gemeldet. Jede Mitteilung beginnt mit der Uhrzeit und der Trade-Nummer. Unter „Alle Mitteilungen“ steht hier derselbe Wortlaut.</li>
       <li>„Gekauft“ und „Verkauft“ kommen etwas nach der genannten Uhrzeit an, weil jede Minute erst abgeschlossen sein muss. Bei deutschen Aktien liefert Yahoo die Kurse rund 15 Minuten verspätet. Es zählt die Uhrzeit im Text.</li>
-      <li>Nur Daytrades: Xetra-Werte werden spätestens um 17:15 Uhr verkauft, US-Aktien um 21:45 Uhr. Nichts bleibt über Nacht.</li>
+      <li>Normalerweise wird noch am selben Tag verkauft: Xetra-Werte spätestens um 17:15 Uhr, US-Aktien um 21:45 Uhr.</li>
+      <li><b>Länger behalten:</b> Seit dem 29.12. darf Claude eine Aktie auch über Nacht halten. Das entscheidet und begründet Claude kurz vor Börsenschluss, jeden Abend neu, und du bekommst eine Mitteilung. Ohne diese Entscheidung wird verkauft.</li>
+      <li>Nachts greift kein Stopp, der Kurs kann morgens weit dahinter eröffnen. Deshalb bleibt über Nacht zusammen höchstens das Einfache des Depots, also ohne Hebel. Dazu kommen kleine Haltekosten von 0,02 % je Nacht.</li>
       <li><b>Untergrenze 1.500 €:</b> Käufe werden so begrenzt, dass selbst ein doppelt so großer Verlust wie am Stopp darüber bleibt. Fällt das Depot auf 1.650 €, wird alles verkauft. Nur ein extremer Kurssprung könnte das durchbrechen.</li>
       <li>Hebel ist erlaubt: höchstens 4 Positionen, zusammen höchstens das Fünffache des Depots. Am Stopp gehen je Trade höchstens rund 8 % des Depots verloren, bei Kurssprüngen kann es mehr sein.</li>
       <li>Kurse sind echte Minutenkurse von Yahoo Finance. Jede Order kostet 1 € und 0,2 % Spanne, wie bei einem Broker.</li>
@@ -159,6 +161,8 @@ const preis = (s, k) => k == null ? "–" : nf(k, Math.abs(k) < 5 ? 3 : 2) + (s.
 const faktor = (v) => nf(v, 1) + "-fach";
 const beleg = (c, t) => /^[0-9a-f]{40}$/.test(c || "") ? h("a", { href: `${REPO}/commit/${c}`, target: "_blank", rel: "noopener noreferrer" }, t) : t;
 const news = (t) => t.url && /^https:\/\//.test(t.url) ? h("a", { href: t.url, target: "_blank", rel: "noopener noreferrer" }, t.titel) : t.titel;
+const uhrTag = (z, bezug) => (berlinTag(z) === berlinTag(bezug) ? "" : wann(z, { day: "numeric", month: "numeric" }) + " ") + uhr(z);
+const naechte = (t) => t.naechte ? ` · ${t.naechte === 1 ? "eine Nacht" : t.naechte + " Nächte"} gehalten` : "";
 const schritt = (z, ...k) => h("li", {}, h("span", { class: "z" }, z), h("span", {}, ...k));
 function mini(t, s) {  // echte Minutenkurse vom Einstieg bis zum Ausstieg bzw. bis jetzt
   const w = t.weg || []; if (w.length < 2) return null;
@@ -168,7 +172,7 @@ function mini(t, s) {  // echte Minutenkurse vom Einstieg bis zum Ausstieg bzw. 
   b.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kursverlauf vom Einstieg bis ${t.zu ? "zum Ausstieg" : "jetzt"}"><line x1="6" x2="${W - 6}" y1="${y(w[0][1])}" y2="${y(w[0][1])}" stroke="var(--blass)" stroke-dasharray="2 5"/>
     <path d="${w.map((p, i) => (i ? "L" : "M") + x(p[0]).toFixed(1) + " " + y(p[1]).toFixed(1)).join("")}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>
     <circle cx="${x(t0)}" cy="${y(w[0][1])}" r="4.5" fill="var(--papier)" stroke="var(--tinte)" stroke-width="2"/><circle cx="${x(t1)}" cy="${y(e[1])}" r="4.5" fill="${c}"/>
-    <text x="6" y="${H - 5}">${uhr(t0 * 1000)} Einstieg</text><text x="${W - 6}" y="${H - 5}" text-anchor="end">${t.zu ? "Ausstieg" : "jetzt"} ${uhr(t1 * 1000)}</text></svg>`;
+    <text x="6" y="${H - 5}">${uhrTag(t0 * 1000, t1 * 1000)} Einstieg</text><text x="${W - 6}" y="${H - 5}" text-anchor="end">${t.zu ? "Ausstieg" : "jetzt"} ${uhr(t1 * 1000)}</text></svg>`;
   return b;
 }
 const anfang = (t, s, kauf) => [schritt(uhr(t.news), t.typ === "idee" ? "Eigene Recherche: " : "Meldung bei Kursfalke: ", news(t)),
@@ -182,9 +186,9 @@ const einstieg = (t, s) => schritt(uhr(t.auf), `${t.seite === "short" ? "Leerver
 function position([s, p]) {
   const j = p.jetzt || { kurs: p.kurs, eur: 0, wert: Math.abs(p.n) * p.ek, z: p.auf }, pct = (j.kurs / p.kurs - 1) * 100 * Math.sign(p.n), an = Math.max(0, Math.min(100, (j.kurs - p.stopp) / (p.ziel - p.stopp) * 100));
   return h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, p.name), h("span", { class: "z " + farbe(j.eur) }, mitVz(j.eur, 2, "€"))),
-    h("p", { class: "leise" }, `${p.seite === "short" ? "Short, setzt auf fallend" : "Long, setzt auf steigend"} · ${s} · ${eur(j.wert)} groß · ${mitVz(pct, 1, "%")}`),
+    h("p", { class: "leise" }, `${p.seite === "short" ? "Short, setzt auf fallend" : "Long, setzt auf steigend"} · ${s} · ${eur(j.wert)} groß · ${mitVz(pct, 1, "%")}${naechte(p)}`),
     h("div", { class: "spanne" }, h("i", { style: `left:${an}%` })), h("div", { class: "enden" }, h("span", {}, `Stopp ${preis(s, p.stopp)}`), h("span", {}, `${uhr(j.z)}: ${preis(s, j.kurs)}`), h("span", {}, `Ziel ${preis(s, p.ziel)}`)),
-    h("p", {}, p.grund), technik(p), mini(p, s), h("ul", { class: "ablauf" }, anfang(p, s, einstieg(p, s))));
+    h("p", {}, p.grund), p.nacht && p.nacht_grund ? h("p", {}, h("b", {}, "Über Nacht behalten: "), p.nacht_grund) : null, technik(p), mini(p, s), h("ul", { class: "ablauf" }, anfang(p, s, einstieg(p, s))));
 }
 const order = (o) => o.art === "zu"
   ? h("div", { class: "eintrag" }, h("b", {}, `${o.name}: Verkauf angekündigt`), h("p", {}, o.grund), h("p", { class: "leise" }, "Wird zum nächsten Minutenkurs verkauft."))
@@ -194,11 +198,11 @@ const ANLASS = { stopp: "Stopp erreicht, verkauft", ziel: "Ziel erreicht, verkau
 function eintrag(e) {
   if (e.zu) { const text = ANLASS[e.anlass] || e.anlass;
     return h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, e.name), h("span", { class: "z " + farbe(e.pnl) }, mitVz(e.pnl, 2, "€"))),
-      h("p", { class: "leise" }, `${wann(e.auf, { weekday: "short", day: "numeric", month: "numeric" })} · ${e.seite === "short" ? "Short" : "Long"} · ${e.s} · ${eur(e.einsatz)} groß · ${mitVz(e.pct, 1, "%")}${e.markt_pct != null ? ` (S&P 500 ${mitVz(e.markt_pct, 1, "%")})` : ""}`),
+      h("p", { class: "leise" }, `${wann(e.auf, { weekday: "short", day: "numeric", month: "numeric" })} · ${e.seite === "short" ? "Short" : "Long"} · ${e.s} · ${eur(e.einsatz)} groß · ${mitVz(e.pct, 1, "%")}${e.markt_pct != null ? ` (S&P 500 ${mitVz(e.markt_pct, 1, "%")})` : ""}${naechte(e)}`),
       h("p", {}, e.grund), technik(e), mini(e, e.s),
-      h("ul", { class: "ablauf" }, anfang(e, e.s, einstieg(e, e.s)), schritt(uhr(e.zu), beleg(e.commit_zu, e.seite === "short" ? text.replace("verkauft", "zurückgekauft") : text), ` zu ${preis(e.s, e.kurs_zu)}${e.anlass === "entscheidung" ? ". " + e.grund_zu : ""}${gemeldet(e, "zu")}`)),
+      h("ul", { class: "ablauf" }, anfang(e, e.s, einstieg(e, e.s)), schritt(uhrTag(e.zu, e.auf), beleg(e.commit_zu, e.seite === "short" ? text.replace("verkauft", "zurückgekauft") : text), ` zu ${preis(e.s, e.kurs_zu)}${e.anlass === "entscheidung" ? ". " + e.grund_zu : ""}${gemeldet(e, "zu")}`)),
       h("p", { class: "leise" }, `Kosten ${eur(e.kosten, 2)}, im Ergebnis schon abgezogen.`)); }
-  const was = e.aktion === "lassen" ? "ausgelassen" : e.aktion === "anpassen" ? "Stopp nachgezogen" : e.aktion === "verfallen" ? "Order verfallen" : (e.aktion === "short" ? "Short" : "Kauf") + " abgelehnt";
+  const was = e.aktion === "lassen" ? "ausgelassen" : e.aktion === "halten" ? (e.ok ? "über Nacht behalten" : "nicht über Nacht behalten") : e.aktion === "anpassen" ? "Stopp nachgezogen" : e.aktion === "verfallen" ? "Order verfallen" : (e.aktion === "short" ? "Short" : "Kauf") + " abgelehnt";
   return h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, `${e.name}: ${was}`), e.folge != null ? h("span", { class: "leise" }, `bis Tagesende ${mitVz(e.folge, 1, "%")}`) : null),
     h("p", { class: "leise" }, zeit(e.z), " · ", news(e) || ""), h("p", {}, e.grund),
     e.aktion === "anpassen" ? h("p", { class: "leise" }, `Stopp von ${preis(e.s, e.alt)} auf ${preis(e.s, e.neu)}.`) : !e.ok && e.hinweis ? h("p", { class: "leise" }, `Nicht ausgeführt: ${e.hinweis}.`) : null);
@@ -223,7 +227,7 @@ function tagesbilanz() {
     h("p", {}, `Von ${eur(x.vor)} auf ${eur(x.e)}, das sind `, h("b", { class: farbe(x.d) }, `${mitVz(x.d, 0, "€")} (${mitVz(x.d / x.vor * 100, 1, "%")})`), "."),
     h("div", { class: "zahlen" }, zelle("Gewinner", T.length ? `${gew} von ${T.length}` : "–"), zelle("S&P 500 am Tag", mitVz(x.m, 0, "€"), farbe(x.m)), zelle("Kosten", eur(kosten))),
     T.map((t) => h("div", { class: "eintrag" }, h("div", { class: "kopf" }, h("b", {}, t.name), h("span", { class: "z " + farbe(t.pnl) }, mitVz(t.pnl, 2, "€"))),
-      h("p", { class: "leise" }, `${uhr(t.auf)} bis ${uhr(t.zu)} · ${t.seite === "short" ? "Short" : "Long"} · ${preis(t.s, t.kurs)} → ${preis(t.s, t.kurs_zu)} · ${ANLASS[t.anlass] || t.anlass}`))),
+      h("p", { class: "leise" }, `${uhrTag(t.auf, t.zu)} bis ${uhr(t.zu)} · ${t.seite === "short" ? "Short" : "Long"} · ${preis(t.s, t.kurs)} → ${preis(t.s, t.kurs_zu)} · ${ANLASS[t.anlass] || t.anlass}`))),
     h("p", { class: "leise", style: "margin-top:12px" }, `${T.length ? "" : laeuft ? "Bisher kein Trade abgeschlossen. " : "Kein Trade an diesem Tag. "}${aus === 0 ? "Keine Meldung ausgelassen." : (aus === 1 ? "Eine Meldung" : aus + " Meldungen") + " geprüft und ausgelassen."}`),
     fazit ? h("div", { class: "gedanke" }, h("p", {}, fazit), h("p", { class: "leise" }, "Claudes Fazit zum Tag")) : laeuft ? h("p", { class: "leise" }, "Claudes Fazit kommt nach 22 Uhr.") : null);
 }
@@ -293,7 +297,7 @@ function auswertung() {
   function waehle(n) {
     i = (n + T.length) % T.length; const t = T[i]; tradewahl = t.id;
     text.replaceChildren(h("div", { class: "kopf" }, h("b", {}, t.name), h("span", { class: "z " + farbe(t.pnl) }, mitVz(t.pnl, 2, "€"))),
-      h("p", { class: "leise" }, `Trade ${i + 1} von ${T.length} · ${wann(t.zu, { weekday: "short" })} ${uhr(t.auf)} bis ${uhr(t.zu)} · ${t.seite === "short" ? "Short" : "Long"}`), h("p", { class: "leise" }, ANLASS[t.anlass] || t.anlass));
+      h("p", { class: "leise" }, `Trade ${i + 1} von ${T.length} · ${wann(t.zu, { weekday: "short" })} ${uhrTag(t.auf, t.zu)} bis ${uhr(t.zu)} · ${t.seite === "short" ? "Short" : "Long"}`), h("p", { class: "leise" }, ANLASS[t.anlass] || t.anlass));
     malen(); stufen();
   }
   treppe.addEventListener("click", (e) => { const k = e.target.getAttribute("data-i"); if (k != null) waehle(+k); });
@@ -317,7 +321,7 @@ function auswertung() {
 }
 
 function tagebuch() {
-  const gehandelt = D.geschlossen.concat(D.entscheidungen.filter((e) => ["anpassen", "verfallen"].includes(e.aktion) || (e.aktion !== "lassen" && !e.ok))), aus = D.entscheidungen.filter((e) => e.aktion === "lassen");
+  const gehandelt = D.geschlossen.concat(D.entscheidungen.filter((e) => ["anpassen", "verfallen", "halten"].includes(e.aktion) || (e.aktion !== "lassen" && !e.ok))), aus = D.entscheidungen.filter((e) => e.aktion === "lassen");
   const L = (sicht === "trades" ? gehandelt : aus).slice().sort((a, b) => (b.zu || b.z).localeCompare(a.zu || a.z));
   const knopf = (k, t) => h("button", { type: "button", "aria-pressed": String(sicht === k), on: () => { sicht = k; anzahl = 12; zeichnen(); } }, t);
   return [h("h2", {}, "Tagebuch"), h("div", { class: "wahl" }, knopf("trades", `Trades (${D.geschlossen.length})`), knopf("aus", `Ausgelassen (${aus.length})`)),

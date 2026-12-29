@@ -3,7 +3,8 @@ Claude handelt mit Spielgeld: seit 28.12.2026 mit 3.000 €. Ziel (vom Nutzer am
 - Entscheidungen nur aus Kursfalkes öffentlicher `live.json`. Yahoo liefert Ausführungskurse, Bewertung und die Kennzahlen in `technik.py` (vom Nutzer am 28.12.2026 gewünscht; Zusatzwissen, nie alleiniger Auslöser). Kursfalke wird nie verändert.
 - `trader.py`: Regeln, Ausführung, KI-Auftrag, Rückblick. `lauf.py`: Dauerlauf in GitHub Actions (`handel.yml`). `index.html`: die App.
 - Das Depot liegt auf dem Zweig `depot` (`depot.json`), jede Entscheidung ist ein Commit. Nie von Hand ändern, nie zurücksetzen.
-- Nur Daytrades. Nie im Nachhinein: Order erst per Commit veröffentlichen, dann zur ersten Minutenkerze danach ausführen (ausdrücklicher Wunsch des Nutzers). Kein Force-Push auf `depot`.
+- Normalfall Daytrade. Seit 29.12.2026 vom Nutzer erlaubt: länger behalten, wenn es schlauer ist. Aktion `halten` nur in der Abendrunde (40 bis 15 Min. vor Zwangsschluss), gilt je eine Nacht, sonst Verkauf; zusammen ≤ 1 × Depot, `nacht_pruefen` schützt die 1.500 €. Aktiensplits über Nacht erkennt der Code nicht.
+- Nie im Nachhinein: Order erst per Commit veröffentlichen, dann zur ersten Minutenkerze danach ausführen (ausdrücklicher Wunsch des Nutzers). Kein Force-Push auf `depot`.
 - Untergrenze (Vorgabe des Nutzers): Depot nie unter 1.500 €. `reserve`/`hoechstens` begrenzen Käufe, `NOTBREMSE` verkauft bei 1.650 € alles.
 - Während der Challenge keine Regeln lockern: das würde das Ergebnis verfälschen.
 - `plan.json`: vorab veröffentlichter Tagesplan mit gesicherten Kursfalke-Meldungen, gilt nur am `datum`. Bestehende Ideen nie ändern; neue nur als öffentlicher Nachtrag vor ihrer Prüfzeit (am 28.12.2026 vom Nutzer für UUUU, MU, RCL erlaubt). Web-Recherche dafür hat der Nutzer erlaubt.
