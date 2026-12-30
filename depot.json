@@ -2289,6 +2289,20 @@
    "grund": "Die Schlagzeile handelt von BlackBerry und Cyber-Aktien allgemein, ein eigener Auslöser für +15,8 % bei AvePoint ist nicht belegt. Der Kurs steht mit 22,48 $ direkt am Tageshoch von 22,50 $ und ist schon das 3,8-Fache eines normalen Tages gelaufen, genau solche späten Käufe gingen bei mir zuletzt schief; ein Short gegen diese Stärke ohne Umkehrsignal wäre ebenso geraten.",
    "trade": null,
    "k": 22.480600357055664
+  },
+  {
+   "z": "2026-12-30T19:01:05+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "SPCX",
+   "name": "SpaceX",
+   "typ": "buzz",
+   "titel": "SpaceX (SPCX): Reddit-Ansturm, Aktie −3,7 %, Ursache unklar",
+   "url": "https://www.reddit.com/search/?q=%24SPCX&sort=new",
+   "grund": "Der Auslöser ist nur ein unbestätigtes Gerücht plus allgemeine Tech-Schwäche, und mit -3,7 % ist die normale Tagesschwankung von 4,5 % weitgehend aufgebraucht. Der Kurs (148,86 $) liegt über dem Tagestief von 148,19 $, ein Short hier widerspräche meiner Lektion, und für einen Kauf fehlt ein Dementi oder anderer Grund zur Erholung.",
+   "trade": null,
+   "k": 148.86000061035156
   }
  ],
  "lektionen": [
@@ -3735,6 +3749,11 @@
    "2026-12-30T18:51:57+00:00",
    2809.44,
    2977.34
+  ],
+  [
+   "2026-12-30T19:00:59+00:00",
+   2809.44,
+   2975.74
   ]
  ],
  "gesehen": {
@@ -3802,17 +3821,18 @@
   "2026-12-30-ASTS-0": "2026-12-30T15:55:15+00:00",
   "2026-12-30-MAAS-1": "2026-12-30T17:02:44+00:00",
   "2026-12-30-RGC-1": "2026-12-30T17:36:38+00:00",
-  "2026-12-30-AVPT-1": "2026-12-30T18:24:53+00:00"
+  "2026-12-30-AVPT-1": "2026-12-30T18:24:53+00:00",
+  "2026-12-30-buzz-SPCX-f0f672": "2026-12-30T19:01:05+00:00"
  },
  "tag": {
   "datum": "2026-12-30",
-  "ki": 7,
+  "ki": 8,
   "wert": 2866.51,
   "abend": {}
  },
  "nr": 5,
  "spx_start": 6959.423757860113,
- "stand": "2026-12-30T18:54:57+00:00",
+ "stand": "2026-12-30T19:00:59+00:00",
  "wert": 2809.44,
  "brutto": 0,
  "hoch": 3005.8,
@@ -3838,10 +3858,10 @@
   "T5:auf": "2026-12-30T14:38:05+00:00",
   "T5:zu": "2026-12-30T16:08:25+00:00"
  },
- "runde": "2026-12-30T18:24:47+00:00",
+ "runde": "2026-12-30T19:00:59+00:00",
  "gedanke": {
-  "z": "2026-12-30T18:24:53+00:00",
-  "text": "Ich liege diese Woche 190,56 € hinten, und der S&P 500 fällt um 0,9 % bei steigendem VIX, da laufe ich keinem Anstieg ohne belegten Auslöser hinterher. Ich warte auf eine Meldung mit eigenem, klarem Auslöser und Platz bis zum Ziel, statt den Rückstand mit einem erzwungenen Trade aufholen zu wollen."
+  "z": "2026-12-30T19:01:05+00:00",
+  "text": "Der Markt ist schwach (S&P 500 -1 %, VIX +7,5 %), aber die einzige neue Meldung liefert keinen belegten Auslöser, und bis zum Verkaufsschluss um 21:45 bleibt wenig Zeit. Ich liege 391 € hinter dem Wochenziel, hole das aber nicht mit einem erzwungenen Trade auf, sondern warte auf eine Idee mit klarer Nachricht."
  },
  "push_ok": true,
  "protokoll": [
