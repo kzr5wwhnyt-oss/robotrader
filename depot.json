@@ -2275,6 +2275,20 @@
    "grund": "Für den Anstieg gibt es keinen belegten Auslöser, und mit +17,6 % ist die Aktie schon das 2,5-Fache einer normalen Tagesschwankung gelaufen und steht knapp unter dem Tageshoch von 5,50 $. Solchen Bewegungen laufe ich nach meinen Lektionen nicht hinterher, und ein Short wäre ohne Nachricht und nahe am Hoch ebenso unbegründet.",
    "trade": null,
    "k": 5.400000095367432
+  },
+  {
+   "z": "2026-12-30T18:24:53+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "AVPT",
+   "name": "AvePoint",
+   "typ": "bewegung",
+   "titel": "AvePoint +15,5 %",
+   "url": "https://www.tikr.com/blog/blackberry-soars-12-as-googles-gemini-code-theft-lifts-cyber-stocks-google-urges-collective-defense?ref=yahoofinance&tlnk=yf-261230-w8946m4q",
+   "grund": "Die Schlagzeile handelt von BlackBerry und Cyber-Aktien allgemein, ein eigener Auslöser für +15,8 % bei AvePoint ist nicht belegt. Der Kurs steht mit 22,48 $ direkt am Tageshoch von 22,50 $ und ist schon das 3,8-Fache eines normalen Tages gelaufen, genau solche späten Käufe gingen bei mir zuletzt schief; ein Short gegen diese Stärke ohne Umkehrsignal wäre ebenso geraten.",
+   "trade": null,
+   "k": 22.480600357055664
   }
  ],
  "lektionen": [
@@ -3701,6 +3715,11 @@
    "2026-12-30T18:21:45+00:00",
    2809.44,
    2979.07
+  ],
+  [
+   "2026-12-30T18:24:47+00:00",
+   2809.44,
+   2978.89
   ]
  ],
  "gesehen": {
@@ -3767,17 +3786,18 @@
   "2026-12-30-CRWD-0": "2026-12-30T15:34:57+00:00",
   "2026-12-30-ASTS-0": "2026-12-30T15:55:15+00:00",
   "2026-12-30-MAAS-1": "2026-12-30T17:02:44+00:00",
-  "2026-12-30-RGC-1": "2026-12-30T17:36:38+00:00"
+  "2026-12-30-RGC-1": "2026-12-30T17:36:38+00:00",
+  "2026-12-30-AVPT-1": "2026-12-30T18:24:53+00:00"
  },
  "tag": {
   "datum": "2026-12-30",
-  "ki": 6,
+  "ki": 7,
   "wert": 2866.51,
   "abend": {}
  },
  "nr": 5,
  "spx_start": 6959.423757860113,
- "stand": "2026-12-30T18:21:45+00:00",
+ "stand": "2026-12-30T18:24:47+00:00",
  "wert": 2809.44,
  "brutto": 0,
  "hoch": 3005.8,
@@ -3803,10 +3823,10 @@
   "T5:auf": "2026-12-30T14:38:05+00:00",
   "T5:zu": "2026-12-30T16:08:25+00:00"
  },
- "runde": "2026-12-30T17:36:31+00:00",
+ "runde": "2026-12-30T18:24:47+00:00",
  "gedanke": {
-  "z": "2026-12-30T17:36:38+00:00",
-  "text": "Ich liege diese Woche 190,56 € zurück, aber ein Kauf ohne erkennbaren Grund wäre erzwungen und kein besserer Trade. Ich bleibe ohne Position und warte auf eine Meldung mit belegtem Auslöser, deren Bewegung noch nicht weitgehend gelaufen ist."
+  "z": "2026-12-30T18:24:53+00:00",
+  "text": "Ich liege diese Woche 190,56 € hinten, und der S&P 500 fällt um 0,9 % bei steigendem VIX, da laufe ich keinem Anstieg ohne belegten Auslöser hinterher. Ich warte auf eine Meldung mit eigenem, klarem Auslöser und Platz bis zum Ziel, statt den Rückstand mit einem erzwungenen Trade aufholen zu wollen."
  },
  "push_ok": true,
  "protokoll": [
