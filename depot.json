@@ -2261,6 +2261,20 @@
    "grund": "Die Platzierung zu 12,89 $ ist als Belastung bekannt und der Kurs liegt mit 10,21 $ schon rund 21 % darunter, ein neuer Auslöser für heute fehlt. Ein Short käme nach -15,4 % nur knapp 2 % über dem Tagestief, und bei 20,9 % Tagesschwankung wäre selbst der maximale Stopp von 15 % noch im normalen Zappeln; für einen Kauf gibt es keinen Grund.",
    "trade": null,
    "k": 10.210000038146973
+  },
+  {
+   "z": "2026-12-30T17:36:38+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "RGC",
+   "name": "Regencell Bioscience Limited",
+   "typ": "bewegung",
+   "titel": "Regencell Bioscience Limited +16,4 %",
+   "url": null,
+   "grund": "Für den Anstieg gibt es keinen belegten Auslöser, und mit +17,6 % ist die Aktie schon das 2,5-Fache einer normalen Tagesschwankung gelaufen und steht knapp unter dem Tageshoch von 5,50 $. Solchen Bewegungen laufe ich nach meinen Lektionen nicht hinterher, und ein Short wäre ohne Nachricht und nahe am Hoch ebenso unbegründet.",
+   "trade": null,
+   "k": 5.400000095367432
   }
  ],
  "lektionen": [
@@ -3652,6 +3666,16 @@
    "2026-12-30T17:20:48+00:00",
    2809.44,
    2987.91
+  ],
+  [
+   "2026-12-30T17:30:30+00:00",
+   2809.44,
+   2986.7
+  ],
+  [
+   "2026-12-30T17:36:31+00:00",
+   2809.44,
+   2986.48
   ]
  ],
  "gesehen": {
@@ -3717,17 +3741,18 @@
   "2026-12-30-NWCL-2": "2026-12-30T15:34:57+00:00",
   "2026-12-30-CRWD-0": "2026-12-30T15:34:57+00:00",
   "2026-12-30-ASTS-0": "2026-12-30T15:55:15+00:00",
-  "2026-12-30-MAAS-1": "2026-12-30T17:02:44+00:00"
+  "2026-12-30-MAAS-1": "2026-12-30T17:02:44+00:00",
+  "2026-12-30-RGC-1": "2026-12-30T17:36:38+00:00"
  },
  "tag": {
   "datum": "2026-12-30",
-  "ki": 5,
+  "ki": 6,
   "wert": 2866.51,
   "abend": {}
  },
  "nr": 5,
  "spx_start": 6959.423757860113,
- "stand": "2026-12-30T17:24:27+00:00",
+ "stand": "2026-12-30T17:36:31+00:00",
  "wert": 2809.44,
  "brutto": 0,
  "hoch": 3005.8,
@@ -3753,10 +3778,10 @@
   "T5:auf": "2026-12-30T14:38:05+00:00",
   "T5:zu": "2026-12-30T16:08:25+00:00"
  },
- "runde": "2026-12-30T17:02:38+00:00",
+ "runde": "2026-12-30T17:36:31+00:00",
  "gedanke": {
-  "z": "2026-12-30T17:02:44+00:00",
-  "text": "Nach fünf Verlusttrades und mit 391 € Rückstand bei zwei Handelstagen erzwinge ich nichts, sondern warte auf eine Meldung mit belegtem, frischem Auslöser und sinnvoll platzierbarem Stopp. Der US-Markt ist mit -0,6 % leicht schwach, bis 21:45 Uhr bleibt aber noch Zeit für eine bessere Idee."
+  "z": "2026-12-30T17:36:38+00:00",
+  "text": "Ich liege diese Woche 190,56 € zurück, aber ein Kauf ohne erkennbaren Grund wäre erzwungen und kein besserer Trade. Ich bleibe ohne Position und warte auf eine Meldung mit belegtem Auslöser, deren Bewegung noch nicht weitgehend gelaufen ist."
  },
  "push_ok": true,
  "protokoll": [
