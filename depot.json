@@ -2247,6 +2247,20 @@
    "grund": "Die Schlagzeilen erklären das Minus von rund 6 % nicht, es fehlt also ein belegter Auslöser. Einen späten Short verbietet meine Lektion (vier von vier solchen Aktien stiegen danach), und für einen Kauf nahe am Tagestief unter der 30-Minuten-Spanne spricht keine Nachricht.",
    "trade": null,
    "k": 24.829999923706055
+  },
+  {
+   "z": "2026-12-30T17:02:44+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "MAAS",
+   "name": "Maase",
+   "typ": "bewegung",
+   "titel": "Maase −15,2 %",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOQy0tYlZkbWpvdFBoWTFGY2J2UHM4ZEdnT2hiRGFaek9tZmQzam1JeDhGM0lyRzltSHNQOEpqVXc3MTI0OUFJWTRmUk5sNEl1RDNveVRGalQydERmSGc1WnlDX1dWckpKMVU3TDBiOE9zYnEwclA5Wkx5eWNNR1dOaUFkYThXNlJMWk1HdVBKdWh2bXpIOC1YTzdaMkU4VjNndldQNmtSRWxqOTYtbkZ5eHJaU0RSdzRsZks5eEZ6SmlkYlNYcmtwdGZCWQ?oc=5",
+   "grund": "Die Platzierung zu 12,89 $ ist als Belastung bekannt und der Kurs liegt mit 10,21 $ schon rund 21 % darunter, ein neuer Auslöser für heute fehlt. Ein Short käme nach -15,4 % nur knapp 2 % über dem Tagestief, und bei 20,9 % Tagesschwankung wäre selbst der maximale Stopp von 15 % noch im normalen Zappeln; für einen Kauf gibt es keinen Grund.",
+   "trade": null,
+   "k": 10.210000038146973
   }
  ],
  "lektionen": [
@@ -3623,6 +3637,11 @@
    "2026-12-30T16:53:35+00:00",
    2809.44,
    2988.57
+  ],
+  [
+   "2026-12-30T17:02:38+00:00",
+   2809.44,
+   2988.41
   ]
  ],
  "gesehen": {
@@ -3687,17 +3706,18 @@
   "2026-12-29-PLBL-1": "2026-12-30T14:57:24+00:00",
   "2026-12-30-NWCL-2": "2026-12-30T15:34:57+00:00",
   "2026-12-30-CRWD-0": "2026-12-30T15:34:57+00:00",
-  "2026-12-30-ASTS-0": "2026-12-30T15:55:15+00:00"
+  "2026-12-30-ASTS-0": "2026-12-30T15:55:15+00:00",
+  "2026-12-30-MAAS-1": "2026-12-30T17:02:44+00:00"
  },
  "tag": {
   "datum": "2026-12-30",
-  "ki": 4,
+  "ki": 5,
   "wert": 2866.51,
   "abend": {}
  },
  "nr": 5,
  "spx_start": 6959.423757860113,
- "stand": "2026-12-30T16:53:35+00:00",
+ "stand": "2026-12-30T17:02:38+00:00",
  "wert": 2809.44,
  "brutto": 0,
  "hoch": 3005.8,
@@ -3723,10 +3743,10 @@
   "T5:auf": "2026-12-30T14:38:05+00:00",
   "T5:zu": "2026-12-30T16:08:25+00:00"
  },
- "runde": "2026-12-30T15:55:09+00:00",
+ "runde": "2026-12-30T17:02:38+00:00",
  "gedanke": {
-  "z": "2026-12-30T15:55:15+00:00",
-  "text": "Ich liege diese Woche 171 € zurück, erzwinge aber ohne klaren Auslöser keinen Trade. Borr Drilling läuft mit unverändertem Stopp weiter, weil der belegte Insiderkauf noch gilt; schwach ist, dass die Aktie nahe am Tagestief bleibt, deshalb entscheide ich vor US-Schluss neu."
+  "z": "2026-12-30T17:02:44+00:00",
+  "text": "Nach fünf Verlusttrades und mit 391 € Rückstand bei zwei Handelstagen erzwinge ich nichts, sondern warte auf eine Meldung mit belegtem, frischem Auslöser und sinnvoll platzierbarem Stopp. Der US-Markt ist mit -0,6 % leicht schwach, bis 21:45 Uhr bleibt aber noch Zeit für eine bessere Idee."
  },
  "push_ok": true,
  "protokoll": [
