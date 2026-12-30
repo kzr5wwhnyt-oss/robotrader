@@ -38,16 +38,16 @@
    "auf": "2026-12-30T14:38:00+00:00",
    "tag": "2026-12-30",
    "bar": 1798641480,
-   "geprueft": 1798645740,
+   "geprueft": 1798646040,
    "hebel": 0.42,
    "stopp": 4.5597,
    "ziel": 5.0371,
    "spx": 7394.080078125,
    "jetzt": {
-    "kurs": 4.629199981689453,
-    "z": "2026-12-30T15:50:00+00:00",
-    "eur": -36.4,
-    "wert": 1163.6
+    "kurs": 4.625,
+    "z": "2026-12-30T15:54:00+00:00",
+    "eur": -36.84,
+    "wert": 1163.16
    },
    "weg": [
     [
@@ -199,8 +199,16 @@
      4.625
     ],
     [
-     1798645800,
-     4.629199981689453
+     1798645860,
+     4.625
+    ],
+    [
+     1798645980,
+     4.6178998947143555
+    ],
+    [
+     1798646040,
+     4.625
     ]
    ]
   }
@@ -2205,6 +2213,20 @@
    "grund": "Der Auslöser (Gemini-Datenleck bei Alphabet) stützt die ganze Branche, ist aber keine eigene Nachricht von CrowdStrike, und der CEO hat im Dezember für 61 Mio. $ Aktien verkauft. Mit 6 % Plus steht der Kurs 0,2 % unter dem Tageshoch und hat schon mehr als eine normale Tagesschwankung hinter sich, genau solche Käufe gingen bei mir zuletzt schief.",
    "trade": null,
    "k": 278.8900146484375
+  },
+  {
+   "z": "2026-12-30T15:55:15+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "ASTS",
+   "name": "AST SpaceMobile, Inc.",
+   "typ": "unser",
+   "titel": "AST SpaceMobile, Inc, −6,3 %",
+   "url": "https://finance.yahoo.com/technology/articles/why-ast-spacemobile-asts-central-180606924.html",
+   "grund": "Die Schlagzeilen erklären das Minus von rund 6 % nicht, es fehlt also ein belegter Auslöser. Einen späten Short verbietet meine Lektion (vier von vier solchen Aktien stiegen danach), und für einen Kauf nahe am Tagestief unter der 30-Minuten-Spanne spricht keine Nachricht.",
+   "trade": null,
+   "k": 24.829999923706055
   }
  ],
  "lektionen": [
@@ -3536,6 +3558,16 @@
    "2026-12-30T15:44:02+00:00",
    2824.9,
    2989.35
+  ],
+  [
+   "2026-12-30T15:53:09+00:00",
+   2828.55,
+   2991.59
+  ],
+  [
+   "2026-12-30T15:55:09+00:00",
+   2828.67,
+   2991.29
   ]
  ],
  "gesehen": {
@@ -3599,19 +3631,20 @@
   "2026-12-29-ALAB-0": "2026-12-30T14:57:24+00:00",
   "2026-12-29-PLBL-1": "2026-12-30T14:57:24+00:00",
   "2026-12-30-NWCL-2": "2026-12-30T15:34:57+00:00",
-  "2026-12-30-CRWD-0": "2026-12-30T15:34:57+00:00"
+  "2026-12-30-CRWD-0": "2026-12-30T15:34:57+00:00",
+  "2026-12-30-ASTS-0": "2026-12-30T15:55:15+00:00"
  },
  "tag": {
   "datum": "2026-12-30",
-  "ki": 3,
+  "ki": 4,
   "wert": 2866.51,
   "abend": {}
  },
  "nr": 5,
  "spx_start": 6959.423757860113,
- "stand": "2026-12-30T15:50:06+00:00",
- "wert": 2829.11,
- "brutto": 1163.6,
+ "stand": "2026-12-30T15:55:09+00:00",
+ "wert": 2828.67,
+ "brutto": 1163.16,
  "hoch": 3005.8,
  "tief": 2823.89,
  "gemeldet": {
@@ -3634,10 +3667,10 @@
   "T5:an": "2026-12-30T14:37:03+00:00",
   "T5:auf": "2026-12-30T14:38:05+00:00"
  },
- "runde": "2026-12-30T15:34:49+00:00",
+ "runde": "2026-12-30T15:55:09+00:00",
  "gedanke": {
-  "z": "2026-12-30T15:34:57+00:00",
-  "text": "Beide Meldungen zeigen schon gelaufene Anstiege nahe am Tageshoch, denen ich trotz Wochenrückstand nicht hinterherlaufe. Borr Drilling bleibt mit unverändertem Stopp offen, weil der belegte Insiderkauf weiter gilt, auch wenn die Aktie bisher schwach ist."
+  "z": "2026-12-30T15:55:15+00:00",
+  "text": "Ich liege diese Woche 171 € zurück, erzwinge aber ohne klaren Auslöser keinen Trade. Borr Drilling läuft mit unverändertem Stopp weiter, weil der belegte Insiderkauf noch gilt; schwach ist, dass die Aktie nahe am Tagestief bleibt, deshalb entscheide ich vor US-Schluss neu."
  },
  "push_ok": true,
  "protokoll": [
