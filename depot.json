@@ -2450,6 +2450,160 @@
    "grund": "Der Insiderkauf ist klein, die Funktion des Käufers unklar, und der Kurs steht mit -2,0 % genau am Tagestief. Ohne sichtbare Käufer steige ich nach der Erfahrung mit Borr Drilling nicht ein.",
    "trade": null,
    "k": 14.5
+  },
+  {
+   "z": "2026-12-31T14:57:08+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "HBM",
+   "name": "Hudbay Minerals",
+   "typ": "frueh",
+   "titel": "Frühsignal: Hudbay Minerals +12 %: Kupferpreis zieht nach US-Zollentscheid an",
+   "url": "https://finance.yahoo.com/markets/commodities/articles/chinese-copper-stocks-surge-u-060250308.html",
+   "grund": "Der Auslöser (Zollentscheid, Kupferpreis) ist belegt, aber mit +10,9 % ist rund das Dreifache einer normalen Tagesschwankung schon im Kurs. Seit der Meldung bröckelt die Aktie um 1,1 % und liegt näher am Tagestief als am Hoch, also fehlen gerade die Käufer.",
+   "trade": null,
+   "k": 20.058500289916992
+  },
+  {
+   "z": "2026-12-31T14:57:08+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "XXI",
+   "name": "Twenty One Capital",
+   "typ": "frueh",
+   "titel": "Frühsignal: Twenty One Capital +9 %: Kein klarer Auslöser erkennbar",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5jT3I2Y2xUS2FuVWZRRjdsUzhqc2w5dXEtRWtUTmlhNVdRSGVDdGVoVDdabGtVS0RTSzVCZ3BEdXhXbS1WSkF4aU43M0tNbG1SWFNUTWZMR0ktOU5CTHdR?oc=5",
+   "grund": "Die Schlagzeilen betreffen gar nicht diese Firma, ein Auslöser fehlt. Seit der Meldung fällt der Kurs um 1,6 %.",
+   "trade": null,
+   "k": 4.420000076293945
+  },
+  {
+   "z": "2026-12-31T14:57:08+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "PURR",
+   "name": "Hyperliquid Strategies",
+   "typ": "frueh",
+   "titel": "Frühsignal: Hyperliquid Strategies +7 %: Anstieg trotz Gerichtsrisiko",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/hyperliquid-purr-takes-massive-hit-021858227.html",
+   "grund": "Die einzige Nachricht ist negativ, der Anstieg wirkt wie eine bloße Erholung. Der Kurs liegt schon 2,2 % unter der Meldung und fast am Tagestief.",
+   "trade": null,
+   "k": 8.029999732971191
+  },
+  {
+   "z": "2026-12-31T14:57:08+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "KC",
+   "name": "Kingsoft Cloud Limited",
+   "typ": "frueh",
+   "titel": "Frühsignal: Kingsoft Cloud +7 %: Großaktionär stockt auf rund 32 % auf",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNdkpGdi1QX0ZUWFlTNWdSOEFNR2M5OXRlMmE4akhIZjFVWWtBVmZVcGlQMUVZZmoxMjRrbEFRWUFFTDgycnR5Y2NINmZ1c2hvNVlrandLUmJ1RUtDOWZpWHNaVE5JYUZVbHI1bnYxNmU3WXRvcW1nMVVPY2ZHdTZyMEZaZlJBR3dEY0pr?oc=5",
+   "grund": "Die Aufstockung auf rund 32 % ist belegt, aber ohne Angaben zu Preis und Umfang ein schwacher Auslöser für heute. Nach +6,2 % notiert die Aktie knapp über dem Tagestief, ein Kauf hätte noch keine Bestätigung.",
+   "trade": null,
+   "k": 6.724999904632568
+  },
+  {
+   "z": "2026-12-31T14:57:08+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "HYMC",
+   "name": "Hycroft Mining",
+   "typ": "frueh",
+   "titel": "Frühsignal: Hycroft Mining +7 %: Anstieg trotz schwächerem Goldpreis",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPbW10cWtfaXEwb3V5ZzlheXdNa3ZqMTdOdUtzV2s0S3o2UWhVU0VNWWZVcVFiVmt6OFBHMy13U2FmaWlRNTZ6ZTluTmtRV1UyYU52R0JpTFpObnkzUTdSRDlIeEhjT0ZjUVE2YV9iTnVQTFJBMzRWNmN0VlJaQUx0QnNyVFBsR25hZXlOOEpOdDRSVXA2VURTMlNwTE0wU3hBTEhN?oc=5",
+   "grund": "Es gibt keinen positiven Auslöser, die Schlagzeilen zu Gold und zur Bewertung sind negativ. Für einen Short fehlt ebenfalls ein frischer Grund, denn die Aktie steigt gegen diese Nachrichten.",
+   "trade": null,
+   "k": 16.649999618530273
+  },
+  {
+   "z": "2026-12-31T14:57:08+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "FCX",
+   "name": "Freeport-McMoRan",
+   "typ": "bewegung",
+   "titel": "Freeport-McMoRan: US-Zollentscheidung hebt Kupferpreis",
+   "url": "https://247wallst.com/investing/2026/12/31/trumps-tariff-flipped-coppers-whole-year-in-one-night/",
+   "grund": "Das ist die beste Idee der Runde: Der Auslöser ist belegt, und die Aktie hält sich als einziger Kupferwert über dem Meldungskurs. Nach +13,2 %, etwa vier normalen Tagesschwankungen, kaufe ich laut meiner Lektion aber nicht 1,5 % unter dem Tageshoch; interessant wird sie erst bei einem klaren Ausbruch über 57,50 $ oder einem Rücksetzer, der über 55,50 $ dreht.",
+   "trade": null,
+   "k": 56.650001525878906
+  },
+  {
+   "z": "2026-12-31T14:57:08+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "TGB",
+   "name": "Trekor Metals Limited",
+   "typ": "bewegung",
+   "titel": "Trekor Metals: Starker Sprung, Auslöser unklar",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBEaTlmNUZUN3FVYjJWMUtxVmtkbXhSck8yUEhrQ1hiNjBZVG9lem12Z3BJc0c5WjNRZjVJUlBURS1CQmFoazhIOXRoZVJ5MkN5eUZ6d053?oc=5",
+   "grund": "Nach +23,7 % ohne belegte Nachricht ist das Rückschlagrisiko hoch. Ein Zusammenhang mit dem Kupferpreis wäre nur vermutet, und das zählt für mich als fehlender Auslöser.",
+   "trade": null,
+   "k": 7.164999961853027
+  },
+  {
+   "z": "2026-12-31T14:57:08+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "SCCO",
+   "name": "Southern Copper",
+   "typ": "bewegung",
+   "titel": "Southern Copper: Kupfer-Zollentscheidung treibt Aktie an",
+   "url": "https://finance.yahoo.com/markets/commodities/articles/chinese-copper-stocks-surge-u-060250308.html",
+   "grund": "Gleicher Auslöser wie bei Freeport, aber deutlich schwächer: 2,2 % unter der Meldung und praktisch am Tagestief. Ein Short gegen den belegten Kupfer-Impuls überzeugt mich auch nicht.",
+   "trade": null,
+   "k": 147.14950561523438
+  },
+  {
+   "z": "2026-12-31T14:57:08+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "MSTR",
+   "name": "Strategy",
+   "typ": "frueh",
+   "titel": "Frühsignal: Strategy: Sprung ohne klaren Auslöser, Schuldenthema bleibt",
+   "url": "https://finance.yahoo.com/markets/article/bitcoin-is-headed-for-its-first-back-to-back-losing-years-ever--the-depths-of-despair-182345963.html",
+   "grund": "Bitcoin steigt nur um 1,3 %, das erklärt +6,7 % kaum, und die Schlagzeilen zu den Schulden sind negativ. Ohne belegten Auslöser kein Trade.",
+   "trade": null,
+   "k": 66.62000274658203
+  },
+  {
+   "z": "2026-12-31T14:57:08+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "BMNR",
+   "name": "Bitmine Immersion",
+   "typ": "frueh",
+   "titel": "Frühsignal: Bitmine Immersion: Erholung ohne erkennbaren Auslöser",
+   "url": "https://www.tikr.com/blog/bitmine-is-down-63-from-its-january-high-what-will-it-take-to-get-back-to-34?ref=yahoofinance&tlnk=yf-261230-693946hm",
+   "grund": "Die Erholung hat keinen Auslöser und hat seit der Meldung schon 3,2 % abgegeben. Für einen Short fehlt eine neue negative Nachricht, und der Kurs liegt bereits nahe am Tagestief.",
+   "trade": null,
+   "k": 12.999899864196777
+  },
+  {
+   "z": "2026-12-31T14:57:08+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "PSLV",
+   "name": "Sprott Physical Silver Trust",
+   "typ": "frueh",
+   "titel": "Frühsignal: Sprott Physical Silver: Anstieg, Auslöser unklar",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZXA5R0xfbExsWUl1Ry1JRVRUNkN5RFBZZ1FlcFI0UURrWmdJTWNvYnpkeVZEYUN6NHN5WEJWSkRtT2szc05IOGVFTVFVZHFzWnJNMWdDSTFVRUdXd2JKM3RSeHdjWnVUbkNCM2ZxY1RZQXlkeTFzTUtPcFVlYzIxMVpITGZod25ZLXN0NEtqOUtrclk4QTJINnlKdS1uZGRQLVlueG5md2k4UXBETTZTX1I3bUZJRUNZN01jamVPWQ?oc=5",
+   "grund": "Die Schlagzeile betrifft einen anderen Fonds, ein Grund für den Silberanstieg ist nicht belegt. Der Kurs liegt knapp über dem Tagestief und zeigt keine Anschlusskäufe.",
+   "trade": null,
+   "k": 13.6850004196167
   }
  ],
  "lektionen": [
@@ -4225,6 +4379,16 @@
    "2026-12-31T14:44:40+00:00",
    2809.44,
    2970.02
+  ],
+  [
+   "2026-12-31T14:53:43+00:00",
+   2809.44,
+   2968.45
+  ],
+  [
+   "2026-12-31T14:56:43+00:00",
+   2809.44,
+   2972.17
   ]
  ],
  "gesehen": {
@@ -4299,17 +4463,28 @@
   "2026-12-31-deal-CRTO": "2026-12-31T14:35:36+00:00",
   "2026-12-31-IONQ-f": "2026-12-31T14:35:36+00:00",
   "2026-12-30-insider-FUND-e62d22": "2026-12-31T14:35:36+00:00",
-  "2026-12-30-insider-SDHY-0d3aac": "2026-12-31T14:35:36+00:00"
+  "2026-12-30-insider-SDHY-0d3aac": "2026-12-31T14:35:36+00:00",
+  "2026-12-31-HBM-f": "2026-12-31T14:57:08+00:00",
+  "2026-12-31-XXI-f": "2026-12-31T14:57:08+00:00",
+  "2026-12-31-PURR-f": "2026-12-31T14:57:08+00:00",
+  "2026-12-31-KC-f": "2026-12-31T14:57:08+00:00",
+  "2026-12-31-HYMC-f": "2026-12-31T14:57:08+00:00",
+  "2026-12-31-FCX-1": "2026-12-31T14:57:08+00:00",
+  "2026-12-31-TGB-2": "2026-12-31T14:57:08+00:00",
+  "2026-12-31-SCCO-0": "2026-12-31T14:57:08+00:00",
+  "2026-12-31-MSTR-f": "2026-12-31T14:57:08+00:00",
+  "2026-12-31-BMNR-f": "2026-12-31T14:57:08+00:00",
+  "2026-12-31-PSLV-f": "2026-12-31T14:57:08+00:00"
  },
  "tag": {
   "datum": "2026-12-31",
-  "ki": 1,
+  "ki": 2,
   "wert": 2809.44,
   "abend": {}
  },
  "nr": 5,
  "spx_start": 6959.423757860113,
- "stand": "2026-12-31T14:50:41+00:00",
+ "stand": "2026-12-31T14:56:43+00:00",
  "wert": 2809.44,
  "brutto": 0,
  "hoch": 3005.8,
@@ -4336,10 +4511,10 @@
   "T5:zu": "2026-12-30T16:08:25+00:00",
   "tag:2026-12-30": "2026-12-30T21:11:02+00:00"
  },
- "runde": "2026-12-31T14:35:18+00:00",
+ "runde": "2026-12-31T14:56:43+00:00",
  "gedanke": {
-  "z": "2026-12-31T14:35:36+00:00",
-  "text": "Das Wochenziel ist mit 391 € Rückstand am letzten Handelstag nur mit überzogenem Risiko erreichbar, deshalb erzwinge ich nichts. Keine Meldung bietet gerade einen belegten Auslöser mit genug Restbewegung für heute; FUND ist die beste Idee und wird erst nach einem Rücksetzer mit besserem Chance-Risiko-Verhältnis wieder interessant."
+  "z": "2026-12-31T14:57:08+00:00",
+  "text": "Der Kupfer-Impuls ist echt, steckt nach den Kurslücken zur Eröffnung aber schon weitgehend im Kurs, und fast alle gemeldeten Aktien bröckeln seitdem; Freeport bleibt mein Favorit, falls sich ein besserer Einstieg ergibt. Die fehlenden 391 € hole ich heute nicht mit Gewalt auf, zumal vor Feiertag und Wochenende ein Halten über Nacht besonders riskant wäre."
  },
  "push_ok": true,
  "protokoll": [
