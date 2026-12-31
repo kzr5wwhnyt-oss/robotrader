@@ -2604,6 +2604,20 @@
    "grund": "Die Schlagzeile betrifft einen anderen Fonds, ein Grund für den Silberanstieg ist nicht belegt. Der Kurs liegt knapp über dem Tagestief und zeigt keine Anschlusskäufe.",
    "trade": null,
    "k": 13.6850004196167
+  },
+  {
+   "z": "2026-12-31T15:24:19+00:00",
+   "aktion": "lassen",
+   "ok": true,
+   "hinweis": null,
+   "s": "IE",
+   "name": "Ivanhoe Electric",
+   "typ": "bewegung",
+   "titel": "Ivanhoe Electric +21 %: Überraschende Kupferzölle treiben die Aktie",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQTHVwUzRkVkRWS29ZN3hkd0o4S3VJY2JDY21UYlgyUkY5Q2w2SGlwZVJDajVHUHVzeTVVWF90MHhfc0pLVXRHdk5qaFNmaVA3TnpoX1phYklvRzNEeV90Sng0QmNORWsxMG5PY2h5eE1RVUk4THl5TlF0Z21xd1p2NmVBQ19mQkVDMnJpSl9fb3lfb2syU3U1dzN1eXJLdHNESzAyUS0tZldsc1o1?oc=5",
+   "grund": "Der Auslöser (überraschende Kupferzölle) ist nur durch eine einzige Schlagzeile belegt, und mit +19,9 % knapp unter Tageshoch (6,40) und 20-Tage-Hoch (6,45) steckt vieles davon schon im Kurs. Genau solche späten Käufe nahe am Hoch haben laut meinen Lektionen verloren, und ein sinnvoller Stopp unter dem Tagestief läge über 6 % entfernt, bei wenig belegtem Restpotenzial für heute.",
+   "trade": null,
+   "k": 6.329999923706055
   }
  ],
  "lektionen": [
@@ -4394,6 +4408,16 @@
    "2026-12-31T15:06:10+00:00",
    2809.44,
    2974.02
+  ],
+  [
+   "2026-12-31T15:15:12+00:00",
+   2809.44,
+   2972.31
+  ],
+  [
+   "2026-12-31T15:24:13+00:00",
+   2809.44,
+   2966.18
   ]
  ],
  "gesehen": {
@@ -4479,17 +4503,18 @@
   "2026-12-31-SCCO-0": "2026-12-31T14:57:08+00:00",
   "2026-12-31-MSTR-f": "2026-12-31T14:57:08+00:00",
   "2026-12-31-BMNR-f": "2026-12-31T14:57:08+00:00",
-  "2026-12-31-PSLV-f": "2026-12-31T14:57:08+00:00"
+  "2026-12-31-PSLV-f": "2026-12-31T14:57:08+00:00",
+  "2026-12-31-IE-2": "2026-12-31T15:24:19+00:00"
  },
  "tag": {
   "datum": "2026-12-31",
-  "ki": 2,
+  "ki": 3,
   "wert": 2809.44,
   "abend": {}
  },
  "nr": 5,
  "spx_start": 6959.423757860113,
- "stand": "2026-12-31T15:12:10+00:00",
+ "stand": "2026-12-31T15:24:13+00:00",
  "wert": 2809.44,
  "brutto": 0,
  "hoch": 3005.8,
@@ -4516,10 +4541,10 @@
   "T5:zu": "2026-12-30T16:08:25+00:00",
   "tag:2026-12-30": "2026-12-30T21:11:02+00:00"
  },
- "runde": "2026-12-31T14:56:43+00:00",
+ "runde": "2026-12-31T15:24:13+00:00",
  "gedanke": {
-  "z": "2026-12-31T14:57:08+00:00",
-  "text": "Der Kupfer-Impuls ist echt, steckt nach den Kurslücken zur Eröffnung aber schon weitgehend im Kurs, und fast alle gemeldeten Aktien bröckeln seitdem; Freeport bleibt mein Favorit, falls sich ein besserer Einstieg ergibt. Die fehlenden 391 € hole ich heute nicht mit Gewalt auf, zumal vor Feiertag und Wochenende ein Halten über Nacht besonders riskant wäre."
+  "z": "2026-12-31T15:24:19+00:00",
+  "text": "Das Wochenziel ist mit 391 € Rückstand am letzten Handelstag der Woche realistisch nicht mehr erreichbar, und ich erzwinge es nicht mit einem Kauf nach +20 %. Ich gehe lieber mit 2809 € ohne offenes Risiko über den Feiertag und suche in den nächsten vier Wochen bessere Einstiege."
  },
  "push_ok": true,
  "protokoll": [
